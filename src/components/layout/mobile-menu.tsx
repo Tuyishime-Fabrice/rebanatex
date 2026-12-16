@@ -10,7 +10,7 @@ import { Wordmark } from "./logo";
 import type { HeaderLink } from "./site-header";
 
 /** Full-screen mobile navigation built on the native <dialog> (focus trap + Escape). */
-export function MobileMenu({ items, quoteLabel }: { items: HeaderLink[]; quoteLabel: string }) {
+export function MobileMenu({ items, quoteLabel, logoUrl, companyName }: { items: HeaderLink[]; quoteLabel: string; logoUrl: string | null; companyName: string }) {
   const t = useTranslations("a11y");
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
@@ -50,7 +50,7 @@ export function MobileMenu({ items, quoteLabel }: { items: HeaderLink[]; quoteLa
         className="m-0 h-dvh max-h-none w-full max-w-none bg-fibre-50 p-0 backdrop:bg-ink-950/40 open:flex open:flex-col"
       >
         <div className="container-site flex h-16 items-center justify-between border-b border-ink-200">
-          <Wordmark />
+          <Wordmark logoUrl={logoUrl} name={companyName} />
           <button
             type="button"
             className="inline-flex size-11 items-center justify-center rounded-sm hover:bg-ink-900/5"

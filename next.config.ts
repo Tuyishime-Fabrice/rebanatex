@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Server Function arguments include passwords and personal data: never echo them to the dev terminal.
+  logging: { serverFunctions: false },
   turbopack: {
     rules: {
       "*.css": {

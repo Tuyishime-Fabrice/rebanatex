@@ -47,3 +47,8 @@ export function truncate(value: string, max: number): string {
   if (value.length <= max) return value;
   return `${value.slice(0, max - 1).trimEnd()}…`;
 }
+
+/** Subscribe function for useSyncExternalStore when the value never changes after hydration. */
+export function noopSubscribe(): () => void {
+  return () => {};
+}

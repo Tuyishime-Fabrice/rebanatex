@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { noopSubscribe } from "@/lib/utils";
 import { useLocale, useTranslations } from "next-intl";
 import { Trash2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -21,28 +22,31 @@ export function QuoteBuilder() {
   const tForms = useTranslations("forms");
   const locale = useLocale();
   const items = useQuoteItems();
-  const [products, setProducts] = useState<ProductCard[] | null>(null);
+  const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
+  const [fetched, setFetched] = useState<{ key: string; rows: ProductCard[] } | null>(null);
   const [reference, setReference] = useState<string | null>(null);
   const idKey = items.map((item) => item.productId).join(",");
 
   useEffect(() => {
+    if (!idKey) return;
     let cancelled = false;
-    const ids = idKey ? idKey.split(",") : [];
-    if (!ids.length) {
-      setProducts([]);
-      return;
-    }
-    getQuoteProducts(ids, locale)
+    const key = `${locale}:${idKey}`;
+    getQuoteProducts(idKey.split(","), locale)
       .then((rows) => {
-        if (!cancelled) setProducts(rows);
+        if (!cancelled) setFetched({ key, rows });
       })
       .catch(() => {
-        if (!cancelled) setProducts([]);
+        if (!cancelled) setFetched({ key, rows: [] });
       });
     return () => {
       cancelled = true;
     };
   }, [idKey, locale]);
+  // null while loading: before hydration (the list lives in localStorage) or while products are fetched.
+  const products = useMemo<ProductCard[] | null>(
+    () => (!hydrated ? null : !idKey ? [] : fetched?.key === `${locale}:${idKey}` ? fetched.rows : null),
+    [hydrated, idKey, fetched, locale],
+  );
 
   // Only products that are still published can be quoted.
   const available = useMemo(() => {

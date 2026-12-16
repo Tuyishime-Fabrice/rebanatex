@@ -28,7 +28,9 @@ export function buildMetadata({ locale, path, title, description, imagePath, typ
   const languages: Record<string, string> = {};
   for (const code of enabledLocales) languages[localeLabels[code].htmlLang] = absoluteUrl(localizedPath(code, path));
   languages["x-default"] = absoluteUrl(localizedPath(defaultLocale, path));
-  const image = publicStorageUrl(imagePath ?? null);
+  // Pages without their own image use the default sharing image (see app/api/og).
+  const ownImage = publicStorageUrl(imagePath ?? null);
+  const image = ownImage ?? absoluteUrl(`/api/og/${locale}`);
   const canonical = absoluteUrl(localizedPath(locale, path));
 
   return {
@@ -42,14 +44,14 @@ export function buildMetadata({ locale, path, title, description, imagePath, typ
       description: description ?? undefined,
       siteName: "RE-BANATEX",
       locale: localeLabels[(locale as Locale) in localeLabels ? (locale as Locale) : defaultLocale].ogLocale,
-      ...(image ? { images: [{ url: image }] } : {}),
+      images: [ownImage ? { url: image } : { url: image, width: 1200, height: 630 }],
       ...(publishedTime ? { publishedTime } : {}),
     },
     twitter: {
-      card: image ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title,
       description: description ?? undefined,
-      ...(image ? { images: [image] } : {}),
+      images: [image],
     },
     ...(noIndex ? { robots: { index: false, follow: true } } : {}),
   };

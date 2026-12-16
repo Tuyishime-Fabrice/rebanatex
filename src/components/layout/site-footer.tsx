@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { getNavigation, getSiteSettings, type NavItem } from "@/lib/content/site";
 import { SocialIcon } from "@/components/ui/social-icon";
 import { whatsappLink } from "@/lib/utils";
+import { publicStorageUrl } from "@/lib/storage";
 import { Wordmark } from "./logo";
 import { LanguageSwitcher } from "./language-switcher";
 
@@ -43,7 +44,8 @@ export async function SiteFooter({ locale }: { locale: string }) {
     <footer className="fibre-texture-dark mt-auto text-fibre-100">
       <div className="container-site grid gap-12 py-16 lg:grid-cols-12 lg:py-20">
         <div className="lg:col-span-4">
-          <Wordmark tone="light" />
+          <Wordmark tone="light" logoUrl={publicStorageUrl(settings.logoPath)} name={settings.companyName} />
+          {settings.tagline ? <p className="mt-4 font-display text-lg text-fibre-50">{settings.tagline}</p> : null}
           {settings.footerAbout ? <p className="mt-5 max-w-sm leading-relaxed text-fibre-200">{settings.footerAbout}</p> : null}
           {settings.social.length ? (
             <div className="mt-6">

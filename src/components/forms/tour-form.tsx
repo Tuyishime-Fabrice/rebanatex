@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+import { noopSubscribe } from "@/lib/utils";
 import { useForm, type FieldValues, type UseFormRegisterReturn } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocale, useTranslations } from "next-intl";
@@ -23,8 +24,7 @@ export function TourForm() {
   const [error, setError] = useState<FormErrorCode | null>(null);
   const [reference, setReference] = useState<string | null>(null);
   // Computed after mount so the prerendered form does not depend on the build date.
-  const [minDate, setMinDate] = useState<string | undefined>(undefined);
-  useEffect(() => setMinDate(earliestVisitDate()), []);
+  const minDate = useSyncExternalStore(noopSubscribe, earliestVisitDate, () => undefined);
 
   const form = useForm<TourInput, unknown, z.output<typeof tourSchema>>({
     resolver: zodResolver(tourSchema),
