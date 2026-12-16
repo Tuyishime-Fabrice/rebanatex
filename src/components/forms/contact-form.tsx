@@ -1,11 +1,11 @@
 "use client";
 
+import { SubmitButton } from "@/components/ui/submit-button";
 import { useState } from "react";
 import { useForm, type FieldValues, type UseFormRegisterReturn } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocale, useTranslations } from "next-intl";
 import type { z } from "zod";
-import { Button } from "@/components/ui/button";
 import { Field, Input, Textarea } from "@/components/ui/form-controls";
 import { submitContactMessage, type FormErrorCode } from "@/lib/actions/public-forms";
 import { contactSchema } from "@/lib/validation/public-forms";
@@ -44,7 +44,7 @@ export function ContactForm() {
   }
 
   return (
-    <form
+    <form method="post"
       noValidate
       className="relative space-y-5"
       onSubmit={handleSubmit(async (values) => {
@@ -77,9 +77,9 @@ export function ContactForm() {
       </Field>
       <Honeypot register={register("website") as UseFormRegisterReturn<keyof FieldValues & string>} />
       <ConsentField registration={register("consent") as UseFormRegisterReturn<keyof FieldValues & string>} error={translate(errors.consent?.message)} />
-      <Button type="submit" size="lg" loading={formState.isSubmitting}>
+      <SubmitButton size="lg" loading={formState.isSubmitting}>
         {formState.isSubmitting ? t("submitting") : t("submitMessage")}
-      </Button>
+      </SubmitButton>
     </form>
   );
 }

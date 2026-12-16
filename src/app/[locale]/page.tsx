@@ -128,7 +128,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 <li key={step.id} className="bg-forest-900 p-7">
                   <div className="flex items-center justify-between">
                     <ContentIcon name={step.icon} className="size-7 text-fibre-400" />
-                    <span className="font-display text-3xl text-fibre-100/30">{String(step.stepNumber).padStart(2, "0")}</span>
+                    <span className="font-display text-3xl text-fibre-400">{String(step.stepNumber).padStart(2, "0")}</span>
                   </div>
                   <h3 className="mt-6 text-xl text-fibre-50">{step.title}</h3>
                   {step.summary ? <p className="mt-2 leading-relaxed text-fibre-200">{step.summary}</p> : null}

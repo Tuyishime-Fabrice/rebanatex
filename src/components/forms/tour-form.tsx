@@ -1,12 +1,12 @@
 "use client";
 
+import { SubmitButton } from "@/components/ui/submit-button";
 import { useState, useSyncExternalStore } from "react";
 import { noopSubscribe } from "@/lib/utils";
 import { useForm, type FieldValues, type UseFormRegisterReturn } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocale, useTranslations } from "next-intl";
 import type { z } from "zod";
-import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/form-controls";
 import { submitTourRequest, type FormErrorCode } from "@/lib/actions/public-forms";
 import { VISIT_TIMES, VISITOR_TYPES, earliestVisitDate, tourSchema, type TourInput } from "@/lib/validation/public-forms";
@@ -65,7 +65,7 @@ export function TourForm() {
   }
 
   return (
-    <form
+    <form method="post"
       noValidate
       className="relative space-y-5"
       onSubmit={handleSubmit(async (values) => {
@@ -134,9 +134,9 @@ export function TourForm() {
       </Field>
       <Honeypot register={register("website") as UseFormRegisterReturn<keyof FieldValues & string>} />
       <ConsentField registration={register("consent") as UseFormRegisterReturn<keyof FieldValues & string>} error={translate(errors.consent?.message)} />
-      <Button type="submit" size="lg" loading={formState.isSubmitting}>
+      <SubmitButton size="lg" loading={formState.isSubmitting}>
         {formState.isSubmitting ? t("submitting") : t("submitVisit")}
-      </Button>
+      </SubmitButton>
     </form>
   );
 }

@@ -1,12 +1,12 @@
 "use client";
 
+import { SubmitButton } from "@/components/ui/submit-button";
 import { useState } from "react";
 import { useForm, type FieldValues, type UseFormRegisterReturn } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocale, useTranslations } from "next-intl";
 import type { z } from "zod";
 import { createClient } from "@supabase/supabase-js";
-import { Button } from "@/components/ui/button";
 import { Field, Input, Textarea } from "@/components/ui/form-controls";
 import { prepareApplicationUpload, submitApplication, type FormErrorCode } from "@/lib/actions/public-forms";
 import {
@@ -84,7 +84,7 @@ export function ApplicationForm({ jobId }: { jobId: string }) {
   }
 
   return (
-    <form
+    <form method="post"
       noValidate
       className="relative space-y-5"
       onSubmit={handleSubmit(
@@ -208,9 +208,9 @@ export function ApplicationForm({ jobId }: { jobId: string }) {
       </Field>
       <Honeypot register={register("website") as UseFormRegisterReturn<keyof FieldValues & string>} />
       <ConsentField registration={register("consent") as UseFormRegisterReturn<keyof FieldValues & string>} error={translate(errors.consent?.message)} />
-      <Button type="submit" size="lg" loading={busy}>
+      <SubmitButton size="lg" loading={busy}>
         {phase === "uploading" ? t("uploading") : phase === "submitting" ? t("submitting") : t("submitApplication")}
-      </Button>
+      </SubmitButton>
       <p className="sr-only" aria-live="polite">
         {phase === "uploading" ? t("uploading") : phase === "submitting" ? t("submitting") : ""}
       </p>

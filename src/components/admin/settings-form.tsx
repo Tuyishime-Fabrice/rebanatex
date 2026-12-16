@@ -92,7 +92,7 @@ export function SettingsForm({ base, translations, languages, emailConfigured }:
   );
 
   return (
-    <form
+    <form method="post"
       noValidate
       className="space-y-6"
       onSubmit={(event) => {
@@ -157,7 +157,7 @@ export function SettingsForm({ base, translations, languages, emailConfigured }:
       <Panel title="Form notifications">
         <Field
           label="Notification recipients"
-          hint="One email address per line. They receive inquiries, messages, visit requests and applications. When empty, NOTIFICATION_EMAILS from the server configuration is used."
+          hint="One email address per line. They receive inquiries, messages, visit requests and applications. When empty, the NOTIFICATION_EMAIL server variable (comma-separated) is used."
           error={errors.notification_emails}
         >
           {(p) => <Textarea {...p} name="notification_emails" rows={4} defaultValue={base.notification_emails ?? ""} placeholder="sales@example.com" />}

@@ -171,7 +171,7 @@ export function CollectionForm(props: CollectionFormProps) {
   const tabHasError = (code: string) => Object.keys(fieldErrors).some((key) => key.startsWith(`t.${code}.`));
 
   return (
-    <form
+    <form method="post"
       noValidate
       className="space-y-6"
       onSubmit={(event) => {

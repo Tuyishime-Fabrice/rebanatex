@@ -101,7 +101,7 @@ export function AdminSidebar({ groups, user }: { groups: AdminNavGroup[]; user: 
         )}
       >
         <div className="flex h-16 items-center justify-between px-6">
-          <Link href="/admin" aria-label="Dashboard home">
+          <Link href="/admin" aria-label="RE-BANATEX dashboard home">
             <Wordmark tone="light" />
           </Link>
           <button type="button" onClick={() => setOpen(false)} className="flex size-9 items-center justify-center rounded-sm text-fibre-100 hover:bg-fibre-50/10 lg:hidden">

@@ -8,7 +8,6 @@ const serverSchema = z.object({
   EMAIL_FROM: z.string().min(3).optional(),
   NOTIFICATION_EMAIL: z.string().optional(),
   IP_HASH_SALT: z.string().min(16).optional(),
-  TURNSTILE_SECRET_KEY: z.string().min(10).optional(),
 });
 
 const parsed = serverSchema.safeParse({
@@ -17,7 +16,6 @@ const parsed = serverSchema.safeParse({
   EMAIL_FROM: process.env.EMAIL_FROM || undefined,
   NOTIFICATION_EMAIL: process.env.NOTIFICATION_EMAIL || undefined,
   IP_HASH_SALT: process.env.IP_HASH_SALT || undefined,
-  TURNSTILE_SECRET_KEY: process.env.TURNSTILE_SECRET_KEY || undefined,
 });
 
 if (!parsed.success) {

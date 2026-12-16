@@ -1,10 +1,10 @@
 "use client";
 
+import { SubmitButton } from "@/components/ui/submit-button";
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/form-controls";
 import { requestPasswordReset, signIn, updatePassword } from "@/lib/actions/auth";
 
@@ -22,7 +22,7 @@ export function LoginForm({ next, initialError }: { next?: string; initialError?
   const [error, setError] = useState<string | null>(initialError ?? null);
   const [pending, startTransition] = useTransition();
   return (
-    <form
+    <form method="post"
       className="space-y-5"
       onSubmit={(event) => {
         event.preventDefault();
@@ -41,9 +41,9 @@ export function LoginForm({ next, initialError }: { next?: string; initialError?
       <Field label="Password" required>
         {(p) => <Input {...p} name="password" type="password" autoComplete="current-password" />}
       </Field>
-      <Button type="submit" className="w-full" size="lg" loading={pending}>
+      <SubmitButton className="w-full" size="lg" loading={pending}>
         {pending ? "Signing in…" : "Sign in"}
-      </Button>
+      </SubmitButton>
       <p className="text-center text-sm">
         <Link href="/admin/login?forgot=1" className="text-forest-700 underline underline-offset-4">
           Forgot your password?
@@ -61,7 +61,7 @@ export function ForgotPasswordForm() {
     return <Alert tone="success">If an account exists for this address, a reset link has been sent. It expires in one hour.</Alert>;
   }
   return (
-    <form
+    <form method="post"
       className="space-y-5"
       onSubmit={(event) => {
         event.preventDefault();
@@ -78,9 +78,9 @@ export function ForgotPasswordForm() {
       <Field label="Email address" required>
         {(p) => <Input {...p} name="email" type="email" autoComplete="username" />}
       </Field>
-      <Button type="submit" className="w-full" size="lg" loading={pending}>
+      <SubmitButton className="w-full" size="lg" loading={pending}>
         Send reset link
-      </Button>
+      </SubmitButton>
       <p className="text-center text-sm">
         <Link href="/admin/login" className="text-forest-700 underline underline-offset-4">
           Back to sign in
@@ -96,7 +96,7 @@ export function NewPasswordForm() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [pending, startTransition] = useTransition();
   return (
-    <form
+    <form method="post"
       className="space-y-5"
       onSubmit={(event) => {
         event.preventDefault();
@@ -120,9 +120,9 @@ export function NewPasswordForm() {
       <Field label="Confirm new password" required error={fieldErrors.confirm}>
         {(p) => <Input {...p} name="confirm" type="password" autoComplete="new-password" />}
       </Field>
-      <Button type="submit" className="w-full" size="lg" loading={pending}>
+      <SubmitButton className="w-full" size="lg" loading={pending}>
         Save password
-      </Button>
+      </SubmitButton>
     </form>
   );
 }

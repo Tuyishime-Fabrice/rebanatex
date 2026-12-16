@@ -25,7 +25,7 @@ export function InviteStaffForm({ roles, emailConfigured }: { roles: RoleOption[
   const [role, setRole] = useState<AppRole>("editor");
   return (
     <div className="space-y-4">
-      <form
+      <form method="post"
         noValidate
         className="grid gap-4 sm:grid-cols-[1fr_1fr_14rem_auto] sm:items-start"
         onSubmit={(event) => {

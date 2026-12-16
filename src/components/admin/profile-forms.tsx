@@ -1,9 +1,9 @@
 "use client";
 
+import { SubmitButton } from "@/components/ui/submit-button";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/form-controls";
 import { changePassword, updateProfileName } from "@/lib/actions/admin/profile";
 
@@ -12,7 +12,7 @@ export function NameForm({ name }: { name: string }) {
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | undefined>();
   return (
-    <form
+    <form method="post"
       className="flex flex-wrap items-start gap-3"
       onSubmit={(event) => {
         event.preventDefault();
@@ -32,9 +32,9 @@ export function NameForm({ name }: { name: string }) {
       <Field label="Display name" error={error} className="min-w-60 flex-1">
         {(p) => <Input {...p} name="fullName" defaultValue={name} autoComplete="name" maxLength={120} />}
       </Field>
-      <Button type="submit" size="sm" loading={pending} className="mt-7">
+      <SubmitButton size="sm" loading={pending} className="mt-7">
         Save
-      </Button>
+      </SubmitButton>
     </form>
   );
 }
@@ -44,7 +44,7 @@ export function PasswordForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   return (
-    <form
+    <form method="post"
       noValidate
       className="space-y-4"
       onSubmit={(event) => {
@@ -75,9 +75,9 @@ export function PasswordForm() {
         {(p) => <Input {...p} name="confirm" type="password" autoComplete="new-password" />}
       </Field>
       {formError ? <p role="alert" className="text-sm text-danger-700">{formError}</p> : null}
-      <Button type="submit" size="sm" loading={pending}>
+      <SubmitButton size="sm" loading={pending}>
         Change password
-      </Button>
+      </SubmitButton>
     </form>
   );
 }

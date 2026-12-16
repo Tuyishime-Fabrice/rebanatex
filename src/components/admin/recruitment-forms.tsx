@@ -14,7 +14,7 @@ export function ApplicationForm({ id, status, notes }: { id: string; status: str
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   return (
-    <form
+    <form method="post"
       className="space-y-4"
       onSubmit={(event) => {
         event.preventDefault();

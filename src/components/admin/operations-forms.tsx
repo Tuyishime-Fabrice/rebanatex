@@ -41,7 +41,7 @@ function useAction() {
 export function InquiryStatusForm({ id, status, assignedTo, staff }: { id: string; status: string; assignedTo: string | null; staff: { id: string; name: string }[] }) {
   const { pending, error, run } = useAction();
   return (
-    <form
+    <form method="post"
       className="space-y-4"
       onSubmit={(event) => {
         event.preventDefault();
@@ -97,7 +97,7 @@ export function NoteForm({ inquiryId }: { inquiryId: string }) {
   const { pending, error, run } = useAction();
   const [body, setBody] = useState("");
   return (
-    <form
+    <form method="post"
       className="space-y-3"
       onSubmit={(event) => {
         event.preventDefault();
@@ -133,8 +133,8 @@ export function DeleteNoteButton({ noteId }: { noteId: string }) {
 export function FollowUpForm({ inquiryId }: { inquiryId: string }) {
   const { pending, error, run } = useAction();
   return (
-    <form
-      className="grid gap-3 sm:grid-cols-[1fr_10rem_auto] sm:items-end"
+    <form method="post"
+      className="grid gap-3"
       onSubmit={(event) => {
         event.preventDefault();
         const form = event.currentTarget;
@@ -148,10 +148,10 @@ export function FollowUpForm({ inquiryId }: { inquiryId: string }) {
       <Field label="Due on">
         {(p) => <Input {...p} name="dueOn" type="date" />}
       </Field>
-      <Button type="submit" size="sm" variant="secondary" loading={pending} className="h-11">
+      <Button type="submit" size="sm" variant="secondary" loading={pending} className="justify-self-start">
         Add
       </Button>
-      {error ? <p role="alert" className="text-sm text-danger-700 sm:col-span-3">{error}</p> : null}
+      {error ? <p role="alert" className="text-sm text-danger-700">{error}</p> : null}
     </form>
   );
 }
@@ -175,7 +175,7 @@ export function FollowUpToggle({ id, done }: { id: string; done: boolean }) {
 export function MessageForm({ id, status, notes }: { id: string; status: string; notes: string | null }) {
   const { pending, error, run } = useAction();
   return (
-    <form
+    <form method="post"
       className="space-y-4"
       onSubmit={(event) => {
         event.preventDefault();
@@ -211,7 +211,7 @@ export function VisitForm({ id, status, confirmedStart, notes, canEmail }: { id:
   const needsTime = next === "approved" || next === "rescheduled";
   const notifiable = needsTime || next === "declined";
   return (
-    <form
+    <form method="post"
       className="space-y-4"
       onSubmit={(event) => {
         event.preventDefault();
