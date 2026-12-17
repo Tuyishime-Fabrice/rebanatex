@@ -6,11 +6,26 @@ const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const DATETIME_LOCAL = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
 
-type Value = string | number | boolean | null;
+type Value = string | number | boolean | null | string[];
 
 /** Validates one submitted value against its field config. Returns the DB value or an error message. */
 export function coerceField(field: FieldConfig, raw: FormDataEntryValue | null): { value: Value } | { error: string } {
   if (field.type === "checkbox") return { value: raw === "on" || raw === "true" };
+  if (field.type === "list") {
+    const items = [
+      ...new Set(
+        (typeof raw === "string" ? raw : "")
+          .split(/\r?\n/)
+          .map((item) => item.trim())
+          .filter(Boolean),
+      ),
+    ];
+    if (field.required && !items.length) return { error: "Add at least one entry." };
+    if (field.maxItems && items.length > field.maxItems) return { error: `Add at most ${field.maxItems} entries.` };
+    const tooLong = field.max ? items.find((item) => item.length > field.max!) : undefined;
+    if (tooLong) return { error: `Each entry can be at most ${field.max} characters ("${tooLong.slice(0, 20)}…").` };
+    return { value: items };
+  }
   const text = typeof raw === "string" ? raw.trim() : "";
   if (!text) return field.required ? { error: "This field is required." } : { value: null };
 

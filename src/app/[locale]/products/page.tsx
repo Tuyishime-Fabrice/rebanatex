@@ -6,8 +6,9 @@ import { PageHero } from "@/components/public/page-hero";
 import { Pagination } from "@/components/public/pagination";
 import { ProductFilters } from "@/components/public/product-filters";
 import { ProductGrid } from "@/components/public/product-card";
-import { AVAILABILITIES, PRODUCTS_PER_PAGE, PRODUCT_SORTS, getProductCategories, listProducts, type Availability, type ProductSort } from "@/lib/content/catalog";
-import { getPage } from "@/lib/content/site";
+import { CustomOrderBanner, ValueStrip } from "@/components/public/design-sections";
+import { AVAILABILITIES, PRODUCTS_PER_PAGE, PRODUCT_SORTS, getCategoryCounts, getProductCategories, listProducts, type Availability, type ProductSort } from "@/lib/content/catalog";
+import { getPage, getSiteSettings } from "@/lib/content/site";
 import { cmsPageMetadata } from "@/lib/page-metadata";
 import { localizedPath } from "@/lib/seo";
 
@@ -32,8 +33,9 @@ async function Results({ locale, searchParams }: { locale: string; searchParams:
   const sort = PRODUCT_SORTS.includes(sortRaw as ProductSort) ? (sortRaw as ProductSort) : undefined;
   const page = Math.max(1, Math.min(500, Number.parseInt(first(raw.page) ?? "1", 10) || 1));
 
-  const [categories, result] = await Promise.all([
+  const [categories, counts, result] = await Promise.all([
     getProductCategories(locale),
+    getCategoryCounts(),
     listProducts({ locale, search: q, category, availability, sort, page }),
   ]);
   const totalPages = Math.ceil(result.total / PRODUCTS_PER_PAGE);
@@ -41,10 +43,8 @@ async function Results({ locale, searchParams }: { locale: string; searchParams:
 
   return (
     <>
-      <ProductFilters actionPath={localizedPath(locale, "/products")} categories={categories} values={{ q, category, availability, sort }} />
-      <p className="mt-6 mb-8 text-sm text-ink-600" role="status" aria-live="polite">
-        {t("results", { count: result.total })}
-      </p>
+      <ProductFilters actionPath={localizedPath(locale, "/products")} categories={categories} counts={counts} total={result.total} values={{ q, category, availability, sort }} />
+      <div className="mt-10" />
       {result.items.length ? (
         <ProductGrid products={result.items} />
       ) : (
@@ -58,12 +58,12 @@ async function Results({ locale, searchParams }: { locale: string; searchParams:
 function ResultsSkeleton() {
   return (
     <div aria-hidden="true">
-      <div className="h-24 border-b border-ink-900/10" />
-      <ul className="mt-14 grid gap-6 min-[480px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
-        {Array.from({ length: 8 }, (_, i) => (
+      <div className="h-28 border-b border-fibre-200" />
+      <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 6 }, (_, i) => (
           <li key={i} className="space-y-3">
-            <div className="aspect-[4/5] animate-pulse bg-fibre-200" />
-            <div className="h-4 w-2/3 animate-pulse bg-fibre-200" />
+            <div className="aspect-[411/480] animate-pulse rounded-md bg-fibre-100" />
+            <div className="h-5 w-2/3 animate-pulse rounded-full bg-fibre-100" />
           </li>
         ))}
       </ul>
@@ -74,15 +74,25 @@ function ResultsSkeleton() {
 export default async function ProductsPage({ params, searchParams }: PageProps<"/[locale]/products">) {
   const { locale } = await params;
   const tNav = await getTranslations("nav");
-  const page = await getPage("products", locale);
+  const tValues = await getTranslations("values");
+  const [page, home, settings] = await Promise.all([getPage("products", locale), getPage("home", locale), getSiteSettings(locale)]);
   return (
     <>
-      <PageHero eyebrow={page?.eyebrow} title={page?.title ?? tNav("products")} subtitle={page?.subtitle} breadcrumbs={[{ label: tNav("products") }]} compact />
-      <section className="container-site py-12 lg:py-16">
+      <PageHero eyebrow={page?.eyebrow} title={page?.title ?? tNav("shop")} subtitle={page?.subtitle} breadcrumbs={[{ label: tNav("shop") }]} compact />
+      <section className="container-site pb-16 lg:pb-24">
         <Suspense fallback={<ResultsSkeleton />}>
           <Results locale={locale} searchParams={searchParams} />
         </Suspense>
       </section>
+      <ValueStrip
+        items={[
+          { icon: "leaf", title: tValues("biodegradableTitle"), text: tValues("biodegradableText") },
+          { icon: "hand-heart", title: tValues("handwovenTitle"), text: tValues("handwovenText") },
+          { icon: "truck", title: tValues("deliveryTitle"), text: settings.deliveryNote },
+          { icon: "palette", title: tValues("customTitle"), text: tValues("customText") },
+        ]}
+      />
+      <CustomOrderBanner section={home?.sections.find((section) => section.key === "cta")} />
     </>
   );
 }

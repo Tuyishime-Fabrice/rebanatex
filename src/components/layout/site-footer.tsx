@@ -1,33 +1,29 @@
 import { getTranslations } from "next-intl/server";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { getNavigation, getSiteSettings, type NavItem } from "@/lib/content/site";
+import { getNavigation, getPage, getSiteSettings, type NavItem } from "@/lib/content/site";
 import { SocialIcon } from "@/components/ui/social-icon";
+import { NewsletterForm } from "@/components/forms/newsletter-form";
 import { whatsappLink } from "@/lib/utils";
-import { publicStorageUrl } from "@/lib/storage";
-import { Wordmark } from "./logo";
-import { LanguageSwitcher } from "./language-switcher";
+import { LocaleLinks } from "./language-switcher";
 
-function FooterLinks({ title, items }: { title: string; items: NavItem[] }) {
-  if (!items.length) return null;
+function FooterLink({ item }: { item: NavItem }) {
+  const className = "text-[0.9375rem] leading-[1.6] text-mist transition-colors hover:text-cream";
+  return item.isExternal ? (
+    <a href={item.href} className={className} target="_blank" rel="noopener noreferrer">
+      {item.label}
+    </a>
+  ) : (
+    <Link href={item.href} className={className}>
+      {item.label}
+    </Link>
+  );
+}
+
+function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 className="font-sans text-xs font-semibold tracking-[0.16em] text-fibre-400 uppercase">{title}</h2>
-      <ul className="mt-4 space-y-2.5">
-        {items.map((item) => (
-          <li key={item.id}>
-            {item.isExternal ? (
-              <a href={item.href} className="text-fibre-100 transition-colors hover:text-white" target="_blank" rel="noopener noreferrer">
-                {item.label}
-              </a>
-            ) : (
-              <Link href={item.href} className="text-fibre-100 transition-colors hover:text-white">
-                {item.label}
-              </Link>
-            )}
-          </li>
-        ))}
-      </ul>
+      <h2 className="font-sans text-xs leading-[1.6] font-normal tracking-[0.12em] text-cream uppercase">{title}</h2>
+      <ul className="mt-3 space-y-3">{children}</ul>
     </div>
   );
 }
@@ -37,93 +33,119 @@ export async function SiteFooter({ locale }: { locale: string }) {
   const tA11y = await getTranslations("a11y");
   const tCommon = await getTranslations("common");
   const tNav = await getTranslations("nav");
-  const [navigation, settings] = await Promise.all([getNavigation(locale), getSiteSettings(locale)]);
-  const address = [settings.streetAddress, settings.city, settings.country].filter(Boolean).join(", ");
+  const [navigation, settings, terms] = await Promise.all([getNavigation(locale), getSiteSettings(locale), getPage("terms", locale)]);
+  const place = [settings.city, settings.country].filter(Boolean).join(", ");
 
   return (
-    <footer className="fibre-texture-dark mt-auto text-fibre-100">
-      <div className="container-site grid gap-12 py-16 lg:grid-cols-12 lg:py-20">
-        <div className="lg:col-span-4">
-          <Wordmark tone="light" logoUrl={publicStorageUrl(settings.logoPath)} name={settings.companyName} />
-          {settings.tagline ? <p className="mt-4 font-display text-lg text-fibre-50">{settings.tagline}</p> : null}
-          {settings.footerAbout ? <p className="mt-5 max-w-sm leading-relaxed text-fibre-200">{settings.footerAbout}</p> : null}
-          {settings.social.length ? (
-            <div className="mt-6">
-              <p className="sr-only">{t("follow")}</p>
-              <ul className="flex flex-wrap gap-2">
-                {settings.social.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="grid size-10 place-items-center rounded-sm border border-fibre-100/20 text-fibre-100 transition-colors hover:border-fibre-400 hover:text-white"
-                      aria-label={`${link.label} ${tA11y("external")}`}
-                    >
-                      <SocialIcon network={link.label} className="size-4.5" />
-                    </a>
+    <footer className="mt-auto overflow-hidden bg-forest-900 text-mist">
+      <div className="container-site pt-16 pb-8 lg:pt-[102px]">
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,460px)_minmax(0,1fr)] lg:gap-[clamp(3rem,10vw,186px)]">
+          <div className="flex flex-col gap-[18px]">
+            <h2 className="heading-3 title-case text-cream">{t("newsletterTitle")}</h2>
+            <p className="text-[0.9375rem] leading-[1.6]">{t("newsletterLead")}</p>
+            <div className="pb-4">
+              <NewsletterForm />
+            </div>
+          </div>
+          <nav aria-label={tA11y("footerNavigation")} className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+            {navigation["footer-products"].length ? (
+              <FooterColumn title={t("products")}>
+                {navigation["footer-products"].map((item) => (
+                  <li key={item.id}>
+                    <FooterLink item={item} />
                   </li>
                 ))}
-              </ul>
-            </div>
-          ) : null}
+              </FooterColumn>
+            ) : null}
+            {navigation["footer-company"].length ? (
+              <FooterColumn title={t("company")}>
+                {navigation["footer-company"].map((item) => (
+                  <li key={item.id}>
+                    <FooterLink item={item} />
+                  </li>
+                ))}
+              </FooterColumn>
+            ) : null}
+            <FooterColumn title={t("contact")}>
+              {place ? <li className="text-[0.9375rem] leading-[1.6]">{place}</li> : null}
+              {settings.contactEmail ? (
+                <li>
+                  <a href={`mailto:${settings.contactEmail}`} className="text-[0.9375rem] break-all text-mist hover:text-cream">
+                    {settings.contactEmail}
+                  </a>
+                </li>
+              ) : null}
+              {settings.phone ? (
+                <li>
+                  <a href={`tel:${settings.phone.replace(/\s/g, "")}`} className="text-[0.9375rem] text-mist hover:text-cream">
+                    {settings.phone}
+                  </a>
+                </li>
+              ) : null}
+              {settings.whatsappNumber ? (
+                <li>
+                  <a href={whatsappLink(settings.whatsappNumber)} target="_blank" rel="noopener noreferrer" className="text-[0.9375rem] text-mist hover:text-cream">
+                    {tCommon("chatOnWhatsapp")}
+                  </a>
+                </li>
+              ) : null}
+              {navigation["footer-support"].map((item) => (
+                <li key={item.id}>
+                  <FooterLink item={item} />
+                </li>
+              ))}
+              {!navigation["footer-support"].length ? (
+                <li>
+                  <Link href="/contact" className="text-[0.9375rem] text-mist hover:text-cream">
+                    {tNav("contact")}
+                  </Link>
+                </li>
+              ) : null}
+            </FooterColumn>
+          </nav>
         </div>
-        <nav aria-label={tA11y("footerNavigation")} className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-5">
-          <FooterLinks title={t("company")} items={navigation["footer-company"]} />
-          <FooterLinks title={t("products")} items={navigation["footer-products"]} />
-          <FooterLinks title={t("support")} items={navigation["footer-support"]} />
-        </nav>
-        <div className="lg:col-span-3">
-          <h2 className="font-sans text-xs font-semibold tracking-[0.16em] text-fibre-400 uppercase">{t("contact")}</h2>
-          <ul className="mt-4 space-y-3 text-fibre-100">
-            {address ? (
-              <li className="flex gap-3">
-                <MapPin className="mt-0.5 size-4.5 shrink-0 text-fibre-400" aria-hidden="true" />
-                <span>{address}</span>
-              </li>
-            ) : null}
-            {settings.contactEmail ? (
-              <li className="flex gap-3">
-                <Mail className="mt-0.5 size-4.5 shrink-0 text-fibre-400" aria-hidden="true" />
-                <a href={`mailto:${settings.contactEmail}`} className="break-all hover:text-white">{settings.contactEmail}</a>
-              </li>
-            ) : null}
-            {settings.phone ? (
-              <li className="flex gap-3">
-                <Phone className="mt-0.5 size-4.5 shrink-0 text-fibre-400" aria-hidden="true" />
-                <a href={`tel:${settings.phone.replace(/\s/g, "")}`} className="hover:text-white">{settings.phone}</a>
-              </li>
-            ) : null}
-            {settings.whatsappNumber ? (
-              <li className="flex gap-3">
-                <MessageCircle className="mt-0.5 size-4.5 shrink-0 text-fibre-400" aria-hidden="true" />
-                <a href={whatsappLink(settings.whatsappNumber)} target="_blank" rel="noopener noreferrer" className="hover:text-white">
-                  {tCommon("chatOnWhatsapp")}
+
+        {settings.social.length ? (
+          <ul className="mt-10 flex flex-wrap gap-2" aria-label={t("follow")}>
+            {settings.social.map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="grid size-11 place-items-center rounded-full border border-cream/30 text-cream transition-colors hover:border-sprout hover:text-sprout"
+                  aria-label={`${link.label} ${tA11y("external")}`}
+                >
+                  <SocialIcon network={link.label} className="size-4.5" />
                 </a>
               </li>
-            ) : null}
-            <li>
-              <Link href="/contact" className="font-semibold text-white underline decoration-fibre-400 underline-offset-4">
-                {tNav("contact")}
-              </Link>
-            </li>
+            ))}
           </ul>
-        </div>
-      </div>
-      <div className="border-t border-fibre-100/10">
-        <div className="container-site flex flex-col gap-4 py-6 text-sm text-fibre-200 sm:flex-row sm:items-center sm:justify-between">
+        ) : null}
+
+        {/* Oversized brand wordmark (decorative logotype), stretched to the content width. */}
+        <svg viewBox="0 0 1280 140" className="mt-12 block h-auto w-full select-none lg:mt-16" aria-hidden="true" focusable="false">
+          <text x="0" y="124" textLength="1280" lengthAdjust="spacing" className="fill-cream/20 font-display font-bold" style={{ fontSize: 172.8 }}>
+            {settings.companyName}
+          </text>
+        </svg>
+
+        <div className="mt-10 flex flex-col gap-4 border-t border-cream pt-6 text-[0.8125rem] leading-[1.6] sm:flex-row sm:items-center sm:justify-between lg:mt-16">
           <p>
-            <CopyrightYear template={t.raw("rights") as string} company={settings.legalName ?? settings.companyName} />
-            <span className="mx-2" aria-hidden="true">·</span>
-            {t("madeIn")}
+            <CopyrightYear template={t.raw("rights") as string} company={settings.legalName ?? settings.companyName} /> {t("madeIn")}.
           </p>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-6">
             {navigation.legal.map((item) => (
-              <Link key={item.id} href={item.href} className="hover:text-white">
+              <Link key={item.id} href={item.href} className="hover:text-cream">
                 {item.label}
               </Link>
             ))}
-            <LanguageSwitcher tone="light" />
+            {terms ? (
+              <Link href="/terms" className="hover:text-cream">
+                {terms.title}
+              </Link>
+            ) : null}
+            <LocaleLinks />
           </div>
         </div>
       </div>

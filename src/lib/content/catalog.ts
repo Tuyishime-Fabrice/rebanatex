@@ -19,6 +19,7 @@ export interface ProductCard {
   name: string;
   shortDescription: string | null;
   material: string | null;
+  tags: string[];
   priceType: PriceType;
   price: number | null;
   currency: string;
@@ -75,6 +76,7 @@ export async function listProducts(params: ProductListParams): Promise<{ items: 
       name: row.name,
       shortDescription: row.short_description,
       material: row.material,
+      tags: row.tags ?? [],
       priceType: row.price_type,
       price: row.price === null ? null : Number(row.price),
       currency: row.currency,
@@ -116,6 +118,18 @@ export async function getProductCategories(locale: string): Promise<ProductCateg
   });
 }
 
+/** Number of published products per category slug (shop filter chips). */
+export async function getCategoryCounts(): Promise<Record<string, number>> {
+  "use cache";
+  cacheLife("content");
+  cacheTag(TAGS.products, TAGS.categories);
+  const supabase = getPublicClient();
+  if (!supabase) return {};
+  const { data, error } = await supabase.rpc("product_category_counts");
+  logQueryError("product_category_counts", error);
+  return Object.fromEntries((data ?? []).map((row) => [row.category_slug, Number(row.product_count)]));
+}
+
 export interface ProductDetail extends ProductCard {
   sku: string | null;
   categoryId: string | null;
@@ -126,6 +140,7 @@ export interface ProductDetail extends ProductCard {
   metaTitle: string | null;
   metaDescription: string | null;
   updatedAt: string;
+  highlights: string[];
   images: { id: string; path: string; alt: string | null; width: number | null; height: number | null }[];
   specifications: { id: string; label: string; value: string }[];
 }
@@ -141,7 +156,7 @@ export async function getProduct(slug: string, locale: string): Promise<ProductD
     .select(
       `id, slug, sku, category_id, price_type, price, currency, unit, min_order_quantity, availability,
        lead_time_days, is_featured, updated_at,
-       product_translations(locale, name, short_description, description, material, care_instructions, meta_title, meta_description),
+       product_translations(locale, name, short_description, description, material, care_instructions, meta_title, meta_description, highlights, tags),
        product_images(id, storage_path, alt_text, width, height, is_primary, sort_order),
        product_specifications(id, sort_order, product_specification_translations(locale, label, value)),
        product_categories(slug, product_category_translations(locale, name))`,
@@ -176,6 +191,8 @@ export async function getProduct(slug: string, locale: string): Promise<ProductD
     shortDescription: tr.short_description,
     description: tr.description,
     material: tr.material,
+    tags: tr.tags ?? [],
+    highlights: tr.highlights ?? [],
     careInstructions: tr.care_instructions,
     metaTitle: tr.meta_title,
     metaDescription: tr.meta_description,
@@ -231,7 +248,7 @@ export async function getProductsByIds(ids: string[], locale: string): Promise<P
     if (!tr) return [];
     const image = [...(row.product_images ?? [])].sort((a, b) => Number(b.is_primary) - Number(a.is_primary) || a.sort_order - b.sort_order)[0];
     return [{
-      id: row.id, slug: row.slug, name: tr.name, shortDescription: tr.short_description, material: tr.material,
+      id: row.id, slug: row.slug, name: tr.name, shortDescription: tr.short_description, material: tr.material, tags: [],
       priceType: row.price_type, price: row.price === null ? null : Number(row.price), currency: row.currency,
       unit: row.unit, availability: row.availability, isFeatured: row.is_featured, categorySlug: null, categoryName: null,
       imagePath: image?.storage_path ?? null, imageAlt: image?.alt_text ?? null,

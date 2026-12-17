@@ -69,6 +69,11 @@ const settingsSchema = z.object({
   tiktok_url: httpsUrl,
   logo_path: storedImage,
   default_og_image_path: storedImage,
+  announcement_href: z
+    .string()
+    .trim()
+    .refine((value) => !value || /^(\/[^\s]*|https:\/\/[^\s]+)$/.test(value), "Use a path such as /products or a full https:// address.")
+    .transform((value) => value || null),
   notification_emails: z
     .string()
     .transform((value) => [...new Set(value.split(/[\s,;]+/).map((item) => item.trim().toLowerCase()).filter(Boolean))])
@@ -77,6 +82,9 @@ const settingsSchema = z.object({
 });
 
 const translationSchema = z.object({
+  announcement: optionalText(200),
+  announcement_label: optionalText(60),
+  delivery_note: optionalText(1000),
   tagline: optionalText(200),
   footer_about: optionalText(600),
   opening_hours: optionalText(300),

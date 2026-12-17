@@ -25,6 +25,8 @@ export interface SiteSettings {
   footerAbout: string | null;
   openingHours: string | null;
   addressNote: string | null;
+  announcement: { text: string; label: string | null; href: string | null } | null;
+  deliveryNote: string | null;
 }
 
 const EMPTY_SETTINGS: SiteSettings = {
@@ -48,6 +50,8 @@ const EMPTY_SETTINGS: SiteSettings = {
   footerAbout: null,
   openingHours: null,
   addressNote: null,
+  announcement: null,
+  deliveryNote: null,
 };
 
 export async function getSiteSettings(locale: string): Promise<SiteSettings> {
@@ -62,12 +66,12 @@ export async function getSiteSettings(locale: string): Promise<SiteSettings> {
     supabase
       .from("site_settings")
       .select(
-        "company_name, legal_name, contact_email, sales_email, careers_email, phone, whatsapp_number, street_address, city, country, latitude, longitude, map_embed_url, facebook_url, instagram_url, linkedin_url, x_url, youtube_url, tiktok_url, logo_path, default_og_image_path",
+        "company_name, legal_name, contact_email, sales_email, careers_email, phone, whatsapp_number, street_address, city, country, latitude, longitude, map_embed_url, facebook_url, instagram_url, linkedin_url, x_url, youtube_url, tiktok_url, logo_path, default_og_image_path, announcement_href",
       )
       .maybeSingle(),
     supabase
       .from("site_settings_translations")
-      .select("locale, tagline, footer_about, opening_hours, address_note")
+      .select("locale, tagline, footer_about, opening_hours, address_note, announcement, announcement_label, delivery_note")
       .in("locale", localesFor(locale)),
   ]);
   logQueryError("site_settings", error ?? trError);
@@ -106,6 +110,8 @@ export async function getSiteSettings(locale: string): Promise<SiteSettings> {
     footerAbout: tr?.footer_about ?? null,
     openingHours: tr?.opening_hours ?? null,
     addressNote: tr?.address_note ?? null,
+    announcement: tr?.announcement ? { text: tr.announcement, label: tr.announcement_label ?? null, href: data.announcement_href } : null,
+    deliveryNote: tr?.delivery_note ?? null,
   };
 }
 

@@ -60,6 +60,8 @@ export function EmptyRow({ colSpan, children }: { colSpan: number; children: Rea
 }
 
 const STATUS_TONES: Record<string, BadgeTone> = {
+  subscribed: "green",
+  unsubscribed: "neutral",
   new: "info", received: "info", pending: "warning", draft: "neutral", read: "neutral",
   contacted: "fibre", in_progress: "fibre", under_review: "fibre", rescheduled: "fibre",
   quoted: "green", approved: "green", published: "green", open: "green", replied: "green", shortlisted: "green", interview: "green", offer: "green",

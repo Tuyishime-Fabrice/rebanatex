@@ -2,8 +2,8 @@
 
 Public website and content-management dashboard for RE-BANATEX, a Rwandan company making sustainable textiles from banana fibre.
 
-- **Public site**: home, about, manufacturing process, product catalogue with search, filters and quotation list, business solutions, sustainability and impact, gallery, news, careers with applications, contact, factory-visit requests, FAQ and privacy pages.
-- **Dashboard** (`/admin`): products and every public section, translations, media, inquiries and quotations, contact messages, factory visits, job openings and applications, site settings, staff accounts and roles, and an activity log.
+- **Public site**: home, about & team, manufacturing process, materials, product catalogue with search, category filters and a quotation "bag", business solutions, sustainability and impact, gallery, news, careers with applications, contact, factory-visit requests, FAQ and privacy pages.
+- **Dashboard** (`/admin`): products and every public section, translations, media, inquiries and quotations, contact messages, factory visits, newsletter sign-ups, job openings and applications, site settings, staff accounts and roles, and an activity log.
 - **No checkout or payments.** Products are priced, "from" priced or "price on request", and every product leads to an inquiry or quotation request.
 
 > **Before launch, read [docs/handover.md](docs/handover.md).** It lists the content, credentials and decisions only RE-BANATEX can provide (the website still contains development sample data until then).
@@ -13,6 +13,7 @@ Public website and content-management dashboard for RE-BANATEX, a Rwandan compan
 | Concern | Choice |
 | --- | --- |
 | Framework | Next.js 16 (App Router, Cache Components, Partial Prerendering), React 19, TypeScript (strict) |
+| Design | Figma "RE-BANATEX — Website Redesign": tokens in `src/app/globals.css`, fonts in `src/app/fonts.ts`, shared sections in `src/components/public/design-sections.tsx` |
 | Styling | Tailwind CSS 4, Lucide icons, Motion |
 | Data | Supabase: Postgres with row-level security on every table, Auth, Storage |
 | Forms | React Hook Form + Zod; the same schemas validate in the browser and in Server Actions |
@@ -75,6 +76,7 @@ The site runs at http://localhost:3000 and the dashboard at http://localhost:300
 | `npm run db:push` | Apply migrations to the linked hosted project (`supabase link` first) |
 | `npm run db:types` | Regenerate `src/lib/supabase/database.types.ts` after a schema change |
 | `npm run admin:create` | Create or promote a staff account (uses the service-role key; run from a trusted machine) |
+| `npm run content:import-design -- --manifest file.json` | Upload the Figma design's photos and logo to Storage and place them on empty image slots (see docs/handover.md) |
 
 ## Project structure
 

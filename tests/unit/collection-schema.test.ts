@@ -40,6 +40,14 @@ describe("coerceField", () => {
     expect("error" in coerceField(href, "javascript:alert(1)")).toBe(true);
   });
 
+  it("splits list fields into unique trimmed lines with limits", () => {
+    const list = field({ type: "list", max: 10, maxItems: 2 } as Partial<FieldConfig>);
+    expect(coerceField(list, " Bags \n\nBags\nShoes ")).toEqual({ value: ["Bags", "Shoes"] });
+    expect("error" in coerceField(list, "a\nb\nc")).toBe(true);
+    expect("error" in coerceField(list, "this entry is far too long")).toBe(true);
+    expect(coerceField(list, "")).toEqual({ value: [] });
+  });
+
   it("only accepts declared select options", () => {
     const select = field({ type: "select", options: [{ value: "draft", label: "Draft" }] } as Partial<FieldConfig>);
     expect(coerceField(select, "draft")).toEqual({ value: "draft" });

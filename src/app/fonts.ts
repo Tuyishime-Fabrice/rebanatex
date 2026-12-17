@@ -1,14 +1,22 @@
-import { Fraunces, Manrope } from "next/font/google";
+import { Hanken_Grotesk, Inter } from "next/font/google";
 
-/** Provisional brand typefaces (replace here to match the Figma file). */
-export const headingFont = Fraunces({
+/**
+ * Typefaces from the Figma design: Cabinet Grotesk (headings) and Inter (body).
+ *
+ * Cabinet Grotesk is distributed by Fontshare (ITF Free Font License) and is
+ * not on Google Fonts. Until its files are added, Hanken Grotesk — a close
+ * grotesk — stands in. To switch: put CabinetGrotesk-Variable.woff2 in
+ * src/app/fonts/ and replace headingFont with
+ *   localFont({ src: "./fonts/CabinetGrotesk-Variable.woff2", variable: "--font-heading", display: "swap", weight: "100 900" })
+ * (import localFont from "next/font/local").
+ */
+export const headingFont = Hanken_Grotesk({
   subsets: ["latin", "latin-ext"],
   variable: "--font-heading",
   display: "swap",
-  axes: ["opsz", "SOFT"],
 });
 
-export const bodyFont = Manrope({
+export const bodyFont = Inter({
   subsets: ["latin", "latin-ext"],
   variable: "--font-body",
   display: "swap",

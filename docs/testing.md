@@ -18,20 +18,26 @@ CI (`.github/workflows/ci.yml`) runs every suite on pushes to `main` and on pull
 
 ## Latest results
 
-Run on 16 December 2026 against a freshly reset local database (`supabase db reset`), Node 22, Playwright 1.63 (Chromium):
+Run on 17 December 2026, after the Figma redesign, against a local database reset to the seed (`supabase db reset`), Node 22, Playwright 1.63 (Chromium):
 
 | Check | Result |
 | --- | --- |
 | Lint | ✅ no errors, no warnings |
 | Typecheck | ✅ |
-| Unit tests | ✅ 52 / 52 |
-| Translation check | ✅ fr 307/307 keys (draft, needs review); rw 0/307 (falls back to English, disabled) |
-| Database security tests | ✅ 34 / 34 |
-| End-to-end + accessibility | ✅ 73 / 73 (run twice in a row to confirm the suite is repeatable) |
+| Unit tests | ✅ 54 / 54 |
+| Translation check | ✅ fr 389/389 keys (draft, needs review); rw 0/389 (falls back to English, disabled) |
+| Database security tests | ✅ 36 / 36 (now includes the newsletter table) |
+| End-to-end + accessibility | ✅ 81 / 81, desktop and mobile; axe WCAG 2.2 AA on 15 public and 5 dashboard pages |
 | Production build | ✅ no warnings; public pages are prerendered shells with streamed data |
 | Production smoke test (`next start`) | ✅ public pages 200, unknown URL 404, admin `no-store` and `noindex`, security headers present |
 
 The CI workflow itself has not run yet: it starts when this branch is merged or a pull request is opened. It uses the same commands as above.
+
+## Issues found while implementing the Figma design and fixed
+
+- **Duplicate list entries counted against the limit.** Product highlights and tags counted duplicates before removing them, so a valid list could be rejected.
+- **Ambiguous accessible names.** The newsletter field and the forms' "Email address" field shared a name, and so did the header search link and the shop search box. They now have distinct names.
+- **Decorative lettering failed contrast checks.** The footer wordmark and the faded phase numbers now render as SVG, the way the design intends. WCAG exempts logotypes and pure decoration from contrast rules.
 
 ## Issues found by testing and fixed
 

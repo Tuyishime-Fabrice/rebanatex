@@ -13,13 +13,18 @@ export default async function SettingsPage() {
   const supabase = await createSupabaseServerClient();
   const [{ data: settings }, { data: translations }, languages] = await Promise.all([
     supabase.from("site_settings").select("*").maybeSingle(),
-    supabase.from("site_settings_translations").select("locale, tagline, footer_about, opening_hours, address_note"),
+    supabase.from("site_settings_translations").select("locale, tagline, footer_about, opening_hours, address_note, announcement, announcement_label, delivery_note"),
     getAdminLanguages(supabase),
   ]);
   const base = Object.fromEntries(
     Object.entries(settings ?? {}).map(([key, value]) => [key, Array.isArray(value) ? value.join("\n") : value === null || value === undefined ? "" : String(value)]),
   );
-  const tr = Object.fromEntries((translations ?? []).map((row) => [row.locale, { tagline: row.tagline ?? "", footer_about: row.footer_about ?? "", opening_hours: row.opening_hours ?? "", address_note: row.address_note ?? "" }]));
+  const tr = Object.fromEntries(
+    (translations ?? []).map((row) => [
+      row.locale,
+      Object.fromEntries(Object.entries(row).filter(([key]) => key !== "locale").map(([key, value]) => [key, value ?? ""])) as Record<string, string>,
+    ]),
+  );
   return (
     <>
       <PageHeader title="Site settings" description="Company details, contact channels and social links shown across the website, and who receives form notifications." />

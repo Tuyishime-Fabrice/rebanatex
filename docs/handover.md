@@ -2,12 +2,37 @@
 
 The website and dashboard are built, tested and ready to deploy. They deliberately contain **no invented company facts**: no made-up statistics, team members, history, contact details, prices or testimonials. The items below need input from RE-BANATEX. Most are entered in the dashboard; nothing needs a developer unless marked **(developer)**.
 
-## 1. Blocked during the build
+## 1. Figma design and the current website
+
+The site follows the Figma file **"RE-BANATEX — Website Redesign (Copy)"** (the copy that was shared; the original file was never accessible to the account used for the build).
+
+**Implemented from the design:**
+- Design system: colours, type scale, radii, pill buttons, eyebrows, header with announcement bar, footer.
+- Pages: Home, Shop, Product, About & Team (with profile pop-ups), Our Process, Materials and Contact.
+- Copy: the design's real text is used as default content. Placeholders were not carried over.
+
+**Built to match but not in the file:** Business, Sustainability, Gallery, Careers, News, FAQ, Visit and Quote pages follow the same design language.
+
+**Still to do:**
 
 | Item | Status | What is needed |
 | --- | --- | --- |
-| **Figma design** | The file could not be opened: the Figma account connected to the build has only a View seat on its own team and no access to the file. Figma returned "could not access the requested file" (checked again at the end of the build). | Share the file (at least "can view") with the account used for development, or export the key screens (home, product listing, product detail, one content page, mobile navigation) as PNGs. The current visual design was created from the brief: forest green and natural fibre tones, a serif display face and a sans body. The design tokens live in `src/app/globals.css` and can be aligned with the Figma file once it is accessible **(developer)**. |
-| **Content from www.rebanatex.rw** | The build environment's network did not allow access to the current website, so none of its text or images were reused. | Either allow access so the content can be migrated, or enter it directly in the dashboard (sections 3–5). |
+| **Design photos and logo** | Collected and mapped to their places on the site, but not yet downloaded: the build environment's network does not allow `www.figma.com`, where Figma serves the files. | Once that host is allowed, run `npm run content:import-design -- --manifest <manifest.json>` against each environment **(developer)**. The manifest is kept outside the repository because its links are temporary (they expire after 7 days); downloaded files are cached in `.design-assets/`. Alternatively, upload the photos in Dashboard → Media and pick them on each page. |
+| **Heading typeface** | The design uses **Cabinet Grotesk** (Fontshare). Hanken Grotesk stands in because Fontshare is not reachable from the build environment. | Add `CabinetGrotesk-Variable.woff2` to `src/app/fonts/` and switch the one line described in `src/app/fonts.ts` **(developer)**. |
+| **Partner logos strip** | The design shows a scrolling strip of 12 logos without names. | Add each partner with its name and logo in Dashboard → Content library → Partners; the strip appears automatically. |
+| **Content from www.rebanatex.rw** | Not reachable from the build environment, so nothing was migrated. | Allow access so it can be migrated, or enter it in the dashboard (sections 3–5). |
+
+**Decisions made where the design and the brief differ (please confirm):**
+
+| Design | Implemented | Why |
+| --- | --- | --- |
+| Shopping bag, "Add to bag", cart pop-up with **"Check out"** | The same bag and pop-up, but it holds the **quotation list**: "Add to quote" and "Request quotation". | The brief rules out checkout and payments. |
+| "[Price]", "Lorem ipsum" team bios, "[add policy]", "[lead time]", "+250 780 000 000" | Left out. Empty fields hide their element. | Placeholders must not be published. |
+| Materials: "Office to office delivery", "Tile visualization", "Testing sample for free" | Not published. Add them as page sections with keys `offer-1`, `offer-2`… (Content library → Sections, page Materials). | The design repeats the mission text under these titles. They are commitments only RE-BANATEX can word. |
+| Footer "Subscribe" | A working newsletter sign-up. Addresses appear in Dashboard → Newsletter with CSV export. | The brief forbids buttons that do nothing. Sending newsletters needs an email tool of your choice. |
+| Founder story section (About) | Appears when a section with key `founder` is added (heading = name, text = bio, image = portrait). | The design's bio is placeholder text. |
+| "Delivery policy" in the value strip and the product "Delivery & returns" panel | Shown only when Site settings → Delivery & returns has text. | The design has no real policy text. |
+| Language links "EN / FR" | Shows every enabled language. | French is drafted; Kinyarwanda can follow. |
 
 ## 2. Accounts and credentials (developer / IT)
 
@@ -23,6 +48,8 @@ The website and dashboard are built, tested and ready to deploy. They deliberate
 - [ ] Street address, city, coordinates, and the **Google Maps embed address** (Google Maps → Share → Embed a map → copy the `src` address only).
 - [ ] Opening hours and directions note.
 - [ ] Social media links. Only the networks you fill in are shown.
+- [ ] **Announcement bar** text and link (top of every page), and the **Delivery & returns** text.
+- [ ] The design shows `info@rebanatex.com` and `+250 795 451 751`. Confirm these and enter them in Site settings; the site's domain is `rebanatex.rw`.
 - [ ] **Logo**: a transparent PNG or WebP (the site shows a text wordmark until then). Also a **default sharing image** (1200 × 630). Until one is uploaded, a plain branded card is generated.
 - [ ] **Notification recipients**: who receives inquiries, messages, visit requests and applications.
 - [ ] Review the default tagline and footer text (written from the brief).
@@ -33,7 +60,7 @@ The default page titles and introductions in `supabase/migrations/…07_referenc
 
 - [ ] **About**: story, mission, vision, innovation, values, team members (publish a photo only with the person's consent), milestones.
 - [ ] **Manufacturing process**: each stage, with photos.
-- [ ] **Products and categories**:
+- [ ] **Products and categories**: the design's catalogue (Laptop Bag, Carry Bag, Backpack, Eco-Friendly Shoes, Slides & Sandals, Biodegradable Fabric, Custom Orders, with categories Bags, Footwear, Fabric and Custom) is loaded as development sample data only. Enter the real catalogue, including **highlights** and **tags** for each product:
   - names, descriptions, material, care, specifications and photos with alt text
   - pricing: fixed, "from", or "price on request"
   - currency, unit, minimum order quantity and lead time

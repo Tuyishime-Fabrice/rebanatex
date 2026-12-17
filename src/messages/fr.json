@@ -30,7 +30,13 @@
     "faq": "FAQ",
     "quote": "Devis",
     "privacy": "Politique de confidentialité",
-    "requestQuote": "Demander un devis"
+    "requestQuote": "Demander un devis",
+    "shop": "Boutique",
+    "materials": "Matières",
+    "customOrders": "Sur mesure",
+    "search": "Rechercher dans la boutique",
+    "terms": "Conditions d’utilisation",
+    "viewAllProducts": "Voir tous les produits"
   },
   "language": {
     "label": "Langue",
@@ -38,12 +44,19 @@
   },
   "footer": {
     "company": "Entreprise",
-    "products": "Produits et services",
+    "products": "Boutique",
     "support": "Assistance",
     "contact": "Contact",
     "follow": "Suivez-nous",
-    "rights": "© {year} {company}. Tous droits réservés.",
-    "madeIn": "Fabriqué au Rwanda"
+    "rights": "© {year} {company}.",
+    "madeIn": "Fabriqué au Rwanda",
+    "newsletterTitle": "Rejoignez notre aventure durable.",
+    "newsletterLead": "Histoires de durabilité et nouveautés produits dans votre boîte mail.",
+    "newsletterPlaceholder": "Votre adresse e-mail",
+    "subscribe": "S’inscrire",
+    "subscribed": "Merci — vous êtes inscrit(e).",
+    "newsletterNote": "Désinscription possible à tout moment. Voir notre <link>politique de confidentialité</link>.",
+    "newsletterEmail": "Adresse e-mail pour la newsletter"
   },
   "common": {
     "learnMore": "En savoir plus",
@@ -72,8 +85,8 @@
     "businessInquiry": "Demande professionnelle",
     "featuredTitle": "Produits à la une",
     "featuredLead": "Matières et pièces finies fabriquées à partir de fibre de bananier.",
-    "processTitle": "Du tronc de bananier au textile",
-    "processLead": "Chaque produit commence par un tronc qui, autrement, serait laissé à se décomposer.",
+    "processTitle": "De la ferme au tissu en {count, plural, =3 {trois étapes} =4 {quatre étapes} =5 {cinq étapes} other {# étapes}}.",
+    "processLead": "Nous transformons des troncs de bananier qui seraient autrement perdus en textiles durables, avec des agriculteurs, des ingénieurs et des artisans locaux à chaque étape.",
     "processCta": "Voir tout le processus",
     "impactTitle": "Durabilité et impact",
     "impactLead": "Sous-produits agricoles, savoir-faire local et fabrication responsable.",
@@ -83,20 +96,45 @@
     "galleryTitle": "Au cœur de RE-BANATEX",
     "galleryCta": "Ouvrir la galerie",
     "testimonialsTitle": "Ce que disent nos partenaires",
-    "newsTitle": "Dernières actualités"
+    "newsTitle": "Dernières actualités",
+    "heroPrimary": "Découvrir la collection",
+    "heroSecondary": "Voir le processus",
+    "partnersLabel": "Partenaires et distinctions",
+    "collectionEyebrow": "Notre collection",
+    "collectionTitle": "Faits pour être portés. Faits pour retourner à la terre.",
+    "viewAllProducts": "Voir tous les produits",
+    "processEyebrow": "Notre processus",
+    "fabricBadge": "Se décompose naturellement, sans laisser d’empreinte.",
+    "orderFabric": "Commander du tissu",
+    "requestCustomisation": "Demander une personnalisation",
+    "price": "Prix"
   },
   "about": {
     "valuesTitle": "Nos valeurs",
     "milestonesTitle": "Étapes clés",
-    "teamTitle": "Notre équipe",
-    "partnersTitle": "Partenaires et distinctions"
+    "teamTitle": "Les personnes derrière RE-BANATEX.",
+    "partnersTitle": "Partenaires et distinctions",
+    "founderStory": "L’histoire de notre fondateur",
+    "standFor": "Nos engagements",
+    "principle": "Principe",
+    "principlesEyebrow": "Nos principes",
+    "purposeTitle": "Notre raison d’être et notre cap.",
+    "teamEyebrow": "Notre équipe",
+    "joinTeam": "Rejoindre l’équipe",
+    "careersEyebrow": "Carrières",
+    "careersTitle": "Grandissez avec nous.",
+    "careersLead": "Un environnement collaboratif où créativité et durabilité vont de pair.",
+    "openProfile": "Lire le profil de {name}",
+    "closeProfile": "Fermer le profil"
   },
   "process": {
     "stagesTitle": "Les étapes",
     "ctaTitle": "Venez le voir sur place",
     "ctaBody": "Écoles, acheteurs et partenaires peuvent demander une visite guidée de notre site de production.",
     "ctaButton": "Demander une visite",
-    "empty": "Le processus de fabrication sera bientôt publié ici."
+    "empty": "Le processus de fabrication sera bientôt publié ici.",
+    "watch": "Regarder : de la tige au tissu",
+    "phase": "Étape"
   },
   "sustainability": {
     "metricsTitle": "Notre impact en chiffres",
@@ -154,14 +192,36 @@
     "leadTimeDays": "{days, plural, one {# jour} other {# jours}}",
     "requestQuote": "Demander un devis",
     "askQuestion": "Poser une question sur ce produit",
-    "addToQuote": "Ajouter à la liste de devis",
+    "addToQuote": "Ajouter au devis",
     "inQuote": "Dans la liste de devis",
     "removeFromQuote": "Retirer",
     "related": "Produits similaires",
     "notFound": "Ce produit n’est pas disponible.",
     "gallery": "Images du produit",
     "imageOf": "Image {index} sur {total}",
-    "showImage": "Afficher l’image {index}"
+    "showImage": "Afficher l’image {index}",
+    "loading": "Chargement…",
+    "decrease": "Diminuer la quantité de {name}",
+    "increase": "Augmenter la quantité de {name}",
+    "viewProduct": "Voir le produit",
+    "all": "Tout",
+    "quantity": "Quantité",
+    "updateQuote": "Mettre à jour le devis",
+    "updatedInQuote": "Ajouté à votre devis",
+    "addedAnnouncement": "{quantity} × {name} ajouté(s) à votre liste de devis.",
+    "inQuoteHint": "Ce produit est dans votre liste de devis.",
+    "viewQuote": "Voir la liste de devis",
+    "contactToOrder": "Nous contacter pour commander",
+    "questions": "Des questions ?",
+    "materialsCare": "Matières et entretien",
+    "detailsDimensions": "Détails et dimensions",
+    "impact": "Impact",
+    "impactText": "Fabriqué à partir de troncs de bananier achetés aux agriculteurs locaux après la récolte — une matière qui serait autrement brûlée — et tissé à la main par des artisans au Rwanda. La fibre de bananier est 100 % biodégradable.",
+    "delivery": "Livraison et retours",
+    "lifeTitle": "La vie de cette pièce, de la tige à la finition.",
+    "exploreProcess": "Découvrir notre processus",
+    "alsoLike": "Vous aimerez aussi",
+    "leadTimeText": "Délai {days, plural, one {# jour} other {# jours}}"
   },
   "quote": {
     "listTitle": "Votre liste de devis",
@@ -171,7 +231,13 @@
     "quantity": "Quantité",
     "notes": "Remarques pour cet article",
     "formTitle": "Vos coordonnées",
-    "itemsCount": "{count, plural, one {# article} other {# articles}}"
+    "itemsCount": "{count, plural, one {# article} other {# articles}}",
+    "close": "Fermer",
+    "estimate": "Total estimé",
+    "estimateNote": "Les articles « à partir de » ou « sur demande » sont confirmés dans votre devis.",
+    "viewList": "Voir la liste",
+    "request": "Demander un devis",
+    "questions": "Des questions ?"
   },
   "business": {
     "servicesTitle": "Comment nous travaillons avec les entreprises",
@@ -229,12 +295,18 @@
   },
   "contact": {
     "detailsTitle": "Coordonnées",
-    "formTitle": "Envoyez-nous un message",
+    "formTitle": "Contactez-nous",
     "findUs": "Nous trouver",
     "mapTitle": "Carte indiquant l’emplacement de RE-BANATEX",
     "businessPrompt": "Vous cherchez un devis ou un partenariat professionnel ?",
     "businessLink": "Utilisez le formulaire de demande professionnelle",
-    "notConfigured": "Nos coordonnées seront bientôt publiées. Veuillez utiliser le formulaire ci-dessous."
+    "notConfigured": "Nos coordonnées seront bientôt publiées. Veuillez utiliser le formulaire ci-dessous.",
+    "readyTitle": "Nous sommes toujours prêts à vous aider !",
+    "readyLead": "Une question sur un produit, une commande ou un partenariat ? Écrivez-nous ou appelez-nous — notre équipe vous répondra.",
+    "callCenter": "Service client",
+    "location": "Notre adresse",
+    "email": "Notre e-mail",
+    "social": "Réseaux sociaux"
   },
   "visit": {
     "formTitle": "Demander une visite",
@@ -373,5 +445,19 @@
     "errorTitle": "Une erreur s’est produite",
     "errorBody": "Une erreur inattendue s’est produite. Veuillez réessayer.",
     "retry": "Réessayer"
+  },
+  "values": {
+    "biodegradableTitle": "100 % biodégradable",
+    "biodegradableText": "Fibre de bananier renouvelable plutôt que des synthétiques.",
+    "handwovenTitle": "Tissé à la main au Rwanda",
+    "handwovenText": "Fabriqué par des artisans locaux rémunérés équitablement.",
+    "deliveryTitle": "Livraison",
+    "customTitle": "Sur mesure et personnalisé",
+    "customText": "Votre logo, taille ou couleur, sur demande."
+  },
+  "materials": {
+    "offersLabel": "Ce que nous proposons",
+    "fabricEyebrow": "Matières textiles",
+    "fabricTitle": "Notre tissu"
   }
 }

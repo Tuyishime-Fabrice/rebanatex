@@ -1,5 +1,4 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { ChevronRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { absoluteUrl, jsonLd, localizedPath } from "@/lib/seo";
@@ -27,16 +26,16 @@ export async function Breadcrumbs({ items, className }: { items: Crumb[]; classN
   };
   return (
     <nav aria-label={t("breadcrumb")} className={className}>
-      <ol className="flex flex-wrap items-center gap-1.5 text-sm text-ink-500">
+      <ol className="flex flex-wrap items-center gap-1.5 text-[0.8125rem] leading-[1.6] text-ink-500">
         {all.map((crumb, index) => (
           <li key={index} className="flex items-center gap-1.5">
-            {index > 0 ? <ChevronRight className="size-3.5 text-ink-300" aria-hidden="true" /> : null}
+            {index > 0 ? <span aria-hidden="true">/</span> : null}
             {crumb.href && index < all.length - 1 ? (
-              <Link href={crumb.href} className="hover:text-ink-900 hover:underline">
+              <Link href={crumb.href} className="hover:text-forest-900 hover:underline">
                 {crumb.label}
               </Link>
             ) : (
-              <span aria-current={index === all.length - 1 ? "page" : undefined} className={cn(index === all.length - 1 && "text-ink-700")}>
+              <span aria-current={index === all.length - 1 ? "page" : undefined} className={cn(index === all.length - 1 && "text-ink-950")}>
                 {crumb.label}
               </span>
             )}

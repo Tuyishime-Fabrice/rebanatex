@@ -23,7 +23,9 @@ export type FieldType =
   | "date"
   | "datetime"
   | "image"
-  | "icon";
+  | "icon"
+  /** One entry per line, stored as a text[] column. */
+  | "list";
 
 export type RelationKey = "categories" | "pages" | "navigation";
 
@@ -45,6 +47,8 @@ export interface FieldConfig {
   default?: string | number | boolean;
   /** Half-width layout in the form grid. */
   half?: boolean;
+  /** For list fields: maximum number of entries. */
+  maxItems?: number;
 }
 
 export interface ListColumn {
@@ -137,6 +141,8 @@ export const COLLECTIONS: CollectionConfig[] = [
       { name: "description", label: "Full description", type: "markdown" },
       { name: "material", label: "Material", type: "text", max: 200 },
       { name: "care_instructions", label: "Care instructions", type: "markdown" },
+      { name: "highlights", label: "Highlights", type: "list", max: 80, maxItems: 8, hint: "Short selling points shown as chips on the product page, one per line (e.g. Reinforced stitching)." },
+      { name: "tags", label: "Tags", type: "list", max: 40, maxItems: 6, hint: "Short labels shown on product cards and used by search, one per line (e.g. Corporate)." },
       ...metaFields,
     ],
   },

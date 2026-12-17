@@ -2,16 +2,19 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { MessageCircle } from "lucide-react";
+import { MessageCircle, Plus } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import { TextLink } from "@/components/ui/action-link";
+import { ProcessPhases } from "@/components/public/design-sections";
+import { ProductPurchase } from "@/components/public/product-purchase";
+import { getProcessSteps } from "@/lib/content/company";
 import { InquiryForm } from "@/components/forms/inquiry-form";
-import { AddToQuoteButton } from "@/components/public/add-to-quote";
 import { Breadcrumbs } from "@/components/public/breadcrumbs";
 import { ProductGrid } from "@/components/public/product-card";
 import { ProductGallery } from "@/components/public/product-gallery";
-import { AvailabilityBadge, PriceLabel } from "@/components/public/product-meta";
+import { PriceLabel } from "@/components/public/product-meta";
 import { buttonClasses } from "@/components/ui/button";
 import { RichText } from "@/components/ui/rich-text";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { getProduct, getRelatedProducts } from "@/lib/content/catalog";
 import { getSiteSettings } from "@/lib/content/site";
 import { absoluteUrl, buildMetadata, jsonLd, localizedPath } from "@/lib/seo";
@@ -38,7 +41,7 @@ async function ProductDetails({ params }: Pick<PageProps<"/[locale]/products/[sl
   const t = await getTranslations("products");
   const tNav = await getTranslations("nav");
   const tCommon = await getTranslations("common");
-  const related = await getRelatedProducts(product, locale);
+  const [related, steps] = await Promise.all([getRelatedProducts(product, locale), getProcessSteps(locale)]);
 
   const facts: { label: string; value: string }[] = [];
   if (product.material) facts.push({ label: t("material"), value: product.material });
@@ -72,97 +75,148 @@ async function ProductDetails({ params }: Pick<PageProps<"/[locale]/products/[sl
       : {}),
   };
 
+  const contactEmail = settings.salesEmail ?? settings.contactEmail;
+  const status = [t(`availability.${product.availability}`), product.leadTimeDays ? t("leadTimeText", { days: product.leadTimeDays }) : null].filter(Boolean).join(" · ");
+  const details: { label: string; value: string }[] = [
+    ...product.specifications.map((spec) => ({ label: spec.label, value: spec.value })),
+    ...facts.filter((fact) => fact.label !== t("material")),
+  ];
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
-      <div className="container-site pt-8">
-        <Breadcrumbs
-          items={[
-            { label: tNav("products"), href: "/products" },
-            ...(product.categorySlug && product.categoryName ? [{ label: product.categoryName, href: `/products?category=${product.categorySlug}` }] : []),
-            { label: product.name },
-          ]}
-        />
-      </div>
-      <article className="container-site grid gap-10 py-10 lg:grid-cols-2 lg:gap-16 lg:py-14">
-        <ProductGallery images={product.images} productName={product.name} />
-        <div>
-          {product.categoryName ? <p className="eyebrow mb-3">{product.categoryName}</p> : null}
-          <h1 className="text-4xl leading-tight sm:text-5xl">{product.name}</h1>
-          <div className="mt-5 flex flex-wrap items-center gap-4">
-            <PriceLabel priceType={product.priceType} price={product.price} currency={product.currency} unit={product.unit} locale={locale} className="text-xl font-semibold" />
-            <AvailabilityBadge availability={product.availability} />
-          </div>
-          {product.shortDescription ? <p className="mt-6 text-lg leading-relaxed text-ink-700">{product.shortDescription}</p> : null}
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#inquiry" className={buttonClasses("primary", "lg")}>
-              {t("requestQuote")}
-            </a>
-            <AddToQuoteButton productId={product.id} size="lg" />
-            {settings.whatsappNumber ? (
-              <a
-                href={whatsappLink(settings.whatsappNumber, `${product.name} — ${productUrl}`)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={buttonClasses("ghost", "lg")}
-              >
-                <MessageCircle className="size-4" aria-hidden="true" />
-                {tCommon("chatOnWhatsapp")}
-              </a>
-            ) : null}
-          </div>
-          {facts.length ? (
-            <dl className="mt-10 grid grid-cols-2 gap-px border border-ink-900/10 bg-ink-900/10">
-              {facts.map((fact) => (
-                <div key={fact.label} className="bg-fibre-50 p-4">
-                  <dt className="text-xs font-semibold tracking-wide text-ink-500 uppercase">{fact.label}</dt>
-                  <dd className="mt-1 font-medium">{fact.value}</dd>
+      <article>
+        <div className="container-site pt-8 pb-16 lg:pb-[102px]">
+          <Breadcrumbs
+            items={[
+              { label: tNav("shop"), href: "/products" },
+              ...(product.categorySlug && product.categoryName ? [{ label: product.categoryName, href: `/products?category=${product.categorySlug}` }] : []),
+              { label: product.name },
+            ]}
+          />
+          <div className="mt-7 grid gap-10 lg:grid-cols-[627fr_509fr] lg:gap-16">
+            <ProductGallery images={product.images} productName={product.name} label={product.categoryName} />
+            <div className="flex flex-col gap-7">
+              <div className="flex flex-col gap-3.5">
+                <h1 className="heading-2 title-case">{product.name}</h1>
+                <PriceLabel
+                  priceType={product.priceType}
+                  price={product.price}
+                  currency={product.currency}
+                  unit={product.unit}
+                  locale={locale}
+                  className="font-display text-[1.375rem] font-medium text-ink-950"
+                />
+              </div>
+              {product.shortDescription || product.description ? (
+                <div className="text-base leading-[1.6] text-ink-600">
+                  {product.description ? <RichText content={product.description} /> : <p>{product.shortDescription}</p>}
                 </div>
-              ))}
-            </dl>
-          ) : null}
-          {product.description ? (
-            <section className="mt-10" aria-labelledby="details-heading">
-              <h2 id="details-heading" className="mb-4 text-2xl">
-                {t("details")}
-              </h2>
-              <RichText content={product.description} />
-            </section>
-          ) : null}
-          {product.specifications.length ? (
-            <section className="mt-10" aria-labelledby="specs-heading">
-              <h2 id="specs-heading" className="mb-4 text-2xl">
-                {t("specifications")}
-              </h2>
-              <table className="w-full text-left text-sm">
-                <tbody>
-                  {product.specifications.map((spec) => (
-                    <tr key={spec.id} className="border-b border-ink-900/10">
-                      <th scope="row" className="w-2/5 py-3 pr-4 font-semibold">
-                        {spec.label}
-                      </th>
-                      <td className="py-3 text-ink-700">{spec.value}</td>
-                    </tr>
+              ) : null}
+              {product.highlights.length ? (
+                <ul className="flex flex-wrap gap-2" aria-label={t("details")}>
+                  {product.highlights.map((item) => (
+                    <li key={item} className="chip">
+                      {item}
+                    </li>
                   ))}
-                </tbody>
-              </table>
-            </section>
-          ) : null}
-          {product.careInstructions ? (
-            <section className="mt-10" aria-labelledby="care-heading">
-              <h2 id="care-heading" className="mb-4 text-2xl">
-                {t("care")}
-              </h2>
-              <RichText content={product.careInstructions} />
-            </section>
-          ) : null}
+                </ul>
+              ) : null}
+              <div className="flex flex-col gap-3 border-t border-fibre-200 pt-6">
+                <div className="flex items-center justify-between gap-4">
+                  <p className="text-sm font-medium text-ink-950">{t("quantity")}</p>
+                  <p className="text-[0.8125rem] text-ink-500">{status}</p>
+                </div>
+                <ProductPurchase
+                  productId={product.id}
+                  productName={product.name}
+                  priceType={product.priceType}
+                  price={product.price}
+                  currency={product.currency}
+                  minQuantity={product.minOrderQuantity}
+                />
+                <a href="#inquiry" className={buttonClasses("outline", "lg", "w-full")}>
+                  {t("contactToOrder")}
+                </a>
+                {settings.whatsappNumber ? (
+                  <a
+                    href={whatsappLink(settings.whatsappNumber, `${product.name} — ${productUrl}`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={buttonClasses("ghost", "md", "w-full")}
+                  >
+                    <MessageCircle className="size-4" aria-hidden="true" />
+                    {tCommon("chatOnWhatsapp")}
+                  </a>
+                ) : null}
+                {contactEmail || settings.phone ? (
+                  <p className="text-right text-[0.8125rem] text-ink-500">
+                    {t("questions")}{" "}
+                    {contactEmail ? (
+                      <a href={`mailto:${contactEmail}`} className="text-forest-900 hover:underline">
+                        {contactEmail}
+                      </a>
+                    ) : null}
+                    {contactEmail && settings.phone ? " · " : null}
+                    {settings.phone ? (
+                      <a href={`tel:${settings.phone.replace(/\s/g, "")}`} className="text-forest-900 hover:underline">
+                        {settings.phone}
+                      </a>
+                    ) : null}
+                  </p>
+                ) : null}
+              </div>
+              <div className="border-t border-fibre-200">
+                {product.material || product.careInstructions ? (
+                  <Disclosure title={t("materialsCare")} open>
+                    {product.material ? <p>{product.material}</p> : null}
+                    {product.careInstructions ? <RichText content={product.careInstructions} className="mt-3" /> : null}
+                  </Disclosure>
+                ) : null}
+                {details.length ? (
+                  <Disclosure title={t("detailsDimensions")}>
+                    <dl>
+                      {details.map((item) => (
+                        <div key={item.label} className="flex justify-between gap-6 border-b border-fibre-200 py-2.5 last:border-0">
+                          <dt className="text-ink-500">{item.label}</dt>
+                          <dd className="text-right font-medium text-ink-950">{item.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </Disclosure>
+                ) : null}
+                <Disclosure title={t("impact")}>
+                  <p>{t("impactText")}</p>
+                </Disclosure>
+                {settings.deliveryNote ? (
+                  <Disclosure title={t("delivery")}>
+                    <p className="whitespace-pre-line">{settings.deliveryNote}</p>
+                  </Disclosure>
+                ) : null}
+              </div>
+            </div>
+          </div>
         </div>
       </article>
 
-      <section id="inquiry" className="scroll-mt-24 border-t border-ink-900/10 bg-fibre-100 py-16 lg:py-20" aria-labelledby="inquiry-heading">
+      <ProcessPhases
+        steps={steps.slice(0, 4)}
+        title={t("lifeTitle")}
+        variant="timeline"
+        action={
+          <Link href="/process" className={buttonClasses("light", "md", "self-start lg:self-auto")}>
+            {t("exploreProcess")}
+          </Link>
+        }
+      />
+
+      <section id="inquiry" className="scroll-mt-28 border-b border-fibre-200 py-16 lg:py-20" aria-labelledby="inquiry-heading">
         <div className="container-site grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeading id="inquiry-heading" title={t("askQuestion")} lead={product.name} />
+            <h2 id="inquiry-heading" className="heading-3 title-case">
+              {t("askQuestion")}
+            </h2>
+            <p className="mt-3 text-base text-ink-600">{product.name}</p>
           </div>
           <div className="lg:col-span-8">
             <InquiryForm variant="product" productId={product.id} productName={product.name} sourcePath={`/products/${product.slug}`} />
@@ -171,19 +225,36 @@ async function ProductDetails({ params }: Pick<PageProps<"/[locale]/products/[sl
       </section>
 
       {related.length ? (
-        <section className="container-site py-16 lg:py-20" aria-labelledby="related-heading">
-          <SectionHeading id="related-heading" title={t("related")} className="mb-10" />
-          <ProductGrid products={related} />
+        <section className="container-site pt-16 pb-20 lg:pt-20 lg:pb-[115px]" aria-labelledby="related-heading">
+          <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <h2 id="related-heading" className="heading-2 title-case">
+              {t("alsoLike")}
+            </h2>
+            <TextLink href="/products">{tNav("viewAllProducts")}</TextLink>
+          </div>
+          <ProductGrid products={related.slice(0, 3)} />
         </section>
       ) : null}
     </>
   );
 }
 
+function Disclosure({ title, open, children }: { title: string; open?: boolean; children: React.ReactNode }) {
+  return (
+    <details className="group border-b border-fibre-200" open={open}>
+      <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-4 font-medium text-ink-950 [&::-webkit-details-marker]:hidden">
+        {title}
+        <Plus className="size-[18px] shrink-0 transition-transform duration-200 group-open:rotate-45" aria-hidden="true" />
+      </summary>
+      <div className="max-w-[520px] pb-5 text-[0.9375rem] leading-[1.6] text-ink-600">{children}</div>
+    </details>
+  );
+}
+
 function ProductSkeleton() {
   return (
     <div className="container-site grid gap-10 py-16 lg:grid-cols-2" aria-hidden="true">
-      <div className="aspect-[4/5] animate-pulse bg-fibre-200" />
+      <div className="aspect-square animate-pulse rounded-lg bg-fibre-100" />
       <div className="space-y-4">
         <div className="h-10 w-3/4 animate-pulse bg-fibre-200" />
         <div className="h-5 w-1/3 animate-pulse bg-fibre-200" />

@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Globe } from "lucide-react";
 import { Suspense, useTransition } from "react";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { enabledLocales, localeLabels, type Locale } from "@/i18n/config";
 import { cn } from "@/lib/utils";
 
@@ -50,5 +50,43 @@ function Switcher({ className, tone = "dark" }: SwitcherProps) {
         ))}
       </select>
     </label>
+  );
+}
+
+/** Inline "EN / FR" links (footer), each pointing at the same page in that language. */
+export function LocaleLinks({ className }: { className?: string }) {
+  if (enabledLocales.length < 2) return null;
+  return (
+    <Suspense fallback={<span className={className} aria-hidden="true" />}>
+      <LocaleLinksInner className={className} />
+    </Suspense>
+  );
+}
+
+function LocaleLinksInner({ className }: { className?: string }) {
+  const t = useTranslations("language");
+  const locale = useLocale();
+  const pathname = usePathname();
+  return (
+    <nav aria-label={t("label")} className={className}>
+      <ul className="flex items-center">
+        {enabledLocales.map((code, index) => (
+          <li key={code} className="flex items-center">
+            {index > 0 ? <span className="px-1.5 text-mist" aria-hidden="true">/</span> : null}
+            <Link
+              href={pathname}
+              locale={code}
+              lang={localeLabels[code].htmlLang}
+              hrefLang={localeLabels[code].htmlLang}
+              aria-current={code === locale ? "true" : undefined}
+              className={cn("uppercase hover:text-cream", code === locale ? "text-cream" : "text-mist")}
+            >
+              <span aria-hidden="true">{code}</span>
+              <span className="sr-only">{localeLabels[code].native}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }

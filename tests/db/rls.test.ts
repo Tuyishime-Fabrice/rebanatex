@@ -47,7 +47,7 @@ describe.skipIf(!isLocal || !anonKey || !serviceKey)("row-level security (local 
   });
 
   describe("anonymous visitors", () => {
-    const privateTables = ["inquiries", "inquiry_items", "inquiry_notes", "contact_messages", "tour_requests", "job_applications", "job_application_files", "profiles", "user_roles", "activity_log", "rate_limits", "media_assets"];
+    const privateTables = ["inquiries", "inquiry_items", "inquiry_notes", "contact_messages", "tour_requests", "job_applications", "job_application_files", "profiles", "user_roles", "activity_log", "rate_limits", "media_assets", "newsletter_subscribers"];
 
     it.each(privateTables)("cannot read %s", async (table) => {
       const { data, error } = await anon.from(table).select("*").limit(1);
@@ -59,6 +59,11 @@ describe.skipIf(!isLocal || !anonKey || !serviceKey)("row-level security (local 
       expect(error).not.toBeNull();
       const { error: msgError } = await anon.from("contact_messages").insert({ full_name: "Direct", email: "x@example.com", subject: "Hi", message: "Bypassing the form", consent_given: true });
       expect(msgError).not.toBeNull();
+    });
+
+    it("cannot add newsletter addresses directly", async () => {
+      const { error } = await anon.from("newsletter_subscribers").insert({ email: "direct@example.com", consent_given: true });
+      expect(error).not.toBeNull();
     });
 
     it("cannot call the rate-limit function", async () => {

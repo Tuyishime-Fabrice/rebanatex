@@ -1,43 +1,53 @@
 @import "tailwindcss";
 
 /*
- * RE-BANATEX design tokens.
+ * RE-BANATEX design tokens, taken from the Figma file
+ * "RE-BANATEX — Website Redesign" (variables in brackets).
  *
- * NOTE: the Figma source of truth could not be accessed when this was built.
- * These tokens are a provisional, brand-appropriate system (forest green,
- * natural fibre neutrals, a raw-fibre accent). Every colour, font, radius and
- * spacing value used by components is defined here, so aligning the site with
- * the Figma file is a change to this block (and the fonts in src/app/fonts.ts).
+ * Headings use Cabinet Grotesk in the design. Until its font files are added
+ * (see src/app/fonts.ts) Hanken Grotesk stands in; body text is Inter.
  */
 @theme {
-  --color-forest-950: #102017;
-  --color-forest-900: #17301f;
-  --color-forest-800: #1f4029;
-  --color-forest-700: #2a5536;
-  --color-forest-600: #3a6c47;
-  --color-forest-100: #e3ece4;
-  --color-forest-50: #f1f6f1;
+  /* Forest: brand and dark sections (color/bg/inverse …) */
+  --color-forest-950: #041f1e;
+  --color-forest-900: #062e2d; /* bg/inverse, text/brand, border/brand */
+  --color-forest-800: #0b3836; /* bg/inverse-raised */
+  --color-forest-700: #0e3d3b; /* bg/inverse-subtle */
+  --color-forest-600: #1d5250;
+  --color-forest-100: #e1e9e4;
+  --color-forest-50: #f0f4f1;
 
-  --color-leaf-600: #557528;
-  --color-leaf-500: #6b8f3a;
-  --color-leaf-100: #e9f0dc;
+  /* Sprout accent (bg/accent) */
+  --color-sprout: #c6da6b;
+  --color-sprout-600: #a9bf4d;
+  --color-leaf-600: #4b5e5b; /* text/eyebrow */
+  --color-leaf-500: #c6da6b;
+  --color-leaf-100: #eef3d4;
 
-  --color-fibre-50: #faf8f3;
-  --color-fibre-100: #f4efe4;
-  --color-fibre-200: #e8dfcc;
-  --color-fibre-300: #d8c8a6;
-  --color-fibre-400: #c4a873;
-  --color-fibre-500: #a98a4f;
-  --color-fibre-700: #6e5830;
+  /* Cream highlight (bg/highlight, text/on-inverse, border/on-inverse) */
+  --color-cream: #f3e8bc;
 
-  --color-ink-950: #151613;
-  --color-ink-900: #1f201c;
-  --color-ink-700: #3d4039;
-  --color-ink-600: #53574e;
-  --color-ink-500: #676b61;
-  --color-ink-300: #b9bbb3;
-  --color-ink-200: #d9dad4;
-  --color-ink-100: #ecece8;
+  /* Page neutrals */
+  --color-fibre-50: #fbf9f3;  /* bg/page */
+  --color-fibre-100: #efede5; /* bg/surface */
+  --color-fibre-200: #e4e0d3; /* border/default */
+  --color-fibre-300: #c9c4b4; /* border/strong */
+  --color-fibre-400: #e6d9a3;
+  --color-fibre-500: #b9a978;
+  --color-fibre-700: #6e6342;
+
+  /* Text */
+  --color-ink-950: #0d1f1e; /* text/primary */
+  --color-ink-900: #0d1f1e;
+  --color-ink-800: #2f403e; /* text/secondary-strong */
+  --color-ink-700: #353e39; /* body text */
+  --color-ink-600: #3d4f4d; /* text/secondary */
+  --color-ink-500: #56625f; /* text/muted */
+  --color-ink-300: #b9bfb9;
+  --color-ink-200: #d9dcd5;
+  --color-ink-100: #ecede8;
+  --color-mist: #c9d2c8;      /* text/on-inverse-muted */
+  --color-mist-light: #e6e9e1; /* text/on-image-muted */
 
   --color-danger-700: #a32618;
   --color-danger-50: #fdf1ef;
@@ -47,13 +57,17 @@
   --color-warning-50: #fdf6e7;
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-heading), ui-serif, Georgia, serif;
+  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
 
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
+  /* radius/* */
+  --radius-xs: 4px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
 
-  --container-site: 78rem;
+  /* 1280px content inside 80px gutters at the 1440px design width */
+  --container-site: 90rem;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -74,9 +88,13 @@
   }
 
   h1, h2, h3, h4 {
-    @apply font-display text-ink-950;
-    letter-spacing: -0.015em;
+    @apply font-display font-medium text-forest-900;
     text-wrap: balance;
+  }
+
+  /* The design sets display headings in title case (English only). */
+  :lang(en) .title-case {
+    text-transform: capitalize;
   }
 
   p {
@@ -84,12 +102,17 @@
   }
 
   ::selection {
-    @apply bg-forest-800 text-fibre-50;
+    @apply bg-sprout text-forest-900;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-forest-700);
+    outline: 2px solid var(--color-forest-900);
     outline-offset: 3px;
+  }
+  .bg-forest-900 :focus-visible,
+  .bg-forest-800 :focus-visible,
+  .fibre-texture-dark :focus-visible {
+    outline-color: var(--color-sprout);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -108,11 +131,46 @@
 
 @layer components {
   .container-site {
-    @apply mx-auto w-full max-w-(--container-site) px-5 sm:px-8 lg:px-10;
+    @apply mx-auto w-full max-w-(--container-site) px-5 sm:px-8 lg:px-12 xl:px-20;
   }
 
+  /* Eyebrow/M · 12 with the sprout dot */
   .eyebrow {
-    @apply text-xs font-semibold tracking-[0.16em] text-leaf-600 uppercase;
+    @apply inline-flex items-center gap-2.5 text-xs font-medium tracking-[0.14em] text-leaf-600 uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply size-2 shrink-0 rounded-xs bg-sprout;
+    box-shadow: 0 0 0 3px rgb(6 46 45 / 0.1);
+  }
+  .bg-forest-900 .eyebrow,
+  .eyebrow-inverse {
+    @apply text-mist;
+  }
+  .bg-forest-900 .eyebrow::before,
+  .eyebrow-inverse::before {
+    box-shadow: none;
+  }
+
+  /* Heading/H2 · 48/50, scaled down on small screens */
+  .heading-2 {
+    @apply font-display text-[2.125rem] leading-[1.08] font-medium sm:text-[2.6rem] lg:text-5xl lg:leading-[50px];
+  }
+  /* Heading/H3 · 38/50 */
+  .heading-3 {
+    @apply font-display text-[1.75rem] leading-tight font-medium lg:text-[2.375rem] lg:leading-[50px];
+  }
+
+  /* Pull quote with the forest rule (About and Impact sections) */
+  .callout {
+    @apply border-l-[3px] border-forest-900 py-5 pl-5 font-display text-[1.375rem] leading-snug text-ink-700;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full bg-fibre-100 px-3 py-1.5 text-[0.8125rem] leading-[1.6] text-ink-800;
+  }
+  .tag {
+    @apply inline-flex items-center rounded-full border border-fibre-200 px-2.5 py-[3px] text-xs leading-[1.6] text-ink-600;
   }
 
   /* Subtle woven-fibre texture used where an image is not yet available. */
@@ -124,14 +182,14 @@
   }
 
   .fibre-texture-dark {
-    background-color: var(--color-forest-900);
+    background-color: var(--color-forest-700);
     background-image:
-      repeating-linear-gradient(90deg, rgb(196 168 115 / 0.08) 0 1px, transparent 1px 7px),
-      repeating-linear-gradient(0deg, rgb(196 168 115 / 0.06) 0 1px, transparent 1px 9px);
+      repeating-linear-gradient(90deg, rgb(243 232 188 / 0.06) 0 1px, transparent 1px 7px),
+      repeating-linear-gradient(0deg, rgb(243 232 188 / 0.05) 0 1px, transparent 1px 9px);
   }
 
   .prose-content {
-    @apply text-[1.0625rem] leading-relaxed text-ink-700;
+    @apply text-base leading-[1.6] text-ink-700;
   }
   .prose-content > * + * {
     @apply mt-5;
@@ -149,7 +207,10 @@
     @apply list-decimal space-y-2 pl-6;
   }
   .prose-content a {
-    @apply font-medium text-forest-700 underline decoration-fibre-400 underline-offset-4 hover:decoration-forest-700;
+    @apply font-medium text-forest-900 underline decoration-sprout decoration-2 underline-offset-4 hover:decoration-forest-900;
+  }
+  .prose-content blockquote {
+    @apply border-l-[3px] border-forest-900 py-5 pl-5 font-display text-[1.375rem] leading-snug text-ink-700;
   }
   .prose-content strong {
     @apply font-semibold text-ink-900;
@@ -175,4 +236,49 @@
     opacity: 1;
     transform: none;
   }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@layer components {
+  /* Process phases: "- **Title** text" list items render as two key points. */
+  .phase-points ul {
+    @apply mt-6 grid list-none gap-6 border-t border-fibre-200 pt-5 pl-0 sm:grid-cols-2;
+  }
+  .phase-points li {
+    @apply text-[0.8125rem] leading-[1.6] text-ink-500;
+  }
+  .phase-points li strong {
+    @apply mb-1 block text-sm font-semibold text-ink-950;
+  }
+}
+
+/* Contact card: underline fields on the sage panel (labels stay visible).
+   Unlayered so it overrides the inputs' own utility classes. */
+.form-underline :is(input:not([type="checkbox"]), textarea, select) {
+  border-width: 0 0 1px;
+  border-color: rgb(86 98 95 / 0.45);
+  border-radius: 0;
+  background: transparent;
+  padding-left: 0;
+  padding-right: 0;
+  box-shadow: none;
+}
+.form-underline :is(input, textarea, select):focus {
+  border-color: var(--color-forest-900);
+  box-shadow: 0 1px 0 0 var(--color-forest-900);
+}
+.form-underline label {
+  font-weight: 400;
+  color: var(--color-ink-600);
+}
+.form-underline button[type="submit"] {
+  width: 100%;
 }

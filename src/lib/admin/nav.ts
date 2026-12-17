@@ -20,6 +20,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
       { href: "/admin/inquiries", label: "Inquiries & quotes", icon: "inbox", capability: "operations" },
       { href: "/admin/messages", label: "Contact messages", icon: "mail", capability: "operations" },
       { href: "/admin/visits", label: "Factory visits", icon: "calendar", capability: "operations" },
+      { href: "/admin/subscribers", label: "Newsletter", icon: "mail-plus", capability: "operations" },
     ],
   },
   {

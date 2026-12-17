@@ -3,8 +3,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * Safe renderer for the small Markdown subset editors use in the CMS:
- * paragraphs, "## " / "### " headings, "- " and "1. " lists, **bold**,
- * *italic* and [links](https://…). Produces React elements only — no raw HTML
+ * paragraphs, "## " / "### " headings, "- " and "1. " lists, "> " callouts,
+ * **bold**, *italic* and [links](https://…). Produces React elements only — no raw HTML
  * is ever injected, so editor content cannot execute scripts.
  */
 export function RichText({ content, className }: { content: string | null | undefined; className?: string }) {
@@ -14,6 +14,7 @@ export function RichText({ content, className }: { content: string | null | unde
 
 type Block =
   | { type: "p"; text: string }
+  | { type: "quote"; text: string }
   | { type: "h2" | "h3"; text: string }
   | { type: "ul" | "ol"; items: string[] };
 
@@ -32,13 +33,26 @@ function toBlocks(source: string): Block[] {
     list = null;
   };
 
+  let quoteOpen = false;
   for (const raw of lines) {
     const line = raw.trim();
     if (!line) {
       flushParagraph();
       flushList();
+      quoteOpen = false;
       continue;
     }
+    const quote = /^>\s?(.*)$/.exec(line);
+    if (quote) {
+      flushParagraph();
+      flushList();
+      const previous = blocks[blocks.length - 1];
+      if (quoteOpen && previous?.type === "quote") previous.text = `${previous.text} ${quote[1]}`.trim();
+      else blocks.push({ type: "quote", text: quote[1] });
+      quoteOpen = true;
+      continue;
+    }
+    quoteOpen = false;
     const heading = /^(#{2,3})\s+(.*)$/.exec(line);
     if (heading) {
       flushParagraph();
@@ -73,6 +87,8 @@ function parseBlocks(source: string): ReactNode[] {
         return <h2 key={index}>{inline(block.text)}</h2>;
       case "h3":
         return <h3 key={index}>{inline(block.text)}</h3>;
+      case "quote":
+        return <blockquote key={index}>{inline(block.text)}</blockquote>;
       case "ul":
         return (
           <ul key={index}>
@@ -134,6 +150,7 @@ export function plainText(content: string | null | undefined): string {
   if (!content) return "";
   return content
     .replace(/^#{1,6}\s+/gm, "")
+    .replace(/^>\s?/gm, "")
     .replace(/^[-*]\s+/gm, "")
     .replace(/\*\*([^*]+)\*\*/g, "$1")
     .replace(/\*([^*]+)\*/g, "$1")

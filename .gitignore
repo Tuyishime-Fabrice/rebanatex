@@ -50,3 +50,6 @@ supabase/.branches
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Figma design images downloaded by scripts/import-design-assets.mjs
+/.design-assets/

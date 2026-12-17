@@ -32,6 +32,12 @@ const GROUPS: { title: string; fields: TextFieldDef[] }[] = [
     ],
   },
   {
+    title: "Announcement bar",
+    fields: [
+      { name: "announcement_href", label: "Announcement link", type: "url", hint: "Where the link in the bar at the top of every page goes, e.g. /products. The text is set per language below; leave the text empty to hide the bar." },
+    ],
+  },
+  {
     title: "Contact channels",
     fields: [
       { name: "contact_email", label: "General email", type: "email" },
@@ -66,10 +72,13 @@ const GROUPS: { title: string; fields: TextFieldDef[] }[] = [
 ];
 
 const TRANSLATED: TextFieldDef[] = [
+  { name: "announcement", label: "Announcement text", hint: "Shown in the bar at the top of every page." },
+  { name: "announcement_label", label: "Announcement link text", placeholder: "Shop the collection" },
   { name: "tagline", label: "Tagline", hint: "Short line used in the footer and as the default description." },
   { name: "footer_about", label: "Footer description", type: "textarea" },
   { name: "opening_hours", label: "Opening hours", type: "textarea", placeholder: "Monday–Friday, 8:00–17:00" },
   { name: "address_note", label: "Directions / address note", type: "textarea" },
+  { name: "delivery_note", label: "Delivery & returns", type: "textarea", hint: "Shown on every product page and in the shop's value strip. Only describe the policy RE-BANATEX actually offers." },
 ];
 
 export function SettingsForm({ base, translations, languages, emailConfigured }: { base: Values; translations: TranslationValues; languages: FormLanguage[]; emailConfigured: boolean }) {

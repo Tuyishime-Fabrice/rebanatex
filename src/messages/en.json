@@ -30,7 +30,13 @@
     "faq": "FAQ",
     "quote": "Quotation",
     "privacy": "Privacy policy",
-    "requestQuote": "Request a quote"
+    "requestQuote": "Request a quote",
+    "shop": "Shop",
+    "materials": "Materials",
+    "customOrders": "Custom Orders",
+    "search": "Search the shop",
+    "terms": "Terms of service",
+    "viewAllProducts": "View all products"
   },
   "language": {
     "label": "Language",
@@ -38,12 +44,19 @@
   },
   "footer": {
     "company": "Company",
-    "products": "Products & services",
+    "products": "Shop",
     "support": "Support",
     "contact": "Contact",
     "follow": "Follow us",
-    "rights": "© {year} {company}. All rights reserved.",
-    "madeIn": "Made in Rwanda"
+    "rights": "© {year} {company}.",
+    "madeIn": "Made in Rwanda",
+    "newsletterTitle": "Join our sustainable journey.",
+    "newsletterLead": "Sustainability stories and product updates in your inbox.",
+    "newsletterPlaceholder": "Your email address",
+    "subscribe": "Subscribe",
+    "subscribed": "Thank you — you are subscribed.",
+    "newsletterNote": "Unsubscribe at any time. See our <link>privacy policy</link>.",
+    "newsletterEmail": "Email address for the newsletter"
   },
   "common": {
     "learnMore": "Learn more",
@@ -72,8 +85,8 @@
     "businessInquiry": "Business inquiry",
     "featuredTitle": "Featured products",
     "featuredLead": "Materials and finished pieces made from banana fibre.",
-    "processTitle": "From banana stem to textile",
-    "processLead": "Every product starts with a stem that would otherwise be left to decompose.",
+    "processTitle": "From farm to fabric in {count, plural, =3 {three phases} =4 {four phases} =5 {five phases} other {# phases}}.",
+    "processLead": "We transform banana stems that would otherwise go to waste into durable textiles, with farmers, local engineers and artisans at every step.",
     "processCta": "See the full process",
     "impactTitle": "Sustainability & impact",
     "impactLead": "Agricultural by-products, local skills and responsible manufacturing.",
@@ -83,20 +96,45 @@
     "galleryTitle": "Inside RE-BANATEX",
     "galleryCta": "Open the gallery",
     "testimonialsTitle": "What partners say",
-    "newsTitle": "Latest news"
+    "newsTitle": "Latest news",
+    "heroPrimary": "Shop the collection",
+    "heroSecondary": "View the process",
+    "partnersLabel": "Partners and recognition",
+    "collectionEyebrow": "Our collection",
+    "collectionTitle": "Made to be carried. Made to return to the soil.",
+    "viewAllProducts": "View all products",
+    "processEyebrow": "Our process",
+    "fabricBadge": "Breaks down naturally, leaving no footprint.",
+    "orderFabric": "Order fabric",
+    "requestCustomisation": "Request customisation",
+    "price": "Price"
   },
   "about": {
     "valuesTitle": "Our values",
     "milestonesTitle": "Milestones",
-    "teamTitle": "Our team",
-    "partnersTitle": "Partners & recognition"
+    "teamTitle": "The people behind RE-BANATEX.",
+    "partnersTitle": "Partners & recognition",
+    "founderStory": "Our founder story",
+    "standFor": "What we stand for",
+    "principle": "Principle",
+    "principlesEyebrow": "Our principles",
+    "purposeTitle": "Our purpose and future direction.",
+    "teamEyebrow": "Our team",
+    "joinTeam": "Join our team",
+    "careersEyebrow": "Careers",
+    "careersTitle": "Grow with us.",
+    "careersLead": "A collaborative environment where creativity and sustainability go hand in hand.",
+    "openProfile": "Read {name}'s profile",
+    "closeProfile": "Close profile"
   },
   "process": {
     "stagesTitle": "The stages",
     "ctaTitle": "See it in person",
     "ctaBody": "Schools, buyers and partners can request a guided visit of our production facility.",
     "ctaButton": "Request a visit",
-    "empty": "The manufacturing process will be published here soon."
+    "empty": "The manufacturing process will be published here soon.",
+    "watch": "Watch: stem to fabric",
+    "phase": "Phase"
   },
   "sustainability": {
     "metricsTitle": "Our impact in numbers",
@@ -154,14 +192,36 @@
     "leadTimeDays": "{days, plural, one {# day} other {# days}}",
     "requestQuote": "Request a quotation",
     "askQuestion": "Ask about this product",
-    "addToQuote": "Add to quotation list",
+    "addToQuote": "Add to quote",
     "inQuote": "In quotation list",
     "removeFromQuote": "Remove",
     "related": "Related products",
     "notFound": "This product is not available.",
     "gallery": "Product images",
     "imageOf": "Image {index} of {total}",
-    "showImage": "Show image {index}"
+    "showImage": "Show image {index}",
+    "loading": "Loading…",
+    "decrease": "Decrease quantity of {name}",
+    "increase": "Increase quantity of {name}",
+    "viewProduct": "View product",
+    "all": "All",
+    "quantity": "Quantity",
+    "updateQuote": "Update quote",
+    "updatedInQuote": "Added to your quote",
+    "addedAnnouncement": "{quantity} × {name} added to your quotation list.",
+    "inQuoteHint": "This product is in your quotation list.",
+    "viewQuote": "View quotation list",
+    "contactToOrder": "Contact us to order",
+    "questions": "Questions?",
+    "materialsCare": "Materials & care",
+    "detailsDimensions": "Details & dimensions",
+    "impact": "Impact",
+    "impactText": "Made from banana stems bought from local farmers after harvest — material that would otherwise be burned — and hand-woven by artisans in Rwanda. Banana fiber is 100% biodegradable.",
+    "delivery": "Delivery & returns",
+    "lifeTitle": "The life of this piece, from stem to finish.",
+    "exploreProcess": "Explore our process",
+    "alsoLike": "You may also like",
+    "leadTimeText": "Lead time {days, plural, one {# day} other {# days}}"
   },
   "quote": {
     "listTitle": "Your quotation list",
@@ -171,7 +231,13 @@
     "quantity": "Quantity",
     "notes": "Notes for this item",
     "formTitle": "Your details",
-    "itemsCount": "{count, plural, one {# item} other {# items}}"
+    "itemsCount": "{count, plural, one {# item} other {# items}}",
+    "close": "Close",
+    "estimate": "Estimated total",
+    "estimateNote": "Items priced “from” or “on request” are confirmed in your quotation.",
+    "viewList": "View list",
+    "request": "Request quotation",
+    "questions": "Questions?"
   },
   "business": {
     "servicesTitle": "How we work with businesses",
@@ -229,12 +295,18 @@
   },
   "contact": {
     "detailsTitle": "Contact details",
-    "formTitle": "Send us a message",
+    "formTitle": "Get in touch",
     "findUs": "Find us",
     "mapTitle": "Map showing the RE-BANATEX location",
     "businessPrompt": "Looking for a quotation or a business partnership?",
     "businessLink": "Use the business inquiry form",
-    "notConfigured": "Contact details will be published soon. Please use the form below."
+    "notConfigured": "Contact details will be published soon. Please use the form below.",
+    "readyTitle": "We are always ready to help you!",
+    "readyLead": "Questions about a product, an order or a partnership? Send us a message, call or write — our team will get back to you.",
+    "callCenter": "Call center",
+    "location": "Our location",
+    "email": "Our email",
+    "social": "Social network"
   },
   "visit": {
     "formTitle": "Request a visit",
@@ -373,5 +445,19 @@
     "errorTitle": "Something went wrong",
     "errorBody": "An unexpected error occurred. Please try again.",
     "retry": "Try again"
+  },
+  "values": {
+    "biodegradableTitle": "100% biodegradable",
+    "biodegradableText": "Renewable banana fiber instead of synthetics.",
+    "handwovenTitle": "Hand-woven in Rwanda",
+    "handwovenText": "Made by local artisans earning fair incomes.",
+    "deliveryTitle": "Delivery",
+    "customTitle": "Custom & branded",
+    "customText": "Your logo, size or colour, on request."
+  },
+  "materials": {
+    "offersLabel": "What we offer",
+    "fabricEyebrow": "Fabric materials",
+    "fabricTitle": "Our fabric"
   }
 }

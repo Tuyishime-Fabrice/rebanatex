@@ -13,6 +13,7 @@ import {
   applicationSubmitSchema,
   contactSchema,
   inquirySchema,
+  newsletterSchema,
   tourSchema,
   type ApplicationFileMeta,
 } from "@/lib/validation/public-forms";
@@ -110,6 +111,42 @@ export async function submitContactMessage(input: unknown): Promise<FormResult> 
     `/admin/messages/${id}`,
     data.email,
   );
+  return { ok: true };
+}
+
+// ---------------------------------------------------------------------------
+// Newsletter sign-up
+// ---------------------------------------------------------------------------
+/**
+ * Stores a newsletter sign-up. The response is the same whether or not the
+ * address was already subscribed, so the form cannot be used to find out
+ * who is on the list. Re-subscribing clears an earlier unsubscribe.
+ */
+export async function subscribeNewsletter(input: unknown): Promise<FormResult> {
+  const parsed = newsletterSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "validation", fieldErrors: fieldErrors(parsed.error) };
+  const data = parsed.data;
+
+  const guarded = await guard("newsletter", data, { max: 5, window: 3600 });
+  if ("error" in guarded) return { ok: false, error: guarded.error };
+
+  const { error } = await getServiceClient()
+    .from("newsletter_subscribers")
+    .upsert(
+      {
+        email: data.email,
+        locale: normalizeLocale(data.locale),
+        consent_given: true,
+        source_path: data.sourcePath?.startsWith("/") ? data.sourcePath : null,
+        ip_hash: guarded.meta.ipHash,
+        unsubscribed_at: null,
+      },
+      { onConflict: "email" },
+    );
+  if (error) {
+    console.error("[newsletter] insert failed", error.message);
+    return { ok: false, error: "generic" };
+  }
   return { ok: true };
 }
 

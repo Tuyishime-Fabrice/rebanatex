@@ -37,3 +37,11 @@ describe("RichText", () => {
     expect(plainText("## Heading\n**Bold** [link](https://x.y)")).toBe("Heading Bold link");
   });
 });
+
+describe("RichText callouts", () => {
+  it("renders > lines as a blockquote and merges consecutive lines", () => {
+    const out = html("Intro.\n\n> First line\n> second line\n\n> Another");
+    expect(out).toContain("<blockquote>First line second line</blockquote>");
+    expect(out).toContain("<blockquote>Another</blockquote>");
+  });
+});

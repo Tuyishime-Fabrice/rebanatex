@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { readUsers, signIn } from "./support";
 
-const PUBLIC = ["/", "/about", "/process", "/products", "/business", "/sustainability", "/gallery", "/careers", "/news", "/contact", "/visit", "/faq", "/quote"];
+const PUBLIC = ["/", "/about", "/process", "/materials", "/products", "/business", "/sustainability", "/gallery", "/careers", "/news", "/contact", "/visit", "/faq", "/quote"];
 
 async function audit(page: import("@playwright/test").Page) {
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();

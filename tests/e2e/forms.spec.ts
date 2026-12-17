@@ -20,7 +20,7 @@ test.describe("public forms", () => {
     await page.goto("/contact");
     await page.waitForLoadState("networkidle");
     await page.getByLabel("Full name").fill("E2E Visitor");
-    await page.getByLabel("Email address").fill("visitor@example.com");
+    await page.getByRole("main").getByLabel("Email address").fill("visitor@example.com");
     await page.getByLabel("Subject").fill("Automated test");
     await page.locator("textarea[name=message]").fill("This message was sent by the automated test suite.");
     await page.getByRole("checkbox").check();
@@ -33,7 +33,7 @@ test.describe("public forms", () => {
     await page.goto("/contact");
     await page.waitForLoadState("networkidle");
     await page.getByLabel("Full name").fill("Fast Bot");
-    await page.getByLabel("Email address").fill("bot@example.com");
+    await page.getByRole("main").getByLabel("Email address").fill("bot@example.com");
     await page.getByLabel("Subject").fill("Spam");
     await page.locator("textarea[name=message]").fill("Buy now buy now buy now buy now.");
     await page.getByRole("checkbox").check();
@@ -50,20 +50,33 @@ test.describe("public forms", () => {
     for (const href of links) {
       await page.goto(href!);
       await page.waitForLoadState("networkidle");
-      await page.getByRole("button", { name: "Add to quotation list" }).click();
-      await expect(page.getByRole("button", { name: "In quotation list" })).toBeVisible();
+      await page.waitForLoadState("networkidle");
+      await page.getByRole("button", { name: /^Add to quote/ }).click();
+      await expect(page.getByRole("button", { name: /Added to your quote/ })).toBeVisible();
     }
     await page.goto("/quote");
     await page.waitForLoadState("networkidle");
     await expect(page.getByText(`${links.length} items`)).toBeVisible();
     await page.getByLabel("Quantity").first().fill("50");
     await page.getByLabel("Full name").fill("E2E Buyer");
-    await page.getByLabel("Email address").fill("buyer@example.com");
+    await page.getByRole("main").getByLabel("Email address").fill("buyer@example.com");
     await page.locator("textarea[name=message]").fill("Please quote these items for delivery to Kigali.");
     await page.getByRole("checkbox").check();
     await waitMinimumFillTime(page);
     await page.getByRole("button", { name: "Request quotation" }).click();
     await expect(page.getByText(/Your reference is RBX-\d{4}-\d+/)).toBeVisible();
+  });
+
+  test("newsletter sign-up confirms only after saving", async ({ page }) => {
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    const footer = page.locator("footer");
+    await footer.getByRole("button", { name: "Subscribe" }).click();
+    await expect(footer.getByRole("alert")).toBeVisible();
+    await footer.getByLabel("Email address for the newsletter").fill(`news-${Date.now()}@example.com`);
+    await waitMinimumFillTime(page);
+    await footer.getByRole("button", { name: "Subscribe" }).click();
+    await expect(footer.getByText("Thank you — you are subscribed.")).toBeVisible();
   });
 
   test("business inquiry preselects the service from the link", async ({ page }) => {
@@ -77,7 +90,7 @@ test.describe("public forms", () => {
     await page.waitForLoadState("networkidle");
     const date = new Date(Date.now() + 10 * 864e5).toISOString().slice(0, 10);
     await page.getByLabel("Full name").fill("E2E School");
-    await page.getByLabel("Email address").fill("school@example.com");
+    await page.getByRole("main").getByLabel("Email address").fill("school@example.com");
     await page.getByLabel("Phone number").fill("+250 788 123 456");
     await page.getByLabel("Preferred date").fill(date);
     await page.getByLabel("Number of visitors").fill("25");
@@ -95,7 +108,7 @@ test.describe("public forms", () => {
     test.skip((await role.count()) === 0, "No open positions in the database");
     await role.click();
     await page.getByLabel("Full name").fill("E2E Applicant");
-    await page.getByLabel("Email address").fill(`applicant-${Date.now()}@example.com`);
+    await page.getByRole("main").getByLabel("Email address").fill(`applicant-${Date.now()}@example.com`);
     await page.getByLabel("Phone number").fill("+250 788 123 457");
     await page.getByLabel(/CV/).setInputFiles({ name: "cv.pdf", mimeType: "application/pdf", buffer: PDF });
     await page.getByRole("checkbox").check();

@@ -4,95 +4,91 @@
 -- below is illustrative and must be replaced by RE-BANATEX's verified content.
 -- =============================================================================
 
--- Categories ---------------------------------------------------------------------
+-- Categories (from the Figma design) ---------------------------------------------
 insert into public.product_categories (id, slug, sort_order) values
-  ('10000000-0000-0000-0000-000000000001', 'fibre-and-yarn', 1),
-  ('10000000-0000-0000-0000-000000000002', 'fabrics', 2),
-  ('10000000-0000-0000-0000-000000000003', 'home-and-living', 3),
-  ('10000000-0000-0000-0000-000000000004', 'accessories', 4);
+  ('10000000-0000-0000-0000-000000000001', 'bags', 1),
+  ('10000000-0000-0000-0000-000000000002', 'footwear', 2),
+  ('10000000-0000-0000-0000-000000000003', 'fabric', 3),
+  ('10000000-0000-0000-0000-000000000004', 'custom', 4);
 
 insert into public.product_category_translations (category_id, locale, name, description) values
-  ('10000000-0000-0000-0000-000000000001', 'en', 'Fibre & yarn', 'Raw and processed banana fibre for spinning, weaving and craft.'),
-  ('10000000-0000-0000-0000-000000000002', 'en', 'Fabrics', 'Woven banana fibre and blended fabrics.'),
-  ('10000000-0000-0000-0000-000000000003', 'en', 'Home & living', 'Table linen, decor and furnishings.'),
-  ('10000000-0000-0000-0000-000000000004', 'en', 'Accessories', 'Bags and small accessories.'),
-  ('10000000-0000-0000-0000-000000000001', 'fr', 'Fibres et fils', 'Fibre de bananier brute et transformée pour le filage, le tissage et l''artisanat.'),
-  ('10000000-0000-0000-0000-000000000002', 'fr', 'Tissus', 'Tissus tissés en fibre de bananier et tissus mélangés.');
+  ('10000000-0000-0000-0000-000000000001', 'en', 'Bags', 'Laptop bags, carry bags and backpacks made from banana fiber.'),
+  ('10000000-0000-0000-0000-000000000002', 'en', 'Footwear', 'Breathable banana fiber shoes, slides and sandals.'),
+  ('10000000-0000-0000-0000-000000000003', 'en', 'Fabric', 'Hand-woven banana fiber fabric.'),
+  ('10000000-0000-0000-0000-000000000004', 'en', 'Custom', 'Bespoke products and packaging for your brand.'),
+  ('10000000-0000-0000-0000-000000000001', 'fr', 'Sacs', 'Sacs pour ordinateur, cabas et sacs à dos en fibre de bananier.'),
+  ('10000000-0000-0000-0000-000000000003', 'fr', 'Tissu', 'Tissu en fibre de bananier tissé à la main.');
 
--- Products ----------------------------------------------------------------------
+-- Products (catalogue shown in the Figma design; prices as shown there) ------------
 insert into public.products (id, slug, sku, category_id, status, price_type, price, currency, unit, min_order_quantity, availability, lead_time_days, is_featured, sort_order) values
-  ('20000000-0000-0000-0000-000000000001', 'raw-banana-fibre', 'SAMPLE-FIB-001', '10000000-0000-0000-0000-000000000001', 'published', 'on_request', null, 'RWF', 'kg', 10, 'in_stock', 7, true, 1),
-  ('20000000-0000-0000-0000-000000000002', 'banana-fibre-yarn', 'SAMPLE-YRN-001', '10000000-0000-0000-0000-000000000001', 'published', 'from', 18000, 'RWF', 'kg', 5, 'made_to_order', 14, false, 2),
-  ('20000000-0000-0000-0000-000000000003', 'woven-banana-fibre-fabric', 'SAMPLE-FAB-001', '10000000-0000-0000-0000-000000000002', 'published', 'on_request', null, 'RWF', 'metre', 20, 'made_to_order', 21, true, 3),
-  ('20000000-0000-0000-0000-000000000004', 'table-runner', 'SAMPLE-HOM-001', '10000000-0000-0000-0000-000000000003', 'published', 'fixed', 25000, 'RWF', 'piece', 1, 'in_stock', null, true, 4),
-  ('20000000-0000-0000-0000-000000000005', 'placemat-set', 'SAMPLE-HOM-002', '10000000-0000-0000-0000-000000000003', 'published', 'fixed', 32000, 'RWF', 'set of 4', 1, 'limited', null, false, 5),
-  ('20000000-0000-0000-0000-000000000006', 'tote-bag', 'SAMPLE-ACC-001', '10000000-0000-0000-0000-000000000004', 'published', 'fixed', 28000, 'RWF', 'piece', 1, 'in_stock', null, true, 6),
-  ('20000000-0000-0000-0000-000000000007', 'unreleased-prototype', 'SAMPLE-DRAFT-01', '10000000-0000-0000-0000-000000000004', 'draft', 'on_request', null, 'RWF', 'piece', null, 'made_to_order', null, false, 7);
+  ('20000000-0000-0000-0000-000000000001', 'laptop-bag', 'RBX-BAG-001', '10000000-0000-0000-0000-000000000001', 'published', 'fixed', 15000, 'RWF', 'piece', 1, 'made_to_order', null, true, 1),
+  ('20000000-0000-0000-0000-000000000002', 'carry-bag', 'RBX-BAG-002', '10000000-0000-0000-0000-000000000001', 'published', 'fixed', 15000, 'RWF', 'piece', 1, 'made_to_order', null, true, 2),
+  ('20000000-0000-0000-0000-000000000003', 'biodegradable-fabric', 'RBX-FAB-001', '10000000-0000-0000-0000-000000000003', 'published', 'fixed', 7000, 'RWF', 'panel', 1, 'in_stock', null, true, 6),
+  ('20000000-0000-0000-0000-000000000004', 'backpack', 'RBX-BAG-003', '10000000-0000-0000-0000-000000000001', 'published', 'fixed', 20000, 'RWF', 'piece', 1, 'made_to_order', null, false, 3),
+  ('20000000-0000-0000-0000-000000000005', 'slides-and-sandals', 'RBX-FTW-002', '10000000-0000-0000-0000-000000000002', 'published', 'on_request', null, 'RWF', 'pair', 1, 'made_to_order', null, false, 5),
+  ('20000000-0000-0000-0000-000000000006', 'eco-friendly-shoes', 'RBX-FTW-001', '10000000-0000-0000-0000-000000000002', 'published', 'fixed', 20000, 'RWF', 'pair', 1, 'made_to_order', null, true, 4),
+  ('20000000-0000-0000-0000-000000000008', 'custom-orders', 'RBX-CUS-001', '10000000-0000-0000-0000-000000000004', 'published', 'from', 15000, 'RWF', null, null, 'made_to_order', null, false, 7),
+  ('20000000-0000-0000-0000-000000000007', 'unreleased-prototype', 'SAMPLE-DRAFT-01', '10000000-0000-0000-0000-000000000004', 'draft', 'on_request', null, 'RWF', 'piece', null, 'made_to_order', null, false, 8);
 
-insert into public.product_translations (product_id, locale, name, short_description, description, material, care_instructions) values
-  ('20000000-0000-0000-0000-000000000001', 'en', 'Raw banana fibre', 'Sample product — extracted, washed and sun-dried banana stem fibre.',
-   'Sample product for development. Long, strong fibre extracted from banana stems after harvest. Suitable for spinning, rope making, paper and craft applications.',
-   '100% banana fibre', 'Store dry, away from direct sunlight.'),
-  ('20000000-0000-0000-0000-000000000002', 'en', 'Banana fibre yarn', 'Sample product — hand-spun yarn for weaving and knitting.',
-   'Sample product for development. Hand-spun yarn made from processed banana fibre, available in natural tones.',
-   'Banana fibre', 'Hand wash cold. Dry flat.'),
-  ('20000000-0000-0000-0000-000000000003', 'en', 'Woven banana fibre fabric', 'Sample product — natural woven fabric for designers and manufacturers.',
-   'Sample product for development. A natural, textured fabric woven from banana fibre yarn. Supplied by the metre for fashion, upholstery and interior applications.',
-   'Banana fibre', 'Dry clean or gentle hand wash.'),
-  ('20000000-0000-0000-0000-000000000004', 'en', 'Table runner', 'Sample product — handwoven runner with a natural finish.',
-   'Sample product for development. A handwoven table runner with a natural sheen and texture.',
-   'Banana fibre', 'Spot clean. Iron on low heat.'),
-  ('20000000-0000-0000-0000-000000000005', 'en', 'Placemat set', 'Sample product — set of four woven placemats.',
-   'Sample product for development. Four woven placemats made by artisans.',
-   'Banana fibre', 'Wipe clean.'),
-  ('20000000-0000-0000-0000-000000000006', 'en', 'Tote bag', 'Sample product — durable everyday tote.',
-   'Sample product for development. A sturdy everyday tote combining banana fibre fabric with cotton lining.',
-   'Banana fibre, cotton lining', 'Spot clean.'),
-  ('20000000-0000-0000-0000-000000000007', 'en', 'Unreleased prototype', 'Draft — must never appear publicly.', 'Draft product used to test publishing rules.', null, null),
-  ('20000000-0000-0000-0000-000000000001', 'fr', 'Fibre de bananier brute', 'Produit d''exemple — fibre extraite de la tige du bananier, lavée et séchée au soleil.',
-   'Produit d''exemple pour le développement.', '100 % fibre de bananier', null);
+insert into public.product_translations (product_id, locale, name, short_description, description, material, care_instructions, highlights, tags) values
+  ('20000000-0000-0000-0000-000000000001', 'en', 'Laptop Bag', 'Quilted banana fiber with reinforced stitching.',
+   'Sustainably designed for everyday life, crafted from banana fiber for durability and style. Perfect for professionals and students — it keeps your tech and documents secure while reducing your environmental footprint.',
+   '100% biodegradable banana fiber with a water-resistant coating.', null,
+   '{"100% biodegradable banana fiber","Reinforced stitching","Water-resistant coating"}', '{"Corporate","Laptop bags"}'),
+  ('20000000-0000-0000-0000-000000000002', 'en', 'Carry Bag', 'Lightweight yet durable, with sturdy handles for everyday use.',
+   'A lightweight carry bag woven from banana fiber, with sturdy handles for everyday use.',
+   '100% biodegradable banana fiber.', null, '{"100% biodegradable banana fiber","Sturdy handles"}', '{"Corporate","Everyday"}'),
+  ('20000000-0000-0000-0000-000000000004', 'en', 'Backpack', 'A durable backpack handcrafted from banana fiber.',
+   'A durable backpack handcrafted from banana fiber by local artisans.', '100% biodegradable banana fiber.', null,
+   '{"Handcrafted","100% biodegradable banana fiber"}', '{"Corporate","Laptop bags"}'),
+  ('20000000-0000-0000-0000-000000000006', 'en', 'Eco-Friendly Shoes', 'Breathable and lightweight, for casual and semi-formal wear.',
+   'Breathable and lightweight banana fiber shoes for casual and semi-formal wear.', 'Banana fiber upper.', null,
+   '{"Breathable","Lightweight"}', '{"Corporate","Biodegradable"}'),
+  ('20000000-0000-0000-0000-000000000005', 'en', 'Slides & Sandals', 'Banana fiber lifestyle pieces in seasonal colours.',
+   'Banana fiber slides and sandals in seasonal colours.', 'Banana fiber.', null, '{}', '{"Homewears","Biodegradable"}'),
+  ('20000000-0000-0000-0000-000000000003', 'en', 'Biodegradable Fabric', 'Hand-woven banana fabric · 1m × 50cm panel.',
+   'Woven from fibers we extract from discarded banana trunks. Ideal for fashion, home decor, upholstery and sustainable packaging.',
+   'Banana fiber, machine-extracted and sun-dried, hand-woven.', null,
+   '{"100% biodegradable","Hand-woven in Rwanda"}', '{"Banana fiber","Biodegradable"}'),
+  ('20000000-0000-0000-0000-000000000008', 'en', 'Custom Orders', 'Bespoke products and packaging for your brand.',
+   'Tailored banana fiber products for businesses — from corporate gift bags and branded packaging to fabric for your next collection.',
+   null, null, '{"Your logo, size or colour"}', '{"Banana fiber","Biodegradable"}'),
+  ('20000000-0000-0000-0000-000000000007', 'en', 'Unreleased prototype', 'Draft — must never appear publicly.', 'Draft product used to test publishing rules.', null, null, '{}', '{}'),
+  ('20000000-0000-0000-0000-000000000001', 'fr', 'Sac pour ordinateur', 'Fibre de bananier matelassée, coutures renforcées.',
+   'Conçu de manière durable pour le quotidien, en fibre de bananier.', 'Fibre de bananier 100 % biodégradable.', null, '{}', '{}');
 
 with specs (id, product_id, sort_order, label, value) as (
   values
-    ('30000000-0000-0000-0000-000000000001'::uuid, '20000000-0000-0000-0000-000000000003'::uuid, 1, 'Width', '90 cm (sample)'),
-    ('30000000-0000-0000-0000-000000000002'::uuid, '20000000-0000-0000-0000-000000000003'::uuid, 2, 'Weight', 'To be confirmed'),
-    ('30000000-0000-0000-0000-000000000003'::uuid, '20000000-0000-0000-0000-000000000004'::uuid, 1, 'Dimensions', '35 × 180 cm (sample)'),
-    ('30000000-0000-0000-0000-000000000004'::uuid, '20000000-0000-0000-0000-000000000006'::uuid, 1, 'Dimensions', '38 × 42 cm (sample)')
+    ('30000000-0000-0000-0000-000000000001'::uuid, '20000000-0000-0000-0000-000000000003'::uuid, 1, 'Fiber source', 'Discarded banana stems, Rwanda'),
+    ('30000000-0000-0000-0000-000000000002'::uuid, '20000000-0000-0000-0000-000000000003'::uuid, 2, 'Processing', 'Machine-extracted, sun-dried, no chemicals'),
+    ('30000000-0000-0000-0000-000000000003'::uuid, '20000000-0000-0000-0000-000000000003'::uuid, 3, 'Construction', 'Hand-woven by local artisans'),
+    ('30000000-0000-0000-0000-000000000004'::uuid, '20000000-0000-0000-0000-000000000003'::uuid, 4, 'End of life', '100% biodegradable'),
+    ('30000000-0000-0000-0000-000000000005'::uuid, '20000000-0000-0000-0000-000000000003'::uuid, 5, 'Format', '1 m × 50 cm'),
+    ('30000000-0000-0000-0000-000000000006'::uuid, '20000000-0000-0000-0000-000000000001'::uuid, 1, 'Material', '100% biodegradable banana fiber'),
+    ('30000000-0000-0000-0000-000000000007'::uuid, '20000000-0000-0000-0000-000000000001'::uuid, 2, 'Finish', 'Water-resistant coating')
 ),
 ins as (
   insert into public.product_specifications (id, product_id, sort_order)
-  select id, product_id, sort_order from specs returning id
+  select id, product_id, sort_order from specs
+  returning id
 )
 insert into public.product_specification_translations (specification_id, locale, label, value)
 select s.id, 'en', s.label, s.value from specs s;
 
--- Manufacturing process (generic banana-fibre stages; confirm with RE-BANATEX) ----
-with steps (n, icon, title, summary) as (
-  values
-    (1, 'sprout', 'Sourcing banana stems', 'Stems are collected from farmers after the fruit has been harvested.'),
-    (2, 'scissors', 'Fibre extraction', 'The stem is split and the fibre is separated from the plant tissue.'),
-    (3, 'droplets', 'Washing & drying', 'Fibres are washed and dried to remove residue and moisture.'),
-    (4, 'wind', 'Softening & combing', 'Dry fibres are softened and combed into consistent strands.'),
-    (5, 'spool', 'Spinning & weaving', 'Strands are spun into yarn and woven into fabric.'),
-    (6, 'shirt', 'Finishing & making', 'Fabrics are finished and crafted into products, then quality checked.')
-),
-ins as (
-  insert into public.process_steps (step_number, icon) select n, icon from steps returning id, step_number
-)
-insert into public.process_step_translations (step_id, locale, title, summary, description)
-select ins.id, 'en', s.title, s.summary, s.summary from ins join steps s on s.n = ins.step_number;
+-- Contact details shown in the design (development only; set real ones in Site settings) --
+update public.site_settings
+set contact_email = 'info@rebanatex.com', phone = '+250 795 451 751', city = 'Kigali', country = 'Rwanda'
+where id;
 
--- Values -------------------------------------------------------------------------
-with v (n, icon, title, description) as (
-  values
-    (1, 'recycle', 'Circularity', 'We see agricultural by-products as a resource.'),
-    (2, 'hand-heart', 'Craftsmanship', 'We value skilled hands and careful finishing.'),
-    (3, 'users', 'Community', 'We grow with the farmers and artisans we work with.'),
-    (4, 'lightbulb', 'Innovation', 'We keep improving how natural fibres can be used.')
-),
-ins as (insert into public.company_values (icon, sort_order) select icon, n from v returning id, sort_order)
-insert into public.company_value_translations (value_id, locale, title, description)
-select ins.id, 'en', v.title, v.description from ins join v on v.n = ins.sort_order;
+-- Founder quote from the design (sample: consent to be confirmed by RE-BANATEX) ----
+with t as (
+  insert into public.testimonials (author_name, author_title, organization, consent_confirmed, is_published, sort_order)
+  values ('Jonathan Shauri Kalibatha', 'Founder & CEO', 'RE-BANATEX', true, true, 1)
+  returning id
+)
+insert into public.testimonial_translations (testimonial_id, locale, quote)
+select t.id, 'en', 'Design is a connecting tool between people, economics and the environment — and out of this communion, understanding and respect, new ideas and products with integrity can come about.'
+from t;
 
 -- FAQs ---------------------------------------------------------------------------
 with f (n, category, q, a) as (
@@ -109,20 +105,13 @@ select ins.id, 'en', f.q, f.a from ins join f on f.n = ins.sort_order;
 insert into public.impact_metrics (value, unit, icon, is_verified, is_published, sort_order)
 values (0, 'kg', 'recycle', false, false, 1);
 
--- About page sections (sample copy) ------------------------------------------------
-with sec (key, layout, sort_order, eyebrow, heading, body) as (
-  values
-    ('story', 'text-image', 1, 'Our story', 'Sample section — company story', 'Replace with RE-BANATEX''s verified company story and background.'),
-    ('mission', 'text', 2, 'Mission', 'Sample section — mission', 'Replace with the approved mission statement.'),
-    ('vision', 'text', 3, 'Vision', 'Sample section — vision', 'Replace with the approved vision statement.')
+-- Team shown in the design (development only; photos and bios come from RE-BANATEX) ---
+with m (n, name, role) as (
+  values (1, 'Jonathan Shauri Kalibatha', 'Founder & CEO'), (2, 'Clement', 'Head of Production'), (3, 'Prosper', 'Design Director'), (4, 'Sidhart Bohra', 'Chief of Finance')
 ),
-pg as (select id from public.pages where key = 'about'),
-ins as (
-  insert into public.page_sections (page_id, key, layout, sort_order)
-  select pg.id, sec.key, sec.layout, sec.sort_order from sec, pg returning id, key
-)
-insert into public.page_section_translations (section_id, locale, eyebrow, heading, body)
-select ins.id, 'en', s.eyebrow, s.heading, s.body from ins join sec s using (key);
+ins as (insert into public.team_members (full_name, sort_order, is_published) select name, n, true from m returning id, sort_order)
+insert into public.team_member_translations (team_member_id, locale, role_title)
+select ins.id, 'en', m.role from ins join m on m.n = ins.sort_order;
 
 -- Job opening (sample) -------------------------------------------------------------
 insert into public.job_openings (id, slug, department, location, employment_type, positions_count, application_deadline, status)

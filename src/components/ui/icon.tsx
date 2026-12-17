@@ -1,7 +1,7 @@
 import {
   Boxes, Briefcase, CircleDot, Droplets, Factory, Globe, HandHeart, Handshake, Layers, Leaf, Lightbulb,
   Package, PencilRuler, Recycle, Scissors, Settings2, Shirt, ShieldCheck, Sprout, Sun, Users, Wind, Award,
-  Truck, Sparkles, HeartHandshake, TreePine, Spool, type LucideIcon,
+  Truck, Sparkles, HeartHandshake, TreePine, Spool, Cog, ShoppingBag, Palette, Wrench, Gem, BadgeCheck, type LucideIcon,
 } from "lucide-react";
 
 /**
@@ -10,11 +10,14 @@ import {
  */
 export const ICONS: Record<string, LucideIcon> = {
   award: Award,
+  "badge-check": BadgeCheck,
   boxes: Boxes,
   briefcase: Briefcase,
   circle: CircleDot,
+  cog: Cog,
   droplets: Droplets,
   factory: Factory,
+  gem: Gem,
   globe: Globe,
   "hand-heart": HandHeart,
   handshake: Handshake,
@@ -23,12 +26,14 @@ export const ICONS: Record<string, LucideIcon> = {
   leaf: Leaf,
   lightbulb: Lightbulb,
   package: Package,
+  palette: Palette,
   "pencil-ruler": PencilRuler,
   recycle: Recycle,
   scissors: Scissors,
   "settings-2": Settings2,
   "shield-check": ShieldCheck,
   shirt: Shirt,
+  "shopping-bag": ShoppingBag,
   sparkles: Sparkles,
   spool: Spool,
   sprout: Sprout,
@@ -37,6 +42,7 @@ export const ICONS: Record<string, LucideIcon> = {
   truck: Truck,
   users: Users,
   wind: Wind,
+  wrench: Wrench,
 };
 
 export const ICON_NAMES = Object.keys(ICONS).sort();

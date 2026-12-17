@@ -5,8 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Briefcase, Calendar, FileText, History, Image as ImageIcon, Inbox, Layers, LayoutDashboard, LogOut, Mail, Menu,
-  Package, Settings, Shield, Tags, UserCircle, Users, X, type LucideIcon,
-} from "lucide-react";
+  Package, Settings, Shield, Tags, UserCircle, Users, X, type LucideIcon, MailPlus } from "lucide-react";
 import { Wordmark } from "@/components/layout/logo";
 import type { AdminNavGroup } from "@/lib/admin/nav";
 import { signOut } from "@/lib/actions/auth";
@@ -15,7 +14,7 @@ import { cn } from "@/lib/utils";
 const ICONS: Record<string, LucideIcon> = {
   "layout-dashboard": LayoutDashboard, inbox: Inbox, mail: Mail, calendar: Calendar, package: Package, tags: Tags,
   "file-text": FileText, layers: Layers, image: ImageIcon, briefcase: Briefcase, users: Users, settings: Settings,
-  shield: Shield, history: History,
+  shield: Shield, history: History, "mail-plus": MailPlus,
 };
 
 export function AdminSidebar({ groups, user }: { groups: AdminNavGroup[]; user: { name: string; roleLabel: string } }) {

@@ -77,12 +77,12 @@ function FieldInput({
       </div>
     );
   }
-  const wide = !field.half || field.type === "image" || field.type === "markdown" || field.type === "textarea";
+  const wide = !field.half || field.type === "image" || field.type === "markdown" || field.type === "textarea" || field.type === "list";
   return (
     <Field label={field.label} required={field.required} hint={hint} error={error} className={wide ? "sm:col-span-2" : undefined}>
       {(p) => {
         const common = { ...p, name, disabled };
-        const str = value === null || value === undefined ? "" : String(value);
+        const str = value === null || value === undefined ? "" : Array.isArray(value) ? value.join("\n") : String(value);
         switch (field.type) {
           case "markdown":
             return (
@@ -93,6 +93,8 @@ function FieldInput({
             );
           case "textarea":
             return <Textarea {...common} rows={3} defaultValue={str} maxLength={field.max} />;
+          case "list":
+            return <Textarea {...common} rows={Math.min(field.maxItems ?? 4, 5)} defaultValue={str} />;
           case "select":
             return (
               <Select {...common} defaultValue={str || String(field.default ?? "")}>

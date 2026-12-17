@@ -82,6 +82,16 @@ export const contactSchema = z.object({
 export type ContactInput = z.input<typeof contactSchema>;
 
 // ---------------------------------------------------------------------------
+// Newsletter
+// ---------------------------------------------------------------------------
+export const newsletterSchema = z.object({
+  email: emailField,
+  sourcePath: z.string().max(300).optional(),
+  ...antiSpamFields,
+});
+export type NewsletterInput = z.input<typeof newsletterSchema>;
+
+// ---------------------------------------------------------------------------
 // Business inquiries & quotations
 // ---------------------------------------------------------------------------
 export const INQUIRY_TYPES = [

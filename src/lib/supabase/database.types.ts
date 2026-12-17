@@ -603,6 +603,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"newsletter_subscribers": {
+                  Row: {
+                    "consent_given": boolean,"created_at": string,"email": string,"id": string,"ip_hash": string | null,"locale": string | null,"source_path": string | null,"unsubscribed_at": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "consent_given": boolean,"created_at"?: string,"email": string,"id"?: string,"ip_hash"?: string | null,"locale"?: string | null,"source_path"?: string | null,"unsubscribed_at"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "consent_given"?: boolean,"created_at"?: string,"email"?: string,"id"?: string,"ip_hash"?: string | null,"locale"?: string | null,"source_path"?: string | null,"unsubscribed_at"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "newsletter_subscribers_locale_fkey"
+      columns: ["locale"]
+isOneToOne: false
+      referencedRelation: "languages"
+      referencedColumns: ["code"]
+    }
+                  ]
                 },"page_section_translations": {
                   Row: {
                     "body": string | null,"cta_label": string | null,"eyebrow": string | null,"heading": string | null,"image_alt": string | null,"locale": string,"section_id": string,"updated_at": string
@@ -935,14 +955,14 @@ isOneToOne: false
                   ]
                 },"product_translations": {
                   Row: {
-                    "care_instructions": string | null,"description": string | null,"locale": string,"material": string | null,"meta_description": string | null,"meta_title": string | null,"name": string,"product_id": string,"search_vector": unknown,"short_description": string | null,"updated_at": string
+                    "care_instructions": string | null,"description": string | null,"highlights": (string)[],"locale": string,"material": string | null,"meta_description": string | null,"meta_title": string | null,"name": string,"product_id": string,"search_vector": unknown,"short_description": string | null,"tags": (string)[],"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "care_instructions"?: string | null,"description"?: string | null,"locale": string,"material"?: string | null,"meta_description"?: string | null,"meta_title"?: string | null,"name": string,"product_id": string,"search_vector"?: never,"short_description"?: string | null,"updated_at"?: string
+                    "care_instructions"?: string | null,"description"?: string | null,"highlights"?: (string)[],"locale": string,"material"?: string | null,"meta_description"?: string | null,"meta_title"?: string | null,"name": string,"product_id": string,"search_vector"?: never,"short_description"?: string | null,"tags"?: (string)[],"updated_at"?: string
                   }
                   Update: {
-                    "care_instructions"?: string | null,"description"?: string | null,"locale"?: string,"material"?: string | null,"meta_description"?: string | null,"meta_title"?: string | null,"name"?: string,"product_id"?: string,"search_vector"?: never,"short_description"?: string | null,"updated_at"?: string
+                    "care_instructions"?: string | null,"description"?: string | null,"highlights"?: (string)[],"locale"?: string,"material"?: string | null,"meta_description"?: string | null,"meta_title"?: string | null,"name"?: string,"product_id"?: string,"search_vector"?: never,"short_description"?: string | null,"tags"?: (string)[],"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -1021,14 +1041,14 @@ isOneToOne: false
                   ]
                 },"site_settings": {
                   Row: {
-                    "careers_email": string | null,"city": string | null,"company_name": string,"contact_email": string | null,"country": string | null,"created_at": string,"default_og_image_path": string | null,"facebook_url": string | null,"id": boolean,"instagram_url": string | null,"latitude": number | null,"legal_name": string | null,"linkedin_url": string | null,"logo_path": string | null,"longitude": number | null,"map_embed_url": string | null,"notification_emails": (string)[],"phone": string | null,"sales_email": string | null,"street_address": string | null,"tiktok_url": string | null,"updated_at": string,"updated_by": string | null,"whatsapp_number": string | null,"x_url": string | null,"youtube_url": string | null
+                    "announcement_href": string | null,"careers_email": string | null,"city": string | null,"company_name": string,"contact_email": string | null,"country": string | null,"created_at": string,"default_og_image_path": string | null,"facebook_url": string | null,"id": boolean,"instagram_url": string | null,"latitude": number | null,"legal_name": string | null,"linkedin_url": string | null,"logo_path": string | null,"longitude": number | null,"map_embed_url": string | null,"notification_emails": (string)[],"phone": string | null,"sales_email": string | null,"street_address": string | null,"tiktok_url": string | null,"updated_at": string,"updated_by": string | null,"whatsapp_number": string | null,"x_url": string | null,"youtube_url": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "careers_email"?: string | null,"city"?: string | null,"company_name"?: string,"contact_email"?: string | null,"country"?: string | null,"created_at"?: string,"default_og_image_path"?: string | null,"facebook_url"?: string | null,"id"?: boolean,"instagram_url"?: string | null,"latitude"?: number | null,"legal_name"?: string | null,"linkedin_url"?: string | null,"logo_path"?: string | null,"longitude"?: number | null,"map_embed_url"?: string | null,"notification_emails"?: (string)[],"phone"?: string | null,"sales_email"?: string | null,"street_address"?: string | null,"tiktok_url"?: string | null,"updated_at"?: string,"updated_by"?: string | null,"whatsapp_number"?: string | null,"x_url"?: string | null,"youtube_url"?: string | null
+                    "announcement_href"?: string | null,"careers_email"?: string | null,"city"?: string | null,"company_name"?: string,"contact_email"?: string | null,"country"?: string | null,"created_at"?: string,"default_og_image_path"?: string | null,"facebook_url"?: string | null,"id"?: boolean,"instagram_url"?: string | null,"latitude"?: number | null,"legal_name"?: string | null,"linkedin_url"?: string | null,"logo_path"?: string | null,"longitude"?: number | null,"map_embed_url"?: string | null,"notification_emails"?: (string)[],"phone"?: string | null,"sales_email"?: string | null,"street_address"?: string | null,"tiktok_url"?: string | null,"updated_at"?: string,"updated_by"?: string | null,"whatsapp_number"?: string | null,"x_url"?: string | null,"youtube_url"?: string | null
                   }
                   Update: {
-                    "careers_email"?: string | null,"city"?: string | null,"company_name"?: string,"contact_email"?: string | null,"country"?: string | null,"created_at"?: string,"default_og_image_path"?: string | null,"facebook_url"?: string | null,"id"?: boolean,"instagram_url"?: string | null,"latitude"?: number | null,"legal_name"?: string | null,"linkedin_url"?: string | null,"logo_path"?: string | null,"longitude"?: number | null,"map_embed_url"?: string | null,"notification_emails"?: (string)[],"phone"?: string | null,"sales_email"?: string | null,"street_address"?: string | null,"tiktok_url"?: string | null,"updated_at"?: string,"updated_by"?: string | null,"whatsapp_number"?: string | null,"x_url"?: string | null,"youtube_url"?: string | null
+                    "announcement_href"?: string | null,"careers_email"?: string | null,"city"?: string | null,"company_name"?: string,"contact_email"?: string | null,"country"?: string | null,"created_at"?: string,"default_og_image_path"?: string | null,"facebook_url"?: string | null,"id"?: boolean,"instagram_url"?: string | null,"latitude"?: number | null,"legal_name"?: string | null,"linkedin_url"?: string | null,"logo_path"?: string | null,"longitude"?: number | null,"map_embed_url"?: string | null,"notification_emails"?: (string)[],"phone"?: string | null,"sales_email"?: string | null,"street_address"?: string | null,"tiktok_url"?: string | null,"updated_at"?: string,"updated_by"?: string | null,"whatsapp_number"?: string | null,"x_url"?: string | null,"youtube_url"?: string | null
                   }
                   Relationships: [
                     {
@@ -1041,14 +1061,14 @@ isOneToOne: false
                   ]
                 },"site_settings_translations": {
                   Row: {
-                    "address_note": string | null,"footer_about": string | null,"locale": string,"opening_hours": string | null,"settings_id": boolean,"tagline": string | null,"updated_at": string
+                    "address_note": string | null,"announcement": string | null,"announcement_label": string | null,"delivery_note": string | null,"footer_about": string | null,"locale": string,"opening_hours": string | null,"settings_id": boolean,"tagline": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "address_note"?: string | null,"footer_about"?: string | null,"locale": string,"opening_hours"?: string | null,"settings_id"?: boolean,"tagline"?: string | null,"updated_at"?: string
+                    "address_note"?: string | null,"announcement"?: string | null,"announcement_label"?: string | null,"delivery_note"?: string | null,"footer_about"?: string | null,"locale": string,"opening_hours"?: string | null,"settings_id"?: boolean,"tagline"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "address_note"?: string | null,"footer_about"?: string | null,"locale"?: string,"opening_hours"?: string | null,"settings_id"?: boolean,"tagline"?: string | null,"updated_at"?: string
+                    "address_note"?: string | null,"announcement"?: string | null,"announcement_label"?: string | null,"delivery_note"?: string | null,"footer_about"?: string | null,"locale"?: string,"opening_hours"?: string | null,"settings_id"?: boolean,"tagline"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -1232,11 +1252,19 @@ isOneToOne: false
                            },
 "list_products":
 { Args: { "p_availability"?: Database["public"]['Enums']["product_availability"],"p_category_slug"?: string,"p_fallback"?: string,"p_featured_only"?: boolean,"p_limit"?: number,"p_locale": string,"p_offset"?: number,"p_search"?: string,"p_sort"?: string }; Returns: {
-              "availability": Database["public"]['Enums']["product_availability"],"category_name": string,"category_slug": string,"currency": string,"id": string,"image_alt": string,"image_path": string,"is_featured": boolean,"material": string,"name": string,"price": number,"price_type": Database["public"]['Enums']["product_price_type"],"short_description": string,"slug": string,"total_count": number,"unit": string
+              "availability": Database["public"]['Enums']["product_availability"],"category_name": string,"category_slug": string,"currency": string,"id": string,"image_alt": string,"image_path": string,"is_featured": boolean,"material": string,"name": string,"price": number,"price_type": Database["public"]['Enums']["product_price_type"],"short_description": string,"slug": string,"tags": (string)[],"total_count": number,"unit": string
             }[]
                            },
 "next_reference":
 { Args: { "prefix": string,"seq": unknown }; Returns: string
+                           },
+"product_category_counts":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "category_slug": string,"product_count": number
+            }[]
+                           },
+"valid_text_list":
+{ Args: { "items": (string)[],"max_items": number,"max_length": number }; Returns: boolean
                            }
           }
           Enums: {

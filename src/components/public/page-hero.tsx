@@ -14,21 +14,21 @@ interface PageHeroProps {
   compact?: boolean;
 }
 
-/** Interior page header: breadcrumbs, title, lead and optional image. */
+/** Interior page header from the design: breadcrumb, H1, lead and optional rounded image. */
 export function PageHero({ eyebrow, title, subtitle, imagePath, imageAlt, breadcrumbs, children, compact }: PageHeroProps) {
   return (
-    <section className="border-b border-ink-900/10 bg-fibre-100">
-      <div className={cn("container-site grid gap-10 lg:grid-cols-12 lg:items-end", compact ? "py-12 lg:py-14" : "py-14 lg:py-20")}>
-        <div className={cn(imagePath ? "lg:col-span-7" : "lg:col-span-9")}>
-          {breadcrumbs ? <Breadcrumbs items={breadcrumbs} className="mb-8" /> : null}
-          {eyebrow ? <p className="eyebrow mb-4">{eyebrow}</p> : null}
-          <h1 className="text-4xl leading-[1.06] sm:text-5xl lg:text-[3.6rem]">{title}</h1>
-          {subtitle ? <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-600 sm:text-xl">{subtitle}</p> : null}
+    <section className="bg-fibre-50">
+      <div className={cn("container-site grid gap-10 lg:grid-cols-12 lg:items-end", compact ? "pt-8 pb-10 lg:pb-12" : "pt-8 pb-12 lg:pb-16")}>
+        <div className={cn(imagePath ? "lg:col-span-6" : "lg:col-span-9")}>
+          {breadcrumbs ? <Breadcrumbs items={breadcrumbs} className="mb-8 lg:mb-10" /> : null}
+          {eyebrow ? <p className="eyebrow mb-3">{eyebrow}</p> : null}
+          <h1 className="heading-2 title-case">{title}</h1>
+          {subtitle ? <p className="mt-5 max-w-2xl text-base leading-[1.6] text-ink-600">{subtitle}</p> : null}
           {children ? <div className="mt-8">{children}</div> : null}
         </div>
         {imagePath ? (
-          <div className="lg:col-span-5">
-            <ContentImage path={imagePath} alt={imageAlt ?? ""} sizes="(min-width: 1024px) 40vw, 100vw" ratio="aspect-[4/3]" priority />
+          <div className="lg:col-span-6">
+            <ContentImage path={imagePath} alt={imageAlt ?? ""} sizes="(min-width: 1024px) 45vw, 100vw" ratio="aspect-[4/3]" className="rounded-lg" priority />
           </div>
         ) : null}
       </div>

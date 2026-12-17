@@ -64,9 +64,16 @@ export function useQuoteItems(): QuoteItem[] {
 }
 
 export const quoteStore = {
-  add(productId: string) {
+  /** Adds a product; with a quantity, sets that quantity (also for a product already in the list). */
+  add(productId: string, quantity?: number) {
     const items = read();
-    if (!items.some((item) => item.productId === productId)) write([...items, { productId }]);
+    const qty = quantity && quantity > 0 ? Math.min(Math.round(quantity), 1_000_000) : undefined;
+    if (items.some((item) => item.productId === productId)) {
+      if (qty) write(items.map((item) => (item.productId === productId ? { ...item, quantity: qty } : item)));
+      return;
+    }
+    if (items.length >= 50) return;
+    write([...items, { productId, ...(qty ? { quantity: qty } : {}) }]);
   },
   remove(productId: string) {
     write(read().filter((item) => item.productId !== productId));
