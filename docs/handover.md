@@ -17,8 +17,8 @@ The site follows the Figma file **"RE-BANATEX — Website Redesign (Copy)"** (th
 
 | Item | Status | What is needed |
 | --- | --- | --- |
-| **Design photos and logo** | Collected and mapped to their places on the site, but not yet downloaded: the build environment's network does not allow `www.figma.com`, where Figma serves the files. | Once that host is allowed, run `npm run content:import-design -- --manifest <manifest.json>` against each environment **(developer)**. The manifest is kept outside the repository because its links are temporary (they expire after 7 days); downloaded files are cached in `.design-assets/`. Alternatively, upload the photos in Dashboard → Media and pick them on each page. |
-| **Heading typeface** | The design uses **Cabinet Grotesk** (Fontshare). Hanken Grotesk stands in because Fontshare is not reachable from the build environment. | Add `CabinetGrotesk-Variable.woff2` to `src/app/fonts/` and switch the one line described in `src/app/fonts.ts` **(developer)**. |
+| **Design photos and logo** | The design's 30 photos and the logo were downloaded from Figma, optimised to WebP (about 177 MB → 7 MB) and placed on the local development site with `npm run content:import-design`. | Run the same command against production once its database exists **(developer)**: `npm run content:import-design -- --manifest <manifest.json> --env <production env file>`. The manifest is kept outside the repository because it holds temporary Figma links (valid for 7 days from 17 December 2026). The downloaded originals are cached in `.design-assets/` on the machine that ran the import, so later runs do not need Figma. If the links have expired and the cache is gone, upload the photos in Dashboard → Media instead. |
+| **Heading typeface** | Cabinet Grotesk loads from the Fontshare API, which its licence (ITF Free Font License 2.0) allows. The font files are **not** committed: the licence forbids distributing them through a public repository, and this repository is public. | Mention Fontshare in the privacy policy: like any font CDN, it receives visitors' IP addresses. To avoid that, make the repository private and self-host the font as described in `src/app/fonts.ts` **(developer)**. |
 | **Partner logos strip** | The design shows a scrolling strip of 12 logos without names. | Add each partner with its name and logo in Dashboard → Content library → Partners; the strip appears automatically. |
 | **Content from www.rebanatex.rw** | Not reachable from the build environment, so nothing was migrated. | Allow access so it can be migrated, or enter it in the dashboard (sections 3–5). |
 
@@ -77,7 +77,7 @@ The default page titles and introductions in `supabase/migrations/…07_referenc
 
 | Decision | Current setting | Where to change |
 | --- | --- | --- |
-| Privacy policy | A general default describing exactly what the forms collect. **Needs legal review**, including the data-retention period, which is not specified. | Dashboard → Pages → Privacy policy |
+| Privacy policy | A general default describing exactly what the forms collect. **Needs legal review**, including the data-retention period (not specified), newsletter sign-ups, and that headings load a font from Fontshare (Indian Type Foundry), which receives visitors' IP addresses. | Dashboard → Pages → Privacy policy |
 | Retention of applications and messages | Kept until deleted. Applications can be deleted (with their documents) from the dashboard, e.g. on request | Policy decision; automatic deletion can be added **(developer)** |
 | Minimum notice for factory visits | 2 days; groups of 1–200 visitors | `src/lib/validation/public-forms.ts` **(developer)** |
 | Form rate limits | Per visitor: 5 messages or inquiries per 10 minutes, 3 visit requests per 15 minutes, 5 applications per hour; 10 login attempts per 15 minutes | `src/lib/actions/public-forms.ts`, `src/lib/actions/auth.ts` **(developer)** |

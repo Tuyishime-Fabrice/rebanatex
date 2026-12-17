@@ -4,8 +4,9 @@
  * RE-BANATEX design tokens, taken from the Figma file
  * "RE-BANATEX — Website Redesign" (variables in brackets).
  *
- * Headings use Cabinet Grotesk in the design. Until its font files are added
- * (see src/app/fonts.ts) Hanken Grotesk stands in; body text is Inter.
+ * Headings use Cabinet Grotesk (loaded from Fontshare, see
+ * src/components/layout/brand-fonts.tsx) with Hanken Grotesk as the fallback;
+ * body text is Inter.
  */
 @theme {
   /* Forest: brand and dark sections (color/bg/inverse …) */
@@ -57,7 +58,7 @@
   --color-warning-50: #fdf6e7;
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cabinet Grotesk", var(--font-heading), ui-sans-serif, system-ui, sans-serif;
 
   /* radius/* */
   --radius-xs: 4px;

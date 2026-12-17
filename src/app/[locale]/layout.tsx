@@ -1,3 +1,4 @@
+import { BrandFonts } from "@/components/layout/brand-fonts";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
@@ -63,6 +64,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
 
   return (
     <html lang={localeLabels[locale as Locale].htmlLang} data-scroll-behavior="smooth" className={`${headingFont.variable} ${bodyFont.variable}`}>
+      <head>
+        <BrandFonts />
+      </head>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"

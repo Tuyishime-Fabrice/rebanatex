@@ -22,6 +22,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
+import sharp from "sharp";
 
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((pairs, value, index, all) => {
@@ -45,16 +46,23 @@ const force = args.force === "true";
 const dryRun = args["dry-run"] === "true";
 const supabase = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
 const BUCKETS = new Set(["media", "product-images", "gallery", "team"]);
-const TYPES = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", avif: "image/avif" };
+// Figma exports are often 4000 px, 10+ MB images (and ".png" files may really be JPEG):
+// every image is auto-rotated, resized to fit and re-encoded as WebP before upload.
+const MAX_SIZE = { media: 2400, "product-images": 2000, gallery: 2400, team: 1200 };
 const cacheDir = ".design-assets";
 mkdirSync(cacheDir, { recursive: true });
 
 const manifest = JSON.parse(readFileSync(args.manifest, "utf8"));
 const summary = { uploaded: 0, placed: 0, kept: 0, missing: 0, failed: 0 };
 
-function imageSize(buffer, type) {
-  if (type === "image/png" && buffer.length > 24) return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
-  return { width: null, height: null };
+async function optimise(buffer, bucket) {
+  const max = MAX_SIZE[bucket] ?? 2000;
+  const { data, info } = await sharp(buffer, { failOn: "error" })
+    .rotate()
+    .resize({ width: max, height: max, fit: "inside", withoutEnlargement: true })
+    .webp({ quality: 80 })
+    .toBuffer({ resolveWithObject: true });
+  return { buffer: data, width: info.width, height: info.height };
 }
 
 async function download(asset) {
@@ -148,21 +156,22 @@ for (const asset of manifest.assets ?? []) {
   console.log(`${asset.file} → ${asset.bucket}`);
   try {
     if (!BUCKETS.has(asset.bucket)) throw new Error(`bucket ${asset.bucket} is not a public image bucket`);
-    const ext = asset.file.split(".").pop().toLowerCase();
-    const type = TYPES[ext];
-    if (!type) throw new Error(`unsupported file type .${ext}`);
-    const buffer = await download(asset);
-    const hash = createHash("sha256").update(buffer).digest("hex").slice(0, 16);
-    const path = `design/${hash}.${ext}`;
+    const original = await download(asset);
+    const optimised = await optimise(original, asset.bucket);
+    const buffer = optimised.buffer;
+    const type = "image/webp";
+    const hash = createHash("sha256").update(original).digest("hex").slice(0, 16);
+    const path = `design/${hash}.webp`;
     const stored = `${asset.bucket}/${path}`;
-    const size = imageSize(buffer, type);
+    const size = { width: optimised.width, height: optimised.height };
+    console.log(`  ${(original.length / 1048576).toFixed(1)} MB → ${(buffer.length / 1048576).toFixed(2)} MB WebP (${size.width}×${size.height})`);
     if (!dryRun) {
       const { error } = await supabase.storage.from(asset.bucket).upload(path, buffer, { contentType: type, cacheControl: "31536000", upsert: true });
       if (error) throw new Error(`upload: ${error.message}`);
       const { error: mediaError } = await supabase
         .from("media_assets")
         .upsert(
-          { bucket: asset.bucket, path, file_name: asset.file, mime_type: type, size_bytes: buffer.length, width: size.width, height: size.height, alt_text: asset.alt?.slice(0, 200) ?? null },
+          { bucket: asset.bucket, path, file_name: asset.file.replace(/\.\w+$/, ".webp"), mime_type: type, size_bytes: buffer.length, width: size.width, height: size.height, alt_text: asset.alt?.slice(0, 200) ?? null },
           { onConflict: "bucket,path" },
         );
       if (mediaError) throw new Error(`media library: ${mediaError.message}`);
