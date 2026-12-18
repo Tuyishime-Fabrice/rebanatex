@@ -5,7 +5,7 @@ import { COLLECTIONS, CONTENT_GROUP_LABELS, type CollectionConfig } from "@/lib/
 import { can } from "@/lib/auth/permissions";
 import { requireStaff } from "@/lib/auth/session";
 
-export const metadata: Metadata = { title: "Content library" };
+export const metadata: Metadata = { title: "News & gallery" };
 
 export default async function ContentHubPage() {
   const session = await requireStaff();
@@ -15,7 +15,7 @@ export default async function ContentHubPage() {
     .filter((entry) => entry.items.length);
   return (
     <>
-      <PageHeader title="Content library" description="Everything visitors see on the website is managed here. Changes appear on the website as soon as they are saved." />
+      <PageHeader title="Catalogue, news & gallery" description="Products, news posts, gallery photos and job openings are managed here and appear on the website as soon as they are saved. Page text, team, partners and contact details are part of the website code." />
       <div className="space-y-10">
         {groups.map(({ group, items }) => (
           <section key={group} aria-labelledby={`group-${group}`}>

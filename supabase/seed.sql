@@ -75,44 +75,6 @@ ins as (
 insert into public.product_specification_translations (specification_id, locale, label, value)
 select s.id, 'en', s.label, s.value from specs s;
 
--- Contact details shown in the design (development only; set real ones in Site settings) --
-update public.site_settings
-set contact_email = 'info@rebanatex.com', phone = '+250 795 451 751', city = 'Kigali', country = 'Rwanda'
-where id;
-
--- Founder quote from the design (sample: consent to be confirmed by RE-BANATEX) ----
-with t as (
-  insert into public.testimonials (author_name, author_title, organization, consent_confirmed, is_published, sort_order)
-  values ('Jonathan Shauri Kalibatha', 'Founder & CEO', 'RE-BANATEX', true, true, 1)
-  returning id
-)
-insert into public.testimonial_translations (testimonial_id, locale, quote)
-select t.id, 'en', 'Design is a connecting tool between people, economics and the environment — and out of this communion, understanding and respect, new ideas and products with integrity can come about.'
-from t;
-
--- FAQs ---------------------------------------------------------------------------
-with f (n, category, q, a) as (
-  values
-    (1, 'products', 'What is banana fibre?', 'Banana fibre is a natural fibre extracted from the stem of the banana plant after harvest. (Sample answer — replace with RE-BANATEX''s own.)'),
-    (2, 'orders', 'Do you accept wholesale and custom orders?', 'Yes. Use the business inquiry form to share quantities and requirements and our team will prepare a quotation. (Sample answer.)'),
-    (3, 'visits', 'Can I visit the workshop?', 'Visits are possible by appointment. Submit a visit request and our team will confirm a date. (Sample answer.)')
-),
-ins as (insert into public.faqs (category, sort_order) select category, n from f returning id, sort_order)
-insert into public.faq_translations (faq_id, locale, question, answer)
-select ins.id, 'en', f.q, f.a from ins join f on f.n = ins.sort_order;
-
--- Impact metric (unverified sample: stays unpublished, demonstrates the rule) -------
-insert into public.impact_metrics (value, unit, icon, is_verified, is_published, sort_order)
-values (0, 'kg', 'recycle', false, false, 1);
-
--- Team shown in the design (development only; photos and bios come from RE-BANATEX) ---
-with m (n, name, role) as (
-  values (1, 'Jonathan Shauri Kalibatha', 'Founder & CEO'), (2, 'Clement', 'Head of Production'), (3, 'Prosper', 'Design Director'), (4, 'Sidhart Bohra', 'Chief of Finance')
-),
-ins as (insert into public.team_members (full_name, sort_order, is_published) select name, n, true from m returning id, sort_order)
-insert into public.team_member_translations (team_member_id, locale, role_title)
-select ins.id, 'en', m.role from ins join m on m.n = ins.sort_order;
-
 -- Job opening (sample) -------------------------------------------------------------
 insert into public.job_openings (id, slug, department, location, employment_type, positions_count, application_deadline, status)
 values ('40000000-0000-0000-0000-000000000001', 'production-assistant-sample', 'Production', 'Rwanda', 'full_time', 1,
@@ -130,17 +92,3 @@ values ('50000000-0000-0000-0000-000000000001', 'sample-update', 'published', no
 insert into public.post_translations (post_id, locale, title, excerpt, body)
 values ('50000000-0000-0000-0000-000000000001', 'en', 'Sample company update',
         'A sample post used for development.', E'This is a sample post used to develop and test the news section.\n\nReplace it with real company news.');
-
--- Footer "Shop" column as in the design (links to the sample catalogue above) -------
-delete from public.navigation_items where menu = 'footer-products';
-with nav (href, label, sort_order) as (
-  values ('/products/laptop-bag', 'Laptop bag', 1), ('/products/carry-bag', 'Carry bag', 2),
-         ('/products?category=footwear', 'Shoes', 3), ('/products/biodegradable-fabric', 'Banana fabric', 4),
-         ('/products/custom-orders', 'Custom orders', 5)
-),
-ins as (
-  insert into public.navigation_items (menu, href, sort_order)
-  select 'footer-products', href, sort_order from nav returning id, href
-)
-insert into public.navigation_item_translations (item_id, locale, label)
-select ins.id, 'en', nav.label from ins join nav using (href);

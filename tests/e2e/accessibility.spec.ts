@@ -25,7 +25,7 @@ test.describe("accessibility (axe, WCAG 2.2 AA)", () => {
     expect(await audit(page)).toEqual([]);
   });
 
-  for (const path of ["/admin/login", "/admin", "/admin/inquiries", "/admin/content/products", "/admin/settings"]) {
+  for (const path of ["/admin/login", "/admin", "/admin/inquiries", "/admin/content/products", "/admin/content"]) {
     test(`dashboard ${path}`, async ({ page }) => {
       if (path !== "/admin/login") await signIn(page, readUsers().admin.email);
       await page.goto(path);

@@ -1,7 +1,6 @@
 import "server-only";
 import { serverEnv } from "@/lib/server-env";
 import { siteUrl } from "@/lib/env";
-import { getServiceClient } from "@/lib/supabase/admin";
 
 export interface EmailMessage {
   to: string[];
@@ -56,15 +55,8 @@ export async function sendEmail(message: EmailMessage): Promise<{ sent: boolean;
   }
 }
 
-/** Staff recipients: site settings first, NOTIFICATION_EMAIL as a fallback. */
+/** Staff who receive form notifications: the comma-separated NOTIFICATION_EMAIL variable. */
 export async function getNotificationRecipients(): Promise<string[]> {
-  try {
-    const { data } = await getServiceClient().from("site_settings").select("notification_emails").maybeSingle();
-    const fromSettings = data?.notification_emails?.filter(Boolean) ?? [];
-    if (fromSettings.length) return fromSettings;
-  } catch (error) {
-    console.error("[email] could not load notification recipients", error);
-  }
   return (serverEnv.NOTIFICATION_EMAIL ?? "")
     .split(",")
     .map((value) => value.trim())

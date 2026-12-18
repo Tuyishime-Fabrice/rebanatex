@@ -58,18 +58,6 @@ export async function loadRelationOptions(supabase: Client, relation: RelationKe
       value: row.id,
       label: row.product_category_translations.find((tr) => tr.locale === defaultLocale)?.name ?? row.slug,
     }));
-  } else if (relation === "pages") {
-    const { data } = await supabase.from("pages").select("id, key, page_translations(locale, title)").order("key");
-    options = (data ?? []).map((row) => ({
-      value: row.id,
-      label: `${row.page_translations.find((tr) => tr.locale === defaultLocale)?.title ?? row.key} (${row.key})`,
-    }));
-  } else if (relation === "navigation") {
-    const { data } = await supabase.from("navigation_items").select("id, menu, href, navigation_item_translations(locale, label)").is("parent_id", null).order("menu").order("sort_order");
-    options = (data ?? []).map((row) => ({
-      value: row.id,
-      label: `${row.navigation_item_translations.find((tr) => tr.locale === defaultLocale)?.label ?? row.href} — ${row.menu}`,
-    }));
   }
   return options.filter((option) => option.value !== excludeId);
 }

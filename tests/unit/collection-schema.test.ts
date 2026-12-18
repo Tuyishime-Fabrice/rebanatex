@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getCollection, COLLECTIONS, type FieldConfig } from "@/lib/admin/collections";
+import { getCollection, COLLECTIONS, type CollectionConfig, type FieldConfig } from "@/lib/admin/collections";
 import { coerceField, parseSubmission } from "@/lib/admin/collection-schema";
 
 const field = (overrides: Partial<FieldConfig>): FieldConfig => ({ name: "x", label: "X", type: "text", ...overrides }) as FieldConfig;
@@ -78,19 +78,39 @@ describe("parseSubmission", () => {
     expect(parsed.translations.en?.name).toBe("Bag");
   });
 
-  it("refuses to publish an unverified impact figure", () => {
-    const impact = getCollection("impact")!;
+  // A minimal collection with a verification flag, as used for verified claims.
+  const verified: CollectionConfig = {
+    key: "claims",
+    group: "website",
+    label: "Claims",
+    singular: "claim",
+    description: "",
+    table: "claims",
+    capability: "content",
+    tags: [],
+    title: { source: "base", field: "name" },
+    listColumns: [],
+    orderBy: [],
+    fields: [
+      { name: "is_verified", label: "Verified", type: "checkbox", capability: "verification", default: false },
+      { name: "is_published", label: "Published", type: "checkbox", default: false },
+    ],
+    translatedFields: [],
+  };
+
+  it("refuses to publish an unverified record", () => {
+    const collection = verified;
     const form = new FormData();
     form.set("f.is_published", "on");
-    const parsed = parseSubmission(impact, form, { ...options, allowedField: () => true });
+    const parsed = parseSubmission(collection, form, { ...options, allowedField: () => true });
     expect(parsed.fieldErrors["f.is_published"]).toMatch(/verified/i);
   });
 
   it("skips fields the user may not change", () => {
-    const impact = getCollection("impact")!;
+    const collection = verified;
     const form = new FormData();
     form.set("f.is_verified", "on");
-    const parsed = parseSubmission(impact, form, { ...options, allowedField: (f) => f.capability !== "verification" });
+    const parsed = parseSubmission(collection, form, { ...options, allowedField: (f) => f.capability !== "verification" });
     expect("is_verified" in parsed.base).toBe(false);
   });
 });

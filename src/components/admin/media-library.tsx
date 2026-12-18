@@ -33,7 +33,7 @@ export function MediaUploader() {
       <label className="text-sm">
         <span className="mb-1 block font-semibold">Used for</span>
         <Select value={bucket} onChange={(event) => setBucket(event.target.value as PublicBucket)} className="h-10 w-48">
-          <option value="media">General (pages, news, partners)</option>
+          <option value="media">General (news and other images)</option>
           <option value="product-images">Products</option>
           <option value="gallery">Gallery</option>
           <option value="team">Team photos</option>

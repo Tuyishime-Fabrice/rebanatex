@@ -1,21 +1,21 @@
 #!/usr/bin/env node
 /**
- * Imports the photographs and logo from the RE-BANATEX Figma design into
- * Supabase Storage and places them on the website.
+ * Imports product photographs from the RE-BANATEX Figma design into Supabase
+ * Storage and attaches them to products (by slug). The site's other images
+ * (logo, pages, team, partners) ship with the code in public/images.
  *
  *   node scripts/import-design-assets.mjs --fig "RE-BANATEX — Website Redesign.fig" [--env .env.local] [--force] [--dry-run]
  *
  * The manifest (default: scripts/design-assets.json) lists each image: its
  * SHA-1, which bucket it belongs in, its alt text and where it goes on the site:
  *   { "file": "abc.png", "sha1": "…", "bucket": "media", "alt": "...",
- *     "targets": [{ "type": "page", "key": "home" }, ...] }
+ *     "targets": [{ "type": "product_image", "slug": "laptop-bag", "order": 0 }] }
  * Images are read, in order, from the .design-assets/ cache, from the .fig
  * file given with --fig (Figma → File → Save local copy; every image inside
  * it is stored under its SHA-1), or from an optional "url" (Figma asset links
  * expire after 7 days). Every image is checked against its SHA-1.
- * Target types: page (hero image), section (page + key), setting (field),
- * process_step (step number), product_image (slug + order), team (name),
- * partner (name). An optional "maxSize" (px) overrides the bucket's size limit.
+ * The only target type is product_image (slug + order). An optional "maxSize"
+ * (px) overrides the bucket's size limit.
  *
  * Images are cached in .design-assets/ (git-ignored). Existing images
  * are never replaced unless --force is given; missing targets are skipped.
@@ -163,48 +163,8 @@ async function download(asset) {
   return buffer;
 }
 
-/** Sets column = value on one row when it is empty (or always with --force). */
-async function place(table, column, value, match, label) {
-  const { data, error } = await supabase.from(table).select(column).match(match).limit(1).maybeSingle();
-  if (error) throw new Error(`${label}: ${error.message}`);
-  if (!data) {
-    summary.missing += 1;
-    console.log(`  - ${label}: not found, skipped`);
-    return;
-  }
-  if (data[column] && !force) {
-    summary.kept += 1;
-    console.log(`  - ${label}: already has an image, kept`);
-    return;
-  }
-  if (!dryRun) {
-    const { error: updateError } = await supabase.from(table).update({ [column]: value }).match(match);
-    if (updateError) throw new Error(`${label}: ${updateError.message}`);
-  }
-  summary.placed += 1;
-  console.log(`  ✓ ${label}`);
-}
-
 async function applyTarget(target, stored, asset, size) {
   switch (target.type) {
-    case "page":
-      return place("pages", "hero_image_path", stored, { key: target.key }, `page ${target.key} hero`);
-    case "setting":
-      return place("site_settings", target.field, stored, { id: true }, `site setting ${target.field}`);
-    case "process_step":
-      return place("process_steps", "image_path", stored, { step_number: target.step }, `process step ${target.step}`);
-    case "team":
-      return place("team_members", "photo_path", stored, { full_name: target.name }, `team member ${target.name}`);
-    case "partner":
-      return place("partners", "logo_path", stored, { name: target.name }, `partner ${target.name}`);
-    case "section": {
-      const { data: page } = await supabase.from("pages").select("id").eq("key", target.page).maybeSingle();
-      if (!page) {
-        summary.missing += 1;
-        return console.log(`  - section ${target.page}/${target.key}: page not found, skipped`);
-      }
-      return place("page_sections", "image_path", stored, { page_id: page.id, key: target.key }, `section ${target.page}/${target.key}`);
-    }
     case "product_image": {
       const label = `product ${target.slug} image ${target.order}`;
       const { data: product } = await supabase.from("products").select("id").eq("slug", target.slug).maybeSingle();

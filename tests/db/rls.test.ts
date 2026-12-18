@@ -81,16 +81,9 @@ describe.skipIf(!isLocal || !anonKey || !serviceKey)("row-level security (local 
       expect(drafts).toEqual([]);
     });
 
-    it("sees only published and verified impact figures", async () => {
-      const { data } = await anon.from("impact_metrics").select("is_published, is_verified");
-      for (const row of data ?? []) expect(row.is_published && row.is_verified).toBe(true);
-    });
-
-    it("cannot read internal notification recipients", async () => {
-      const { error } = await anon.from("site_settings").select("notification_emails").maybeSingle();
-      expect(error).not.toBeNull();
-      const { data } = await anon.from("site_settings").select("company_name").maybeSingle();
-      expect(data?.company_name).toBeTruthy();
+    it("cannot read staff profiles or roles", async () => {
+      expect((await anon.from("profiles").select("id")).data ?? []).toEqual([]);
+      expect((await anon.from("user_roles").select("user_id")).data ?? []).toEqual([]);
     });
 
     it("cannot list or download application documents", async () => {
@@ -135,16 +128,7 @@ describe.skipIf(!isLocal || !anonKey || !serviceKey)("row-level security (local 
       }
     });
 
-    it("cannot verify impact figures", async () => {
-      const { data: metric } = await service.from("impact_metrics").select("id").limit(1).maybeSingle();
-      if (!metric) return;
-      const { error } = await users.editor.client.from("impact_metrics").update({ is_verified: true }).eq("id", metric.id);
-      expect(error?.code).toBe("42501");
-    });
-
-    it("cannot change site settings or staff roles", async () => {
-      const { data } = await users.editor.client.from("site_settings").update({ company_name: "Hacked" }).eq("id", true).select("id");
-      expect(data ?? []).toEqual([]);
+    it("cannot change staff roles", async () => {
       expect((await users.editor.client.from("user_roles").insert({ user_id: users.editor.id, role: "admin" })).error).not.toBeNull();
     });
 
@@ -168,10 +152,8 @@ describe.skipIf(!isLocal || !anonKey || !serviceKey)("row-level security (local 
   });
 
   describe("admin", () => {
-    it("handles inquiries and settings", async () => {
+    it("handles inquiries", async () => {
       expect((await users.admin.client.from("inquiries").select("id").limit(1)).error).toBeNull();
-      const { data } = await users.admin.client.from("site_settings").update({ updated_at: new Date().toISOString() }).eq("id", true).select("id");
-      expect(data?.length).toBe(1);
     });
 
     it("cannot manage staff roles or deactivate accounts", async () => {

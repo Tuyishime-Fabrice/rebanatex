@@ -1,9 +1,10 @@
 # RE-BANATEX website
 
-Public website and content-management dashboard for RE-BANATEX, a Rwandan company making sustainable textiles from banana fibre.
+Public website and dashboard for RE-BANATEX, a Rwandan company making sustainable textiles from banana fibre.
 
 - **Public site**: home, about & team, manufacturing process, materials, product catalogue with search, category filters and a shopping bag whose "Check out" sends an order request to the team (no online payment), business solutions, sustainability and impact, gallery, news, careers with applications, contact, factory-visit requests, FAQ and privacy pages.
-- **Dashboard** (`/admin`): products and every public section, translations, media, inquiries and quotations, contact messages, factory visits, newsletter sign-ups, job openings and applications, site settings, staff accounts and roles, and an activity log.
+- **Website content in code** (`src/content/`, photos in `public/images/`): page text, menus, company details, process, values, team, partners, testimonials, services and FAQs. The site renders in full even without a database; changes are made in code and redeployed.
+- **Dashboard** (`/admin`, data in Supabase): products and categories, news, gallery, media, cart orders and inquiries, contact messages, factory visits, newsletter sign-ups, job openings and applications, staff accounts and roles, and an activity log.
 - **No checkout or payments.** Products are priced, "from" priced or "price on request", and every product leads to an inquiry or quotation request.
 
 > **Before launch, read [docs/handover.md](docs/handover.md).** It lists the content, credentials and decisions only RE-BANATEX can provide (the website still contains development sample data until then).
@@ -128,22 +129,22 @@ docs/                  database.md, testing.md, handover.md
   - `hr`: job openings and applications.
 
   Capabilities are defined in `src/lib/auth/permissions.ts` and mirror the SQL helper functions used by the policies.
-- **Verified figures only.** Impact figures, milestones and partner certifications can be published only when `is_verified` is set. A database trigger allows only administrators to set it, and a non-admin edit to a verified figure resets verification.
+- **Verified claims only.** Impact figures, milestones and partners are kept in `src/content/company.ts`; add only items RE-BANATEX has verified.
 - **Accounts.** Public sign-up is disabled. Staff join by invitation (Dashboard → Staff & roles) or through `npm run admin:create`. Deactivating an account removes access on the next request.
 - **Secrets.** The service-role key, Resend key and salt are read only in `server-only` modules. `.env*` files are git-ignored except `.env.example`.
 
 ### Content and caching
 
-Public pages are prerendered shells; database content is read through `'use cache'` functions tagged per content type (`src/lib/content/tags.ts`). Dashboard saves call `updateTag(...)`, so visitors see changes immediately without rebuilding. Product, post and job pages render their data inside Suspense and stream.
+Website content comes from `src/content/` through the loaders in `src/lib/content/site.ts` and `company.ts`, so it changes with a deployment. Database content (products, news, gallery, jobs) is read through `'use cache'` functions tagged per content type (`src/lib/content/tags.ts`). Dashboard saves call `updateTag(...)`, so visitors see changes immediately without rebuilding. Product, post and job pages render their data inside Suspense and stream.
 
-The dashboard's content manager is driven by one configuration file, `src/lib/admin/collections.ts`. Each collection declares its table, translation table, fields, list columns and required role. Adding a field to an existing section means adding a column in a migration, regenerating the types and adding one entry to that file.
+The dashboard's content manager (products, categories, news, gallery, jobs) is driven by one configuration file, `src/lib/admin/collections.ts`. Each collection declares its table, translation table, fields, list columns and required role. Adding a field to an existing section means adding a column in a migration, regenerating the types and adding one entry to that file.
 
 ### Languages
 
 - English is the default and has no URL prefix. French is at `/fr/…` and Kinyarwanda at `/rw/…`.
 - To enable a language:
   1. Have its interface dictionary reviewed (`src/messages/<code>.json`).
-  2. Translate the content in the dashboard. Each content form has a tab per language.
+  2. Translate products, news, gallery and jobs in the dashboard (each form has a tab per language). Website content in `src/content` is English only; per-language versions would need adding there.
   3. Add the code to `NEXT_PUBLIC_ENABLED_LOCALES`.
   4. Mark it enabled in the `languages` table.
 - Missing interface keys fall back to English; `npm run i18n:check` reports coverage.
@@ -156,7 +157,7 @@ The dashboard's content manager is driven by one configuration file, `src/lib/ad
 ### Email
 
 When `RESEND_API_KEY` and `EMAIL_FROM` are set, the site sends these emails:
-- Staff get a notification for each submission. Recipients are set in Dashboard → Site settings, with `NOTIFICATION_EMAIL` as the fallback.
+- Staff get a notification for each submission, sent to the comma-separated addresses in `NOTIFICATION_EMAIL`.
 - Visitors get a confirmation with their reference number.
 - Visit approvals and reschedules can be emailed to the visitor.
 - Staff invitations and password resets.
@@ -174,7 +175,7 @@ Without these settings nothing is emailed, but every submission is still saved a
    npm run admin:create -- --email you@rebanatex.rw --name "Your Name" --env .env.production.local
    ```
 
-5. **Point the domain to Vercel.** Then fill in Site settings, add real content and remove the sample content; see [docs/handover.md](docs/handover.md).
+5. **Point the domain to Vercel.** Then enter the real products in the dashboard; see [docs/handover.md](docs/handover.md).
 
 Preview deployments are automatically excluded from search engines (`robots.txt` disallows everything when `VERCEL_ENV` is not `production`).
 

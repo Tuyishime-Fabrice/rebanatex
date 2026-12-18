@@ -16,7 +16,7 @@ test.describe("dashboard access", () => {
     const nav = page.getByRole("navigation", { name: "Dashboard" });
     await expect(nav.getByRole("link", { name: "Products" })).toBeVisible();
     await expect(nav.getByRole("link", { name: "Inquiries & quotes" })).toHaveCount(0);
-    for (const path of ["/admin/inquiries", "/admin/applications", "/admin/users", "/admin/settings"]) {
+    for (const path of ["/admin/inquiries", "/admin/applications", "/admin/users"]) {
       await page.goto(path);
       await expect(page).toHaveURL(/\/admin\/denied/);
     }
@@ -65,14 +65,6 @@ test.describe("dashboard access", () => {
     await page.getByLabel("Add an internal note").filter({ visible: true }).fill(note);
     await page.getByRole("button", { name: "Add note" }).click();
     await expect(page.getByText(note)).toBeVisible();
-  });
-
-  test("site settings reject invalid values", async ({ page }) => {
-    await signIn(page, readUsers().admin.email);
-    await page.goto("/admin/settings");
-    await page.getByLabel("WhatsApp number").fill("not a number");
-    await page.getByRole("button", { name: "Save settings" }).click();
-    await expect(page.getByText(/Use international format/)).toBeVisible();
   });
 
   test("super admins see staff management; admins do not", async ({ page }) => {

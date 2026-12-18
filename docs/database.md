@@ -13,8 +13,10 @@ Supabase Postgres, managed entirely through SQL migrations in `supabase/migratio
 | `…05_rls.sql` | Row-level security policies for every table and column-level grants |
 | `…06_storage.sql` | Storage buckets with size/type limits and their policies |
 | `…07_reference_data.sql` | Data every environment needs: languages, the settings row, page records with default copy (to be reviewed), navigation |
-| `…08_verification_guard.sql` | Only administrators can verify impact figures, milestones and partner certifications; editing a verified figure resets verification |
+| `…08_verification_guard.sql` | Verification rules for impact figures, milestones and partners (removed with those tables in `…14`) |
 | `…09_activity_visibility.sql` | Administrators see the whole activity log; other staff see only their own entries |
+| `…10_figma_design.sql` … `…13_publish_partners.sql` | Product highlights and tags, newsletter sign-ups, shop sort order, and the design's copy (applied, then superseded by `…14`) |
+| `…14_content_in_code.sql` | Drops the website-content tables: page text, menus, company details, process, values, milestones, team, impact, services, FAQs, testimonials and partners now live in `src/content/` |
 
 `supabase/seed.sql` holds **development sample data only**. It runs on `supabase db reset` and must never be applied to production.
 
@@ -38,14 +40,14 @@ Supabase Postgres, managed entirely through SQL migrations in `supabase/migratio
 
 ### Content (public when published)
 
+Page text, menus, company details, team, partners and similar website content are not in the database: they live in `src/content/`.
+
+
 | Table | Purpose |
 | --- | --- |
-| `site_settings` (+ translations) | Single row (`id = true`): company and contact details, WhatsApp, address, map, social links, logo, default sharing image, notification recipients (hidden from visitors) |
-| `pages` (+ translations), `page_sections` (+ translations) | Hero, SEO text and ordered sections for each public route |
-| `navigation_items` (+ translations) | Header and footer menus |
 | `product_categories`, `products`, `product_images`, `product_specifications` (+ translations) | Catalogue. Products carry SKU, price type, price/currency/unit, availability, minimum order, lead time, material, care and SEO fields |
-| `process_steps`, `company_values`, `milestones`, `team_members`, `business_services`, `faqs`, `testimonials`, `partners`, `gallery_items`, `posts` (+ translations) | Each public section, with sort order and publish flags |
-| `impact_metrics` (+ translations) | Value, unit, as-of date, source; `is_verified`, `verified_by` and `verified_at` |
+| `gallery_items`, `posts` (+ translations) | Gallery photos and news, with sort order and publish flags |
+| `newsletter_subscribers` | Newsletter sign-ups (staff only) |
 | `media_assets` | Every uploaded image: bucket, path, type, size, dimensions, alt text, uploader |
 | `job_openings` (+ translations) | Department, location, employment type, positions, deadline, status |
 

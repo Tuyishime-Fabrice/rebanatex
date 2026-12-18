@@ -33,8 +33,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
   {
     label: "Website",
     items: [
-      { href: "/admin/content/pages", label: "Pages", icon: "file-text", capability: "content" },
-      { href: "/admin/content", label: "Content library", icon: "layers", capability: "content" },
+      { href: "/admin/content", label: "News & gallery", icon: "layers", capability: "content" },
       { href: "/admin/media", label: "Media", icon: "image", capability: "content" },
     ],
   },
@@ -48,7 +47,6 @@ export const ADMIN_NAV: AdminNavGroup[] = [
   {
     label: "Administration",
     items: [
-      { href: "/admin/settings", label: "Site settings", icon: "settings", capability: "settings" },
       { href: "/admin/users", label: "Staff & roles", icon: "shield", capability: "users" },
       { href: "/admin/activity", label: "Activity log", icon: "history" },
     ],

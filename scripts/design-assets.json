@@ -1,5 +1,5 @@
 {
-  "description": "Photographs and logo from the RE-BANATEX Figma design (\"RE-BANATEX — Website Redesign\") and where each goes on the site. Images are found by SHA-1 inside an exported .fig file (--fig), so no expiring Figma links are needed.",
+  "description": "Product photographs from the RE-BANATEX Figma design (\"RE-BANATEX — Website Redesign\") and the sample products they belong to. Images are found by SHA-1 inside an exported .fig file (--fig). Other design images ship with the site in public/images.",
   "assets": [
     {
       "file": "77665b075df6034a.png",
@@ -15,142 +15,15 @@
       ]
     },
     {
-      "file": "973ad67765c8cc9e.png",
-      "sha1": "5b3a51fb284252c8495466e140f87d4bce07be8b",
-      "bucket": "media",
-      "alt": "RE-BANATEX logo",
-      "targets": [
-        {
-          "type": "setting",
-          "field": "logo_path"
-        }
-      ]
-    },
-    {
-      "file": "d87843e16596ed13.png",
-      "sha1": "4d802a234cea0b324836890894731861e9ab639e",
-      "bucket": "media",
-      "alt": "Banana fiber textiles made in Rwanda",
-      "targets": [
-        {
-          "type": "page",
-          "key": "home"
-        }
-      ]
-    },
-    {
-      "file": "59203b6aa55bffc0.png",
-      "sha1": "4a83f05a481469b2bb0f1de6ceca515d630a5b02",
-      "bucket": "media",
-      "alt": "A finished quilted banana fiber laptop bag",
-      "targets": [
-        {
-          "type": "section",
-          "page": "home",
-          "key": "intro"
-        },
-        {
-          "type": "process_step",
-          "step": 4
-        },
-        {
-          "type": "section",
-          "page": "process",
-          "key": "result"
-        },
-        {
-          "type": "section",
-          "page": "products",
-          "key": "custom"
-        }
-      ]
-    },
-    {
-      "file": "31042b72f57b73f8.png",
-      "sha1": "2ca34d121e4382b1f38c947e64906e526a893147",
-      "bucket": "media",
-      "alt": "A length of natural, undyed banana fiber fabric",
-      "targets": [
-        {
-          "type": "section",
-          "page": "home",
-          "key": "fabric"
-        }
-      ]
-    },
-    {
-      "file": "c95099a273fac182.png",
-      "sha1": "ef737e584d08c37b9ba5565f82d37600f2125f3d",
-      "bucket": "media",
-      "alt": "Banana fiber textile in the RE-BANATEX workshop",
-      "targets": [
-        {
-          "type": "section",
-          "page": "home",
-          "key": "impact-story"
-        }
-      ]
-    },
-    {
       "file": "a37b3c6ff83360dc.png",
       "sha1": "3aeb4766e48dda13adf48ff8432ee76cd308be3a",
       "bucket": "media",
       "alt": "A custom banana fiber bag",
       "targets": [
         {
-          "type": "section",
-          "page": "home",
-          "key": "cta"
-        },
-        {
           "type": "product_image",
           "slug": "custom-orders",
           "order": 0
-        }
-      ]
-    },
-    {
-      "file": "c4fcfe08e873fc61.png",
-      "sha1": "08a0ee87f52be1d3f4a4ef0a26c01ca5dd6ab2fa",
-      "bucket": "media",
-      "alt": "Cut banana trunks showing their fibrous layers",
-      "targets": [
-        {
-          "type": "process_step",
-          "step": 1
-        },
-        {
-          "type": "section",
-          "page": "about",
-          "key": "approach"
-        }
-      ]
-    },
-    {
-      "file": "2365e5fd574c124c.png",
-      "sha1": "bd88e5abf4c03dcbd44495da70c4c04ad696ed9d",
-      "bucket": "media",
-      "alt": "A worker feeding a banana stem into the fiber extraction machine",
-      "targets": [
-        {
-          "type": "process_step",
-          "step": 2
-        },
-        {
-          "type": "page",
-          "key": "about"
-        }
-      ]
-    },
-    {
-      "file": "85b0e2ef6c596c1c.png",
-      "sha1": "9eee2bbd51eba3ec5d2bf300fc6b2a8de3ecbaf4",
-      "bucket": "media",
-      "alt": "An artisan weaving banana fiber on a wooden loom",
-      "targets": [
-        {
-          "type": "process_step",
-          "step": 3
         }
       ]
     },
@@ -161,25 +34,9 @@
       "alt": "Banana fiber on a wooden loom in the RE-BANATEX workshop",
       "targets": [
         {
-          "type": "page",
-          "key": "process"
-        },
-        {
           "type": "product_image",
           "slug": "biodegradable-fabric",
           "order": 3
-        }
-      ]
-    },
-    {
-      "file": "a7a01129222c95e9.png",
-      "sha1": "c0dfecb1b528daddce2e1c9401431e83f0bb8b66",
-      "bucket": "media",
-      "alt": "A roll of hand-woven banana fiber fabric",
-      "targets": [
-        {
-          "type": "page",
-          "key": "materials"
         }
       ]
     },
@@ -366,54 +223,6 @@
       ]
     },
     {
-      "file": "98dc5228d7e7c241.png",
-      "sha1": "3ed5597d21a7115d2a6e0fbb717d3bbdc20b58fa",
-      "bucket": "team",
-      "alt": "Jonathan Shauri Kalibatha",
-      "targets": [
-        {
-          "type": "team",
-          "name": "Jonathan Shauri Kalibatha"
-        }
-      ]
-    },
-    {
-      "file": "29aaea48ca7e10c9.png",
-      "sha1": "6a410d5afb7a9558b7f1a4ca5d0280f4a184fad7",
-      "bucket": "team",
-      "alt": "Clement",
-      "targets": [
-        {
-          "type": "team",
-          "name": "Clement"
-        }
-      ]
-    },
-    {
-      "file": "d79bc561ee27970b.png",
-      "sha1": "ea8e953d28a6fc6c4dea02fbf434330a278a8cea",
-      "bucket": "team",
-      "alt": "Prosper",
-      "targets": [
-        {
-          "type": "team",
-          "name": "Prosper"
-        }
-      ]
-    },
-    {
-      "file": "517549b4d52fab82.png",
-      "sha1": "d55fb3464c9f0038ae4871b82a2fa23fd7b4fb35",
-      "bucket": "team",
-      "alt": "Sidhart Bohra",
-      "targets": [
-        {
-          "type": "team",
-          "name": "Sidhart Bohra"
-        }
-      ]
-    },
-    {
       "file": "67f543947c28d4d2.png",
       "sha1": "800e1d5b0cf8f2b6c709befe7c4e06a24fe20eb9",
       "bucket": "product-images",
@@ -449,175 +258,6 @@
           "type": "product_image",
           "slug": "laptop-bag",
           "order": 4
-        }
-      ]
-    },
-    {
-      "file": "4beb3571fb33f9ce.png",
-      "sha1": "212d9d30373744fd36557f132ef227f696c4e07d",
-      "bucket": "media",
-      "maxSize": 600,
-      "alt": "Inkomoko logo",
-      "targets": [
-        {
-          "type": "partner",
-          "name": "Inkomoko"
-        }
-      ]
-    },
-    {
-      "file": "343a7ff8f1c1a3a9.png",
-      "sha1": "42da368fdb08c5b870ae4ee48f432d1a969ced96",
-      "bucket": "media",
-      "maxSize": 600,
-      "alt": "UNDP logo",
-      "targets": [
-        {
-          "type": "partner",
-          "name": "UNDP"
-        }
-      ]
-    },
-    {
-      "file": "0902e59a819e1293.png",
-      "sha1": "e782ac0008434d8ce1d3fc80495c31bbde5a8c0b",
-      "bucket": "media",
-      "maxSize": 600,
-      "alt": "Ministry of ICT and Innovation (Republic of Rwanda) logo",
-      "targets": [
-        {
-          "type": "partner",
-          "name": "Ministry of ICT and Innovation (Republic of Rwanda)"
-        }
-      ]
-    },
-    {
-      "file": "7e161ecb58241706.png",
-      "sha1": "c3741d155663ec31e201439895714c153d62f3a2",
-      "bucket": "media",
-      "maxSize": 600,
-      "alt": "Humana People to People logo",
-      "targets": [
-        {
-          "type": "partner",
-          "name": "Humana People to People"
-        }
-      ]
-    },
-    {
-      "file": "94c24335aa8e82cf.png",
-      "sha1": "203e0250800293572479e9fe39e5307438f13ece",
-      "bucket": "media",
-      "maxSize": 600,
-      "alt": "Mazi Clothing logo",
-      "targets": [
-        {
-          "type": "partner",
-          "name": "Mazi Clothing"
-        }
-      ]
-    },
-    {
-      "file": "d36c5d6f5c3a2de9.png",
-      "sha1": "ff76a2007f12550932335f8cc954801a4358ef2e",
-      "bucket": "media",
-      "maxSize": 600,
-      "alt": "Mastercard Foundation logo",
-      "targets": [
-        {
-          "type": "partner",
-          "name": "Mastercard Foundation"
-        }
-      ]
-    },
-    {
-      "file": "03a7a9929d79d832.png",
-      "sha1": "e48ea2654aba83524323da4cc00de7e4f69ffb0e",
-      "bucket": "media",
-      "maxSize": 600,
-      "alt": "UniPod (University of Rwanda) logo",
-      "targets": [
-        {
-          "type": "partner",
-          "name": "UniPod (University of Rwanda)"
-        }
-      ]
-    },
-    {
-      "file": "147999dbb78446c1.png",
-      "sha1": "aa7e36fa3d6b58f9dcaa4a687743ec09648973d5",
-      "bucket": "media",
-      "maxSize": 600,
-      "alt": "SIMcubator logo",
-      "targets": [
-        {
-          "type": "partner",
-          "name": "SIMcubator"
-        }
-      ]
-    },
-    {
-      "file": "4cf3d40424340997.png",
-      "sha1": "3c796ab63756a8bd4835055f7dac886d7d62a1c4",
-      "bucket": "media",
-      "maxSize": 600,
-      "alt": "Ministry of Youth and Arts (Republic of Rwanda) logo",
-      "targets": [
-        {
-          "type": "partner",
-          "name": "Ministry of Youth and Arts (Republic of Rwanda)"
-        }
-      ]
-    },
-    {
-      "file": "697dae05c49d6e60.png",
-      "sha1": "aee957fa4b4b6008a80d789c9198d62d1d1d52a9",
-      "bucket": "media",
-      "maxSize": 600,
-      "alt": "LuxDev (Luxembourg Development Agency) logo",
-      "targets": [
-        {
-          "type": "partner",
-          "name": "LuxDev (Luxembourg Development Agency)"
-        }
-      ]
-    },
-    {
-      "file": "9221f6cec1eb5ca1.png",
-      "sha1": "0e204282cf8ca6a403148b48d4e44438e5837aba",
-      "bucket": "media",
-      "maxSize": 600,
-      "alt": "Hanga PitchFest logo",
-      "targets": [
-        {
-          "type": "partner",
-          "name": "Hanga PitchFest"
-        }
-      ]
-    },
-    {
-      "file": "999b166906f47f1e.png",
-      "sha1": "626e7516ae7b9a2a98e0dec51b8d5e6151df1eda",
-      "bucket": "media",
-      "maxSize": 600,
-      "alt": "Rwanda Polytechnic logo",
-      "targets": [
-        {
-          "type": "partner",
-          "name": "Rwanda Polytechnic"
-        }
-      ]
-    },
-    {
-      "file": "17d05c92b0d93e65.png",
-      "sha1": "06c7867cf90eb9f6188aeaefd932555f0ec18013",
-      "bucket": "media",
-      "alt": "Jonathan Shauri Kalibatha, founder of RE-BANATEX",
-      "targets": [
-        {
-          "type": "section",
-          "page": "about",
-          "key": "founder"
         }
       ]
     }

@@ -85,19 +85,8 @@ export async function deleteMediaAsset(id: string): Promise<ActionResult> {
 const IMAGE_COLUMNS: [string, string, string][] = [
   ["products", "product_images", "storage_path"],
   ["categories", "product_categories", "image_path"],
-  ["team members", "team_members", "photo_path"],
-  ["milestones", "milestones", "image_path"],
-  ["process steps", "process_steps", "image_path"],
-  ["services", "business_services", "image_path"],
-  ["testimonials", "testimonials", "photo_path"],
-  ["partners", "partners", "logo_path"],
   ["gallery", "gallery_items", "image_path"],
   ["news", "posts", "cover_image_path"],
-  ["pages", "pages", "hero_image_path"],
-  ["page social images", "pages", "og_image_path"],
-  ["page sections", "page_sections", "image_path"],
-  ["site settings", "site_settings", "logo_path"],
-  ["site settings", "site_settings", "default_og_image_path"],
 ];
 
 async function findMediaUsages(supabase: { from: (table: never) => unknown }, stored: string): Promise<string[]> {

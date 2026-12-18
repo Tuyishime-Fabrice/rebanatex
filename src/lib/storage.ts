@@ -25,11 +25,14 @@ export const MAX_DOCUMENT_BYTES = 10 * 1024 * 1024;
 
 /**
  * Stored paths look like "product-images/<uuid>.webp" (bucket + object key).
- * Returns the public URL for images in public buckets.
+ * Returns the public URL for images in public buckets. Paths starting with
+ * "/images/" are images bundled with the site and are returned unchanged.
  */
 export function publicStorageUrl(storedPath: string | null | undefined): string | null {
   if (!storedPath) return null;
   if (/^https?:\/\//.test(storedPath)) return storedPath;
+  // Images bundled with the site (public/images) are served as they are.
+  if (storedPath.startsWith("/images/")) return storedPath;
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
   if (!base) return null;
   const clean = storedPath.replace(/^\/+/, "");

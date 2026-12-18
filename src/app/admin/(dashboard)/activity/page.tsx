@@ -16,7 +16,6 @@ const AREAS = [
   { value: "job_application", label: "Applications" },
   ...COLLECTIONS.map((collection) => ({ value: collection.key, label: collection.label })),
   { value: "media", label: "Media" },
-  { value: "site_settings", label: "Site settings" },
   { value: "profile", label: "Staff accounts" },
 ];
 const areaLabel = (value: string) => AREAS.find((area) => area.value === value)?.label ?? humanize(value);
