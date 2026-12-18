@@ -76,7 +76,7 @@ The site runs at http://localhost:3000 and the dashboard at http://localhost:300
 | `npm run db:push` | Apply migrations to the linked hosted project (`supabase link` first) |
 | `npm run db:types` | Regenerate `src/lib/supabase/database.types.ts` after a schema change |
 | `npm run admin:create` | Create or promote a staff account (uses the service-role key; run from a trusted machine) |
-| `npm run content:import-design -- --manifest file.json` | Upload the Figma design's photos and logo to Storage and place them on empty image slots (see docs/handover.md) |
+| `npm run content:import-design -- --fig design.fig` | Take the design's photos and logo from the exported Figma file, upload them to Storage and place them on empty image slots (list: `scripts/design-assets.json`; see docs/handover.md) |
 
 ## Project structure
 

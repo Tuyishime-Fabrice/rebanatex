@@ -1,0 +1,456 @@
+{
+  "description": "Photographs and logo from the RE-BANATEX Figma design (\"RE-BANATEX — Website Redesign\") and where each goes on the site. Images are found by SHA-1 inside an exported .fig file (--fig), so no expiring Figma links are needed.",
+  "assets": [
+    {
+      "file": "77665b075df6034a.png",
+      "sha1": "ab713a1f4e1ce1a206bf9e7c2b80f29ca4af1875",
+      "bucket": "product-images",
+      "alt": "Beige banana fiber sneakers beside green bananas",
+      "targets": [
+        {
+          "type": "product_image",
+          "slug": "eco-friendly-shoes",
+          "order": 0
+        }
+      ]
+    },
+    {
+      "file": "973ad67765c8cc9e.png",
+      "sha1": "5b3a51fb284252c8495466e140f87d4bce07be8b",
+      "bucket": "media",
+      "alt": "RE-BANATEX logo",
+      "targets": [
+        {
+          "type": "setting",
+          "field": "logo_path"
+        }
+      ]
+    },
+    {
+      "file": "d87843e16596ed13.png",
+      "sha1": "4d802a234cea0b324836890894731861e9ab639e",
+      "bucket": "media",
+      "alt": "Banana fiber textiles made in Rwanda",
+      "targets": [
+        {
+          "type": "page",
+          "key": "home"
+        }
+      ]
+    },
+    {
+      "file": "59203b6aa55bffc0.png",
+      "sha1": "4a83f05a481469b2bb0f1de6ceca515d630a5b02",
+      "bucket": "media",
+      "alt": "A finished quilted banana fiber laptop bag",
+      "targets": [
+        {
+          "type": "section",
+          "page": "home",
+          "key": "intro"
+        },
+        {
+          "type": "process_step",
+          "step": 4
+        },
+        {
+          "type": "section",
+          "page": "process",
+          "key": "result"
+        },
+        {
+          "type": "section",
+          "page": "products",
+          "key": "custom"
+        }
+      ]
+    },
+    {
+      "file": "31042b72f57b73f8.png",
+      "sha1": "2ca34d121e4382b1f38c947e64906e526a893147",
+      "bucket": "media",
+      "alt": "A length of natural, undyed banana fiber fabric",
+      "targets": [
+        {
+          "type": "section",
+          "page": "home",
+          "key": "fabric"
+        }
+      ]
+    },
+    {
+      "file": "c95099a273fac182.png",
+      "sha1": "ef737e584d08c37b9ba5565f82d37600f2125f3d",
+      "bucket": "media",
+      "alt": "Banana fiber textile in the RE-BANATEX workshop",
+      "targets": [
+        {
+          "type": "section",
+          "page": "home",
+          "key": "impact-story"
+        }
+      ]
+    },
+    {
+      "file": "a37b3c6ff83360dc.png",
+      "sha1": "3aeb4766e48dda13adf48ff8432ee76cd308be3a",
+      "bucket": "media",
+      "alt": "A custom banana fiber bag",
+      "targets": [
+        {
+          "type": "section",
+          "page": "home",
+          "key": "cta"
+        },
+        {
+          "type": "product_image",
+          "slug": "custom-orders",
+          "order": 0
+        }
+      ]
+    },
+    {
+      "file": "c4fcfe08e873fc61.png",
+      "sha1": "08a0ee87f52be1d3f4a4ef0a26c01ca5dd6ab2fa",
+      "bucket": "media",
+      "alt": "Cut banana trunks showing their fibrous layers",
+      "targets": [
+        {
+          "type": "process_step",
+          "step": 1
+        },
+        {
+          "type": "section",
+          "page": "about",
+          "key": "approach"
+        }
+      ]
+    },
+    {
+      "file": "2365e5fd574c124c.png",
+      "sha1": "bd88e5abf4c03dcbd44495da70c4c04ad696ed9d",
+      "bucket": "media",
+      "alt": "A worker feeding a banana stem into the fiber extraction machine",
+      "targets": [
+        {
+          "type": "process_step",
+          "step": 2
+        },
+        {
+          "type": "page",
+          "key": "about"
+        }
+      ]
+    },
+    {
+      "file": "85b0e2ef6c596c1c.png",
+      "sha1": "9eee2bbd51eba3ec5d2bf300fc6b2a8de3ecbaf4",
+      "bucket": "media",
+      "alt": "An artisan weaving banana fiber on a wooden loom",
+      "targets": [
+        {
+          "type": "process_step",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "file": "2bd5a711ed25883e.png",
+      "sha1": "cb16d4f8d8889c4d55050d956be2da1522e5b68a",
+      "bucket": "media",
+      "alt": "Banana fiber on a wooden loom in the RE-BANATEX workshop",
+      "targets": [
+        {
+          "type": "page",
+          "key": "process"
+        },
+        {
+          "type": "product_image",
+          "slug": "biodegradable-fabric",
+          "order": 3
+        }
+      ]
+    },
+    {
+      "file": "a7a01129222c95e9.png",
+      "sha1": "c0dfecb1b528daddce2e1c9401431e83f0bb8b66",
+      "bucket": "media",
+      "alt": "A roll of hand-woven banana fiber fabric",
+      "targets": [
+        {
+          "type": "page",
+          "key": "materials"
+        }
+      ]
+    },
+    {
+      "file": "36094b884d2e42f8.png",
+      "sha1": "210e37dd02dfe3ffd73dcfd24abf6fd1454b6bd7",
+      "bucket": "product-images",
+      "alt": "Quilted banana fiber laptop bag with teal trim",
+      "targets": [
+        {
+          "type": "product_image",
+          "slug": "laptop-bag",
+          "order": 0
+        }
+      ]
+    },
+    {
+      "file": "b626e8f909d068ab.png",
+      "sha1": "700c712c290ad1eec26cc3ae317a3bc077301929",
+      "bucket": "product-images",
+      "alt": "Laptop bag, side view",
+      "targets": [
+        {
+          "type": "product_image",
+          "slug": "laptop-bag",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "file": "3d5621a1d6d89eb4.png",
+      "sha1": "c21cdcc962d6dccbc8de8cf8bff7066ac7559844",
+      "bucket": "product-images",
+      "alt": "The banana fiber fabric of the laptop bag",
+      "targets": [
+        {
+          "type": "product_image",
+          "slug": "laptop-bag",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "file": "e061c1a0ad81f01c.png",
+      "sha1": "616f877c390e8dbcf256f57c0b077e834dc02feb",
+      "bucket": "product-images",
+      "alt": "Texture detail of the woven banana fiber",
+      "targets": [
+        {
+          "type": "product_image",
+          "slug": "laptop-bag",
+          "order": 3
+        }
+      ]
+    },
+    {
+      "file": "fce3edd605cc3315.png",
+      "sha1": "5f393c1177c5ced5ebbe2dc8c7dbf70aec189969",
+      "bucket": "product-images",
+      "alt": "Banana fiber carry bag",
+      "targets": [
+        {
+          "type": "product_image",
+          "slug": "carry-bag",
+          "order": 0
+        }
+      ]
+    },
+    {
+      "file": "5fc153d3eb18970a.png",
+      "sha1": "48922a03b8b9cd9804bf2d8605abab8a1a6ceb9e",
+      "bucket": "product-images",
+      "alt": "Eco-friendly banana fiber shoes",
+      "targets": [
+        {
+          "type": "product_image",
+          "slug": "eco-friendly-shoes",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "file": "f968c010c4b7c788.png",
+      "sha1": "62aef9d7c3a1b1457bab54fe249d903aaff7e8e9",
+      "bucket": "product-images",
+      "alt": "Banana fiber slides and sandals in black, white and red",
+      "targets": [
+        {
+          "type": "product_image",
+          "slug": "slides-and-sandals",
+          "order": 0
+        }
+      ]
+    },
+    {
+      "file": "594514d860197608.png",
+      "sha1": "86d12fc36f6720ac326ab8c610002e3029701281",
+      "bucket": "product-images",
+      "alt": "Close-up of woven banana fiber fabric",
+      "targets": [
+        {
+          "type": "product_image",
+          "slug": "biodegradable-fabric",
+          "order": 0
+        }
+      ]
+    },
+    {
+      "file": "a9acf70db6378e5c.png",
+      "sha1": "e041ed7714f99b58eebcb01d4320af6729128697",
+      "bucket": "product-images",
+      "alt": "A roll of natural banana fiber fabric",
+      "targets": [
+        {
+          "type": "product_image",
+          "slug": "biodegradable-fabric",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "file": "df6ff716b1be077b.png",
+      "sha1": "e08152d7dca29692e18b1bb48e26dc763479b582",
+      "bucket": "product-images",
+      "alt": "Hand-woven banana fiber fabric",
+      "targets": [
+        {
+          "type": "product_image",
+          "slug": "biodegradable-fabric",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "file": "ac10a459eb4754bc.png",
+      "sha1": "2a5e526a35802517944270734e21d5d077f318a7",
+      "bucket": "product-images",
+      "alt": "Hand-woven banana fiber fabric",
+      "targets": [
+        {
+          "type": "product_image",
+          "slug": "biodegradable-fabric",
+          "order": 4
+        }
+      ]
+    },
+    {
+      "file": "69b7e50ae7b1a47d.png",
+      "sha1": "a686d0c7222434f3c80b8b63f429800b3a1962fa",
+      "bucket": "product-images",
+      "alt": "Hand-woven banana fiber fabric",
+      "targets": [
+        {
+          "type": "product_image",
+          "slug": "biodegradable-fabric",
+          "order": 5
+        }
+      ]
+    },
+    {
+      "file": "4a357d87b9f51901.png",
+      "sha1": "7255dbc3d82c4fc06523269b594c901d885485cf",
+      "bucket": "product-images",
+      "alt": "Hand-woven banana fiber fabric",
+      "targets": [
+        {
+          "type": "product_image",
+          "slug": "biodegradable-fabric",
+          "order": 6
+        }
+      ]
+    },
+    {
+      "file": "aa64b435d14e7a0f.png",
+      "sha1": "c98ed521701335abcfc3106a346b962d07bdc55c",
+      "bucket": "product-images",
+      "alt": "Hand-woven banana fiber fabric",
+      "targets": [
+        {
+          "type": "product_image",
+          "slug": "biodegradable-fabric",
+          "order": 7
+        }
+      ]
+    },
+    {
+      "file": "98dc5228d7e7c241.png",
+      "sha1": "3ed5597d21a7115d2a6e0fbb717d3bbdc20b58fa",
+      "bucket": "team",
+      "alt": "Jonathan Shauri Kalibatha",
+      "targets": [
+        {
+          "type": "team",
+          "name": "Jonathan Shauri Kalibatha"
+        }
+      ]
+    },
+    {
+      "file": "29aaea48ca7e10c9.png",
+      "sha1": "6a410d5afb7a9558b7f1a4ca5d0280f4a184fad7",
+      "bucket": "team",
+      "alt": "Clement",
+      "targets": [
+        {
+          "type": "team",
+          "name": "Clement"
+        }
+      ]
+    },
+    {
+      "file": "d79bc561ee27970b.png",
+      "sha1": "ea8e953d28a6fc6c4dea02fbf434330a278a8cea",
+      "bucket": "team",
+      "alt": "Prosper",
+      "targets": [
+        {
+          "type": "team",
+          "name": "Prosper"
+        }
+      ]
+    },
+    {
+      "file": "517549b4d52fab82.png",
+      "sha1": "d55fb3464c9f0038ae4871b82a2fa23fd7b4fb35",
+      "bucket": "team",
+      "alt": "Sidhart Bohra",
+      "targets": [
+        {
+          "type": "team",
+          "name": "Sidhart Bohra"
+        }
+      ]
+    },
+    {
+      "file": "67f543947c28d4d2.png",
+      "sha1": "800e1d5b0cf8f2b6c709befe7c4e06a24fe20eb9",
+      "bucket": "product-images",
+      "alt": "Natural banana fiber backpack with a buckle strap",
+      "targets": [
+        {
+          "type": "product_image",
+          "slug": "backpack",
+          "order": 0
+        }
+      ]
+    },
+    {
+      "file": "cbe806a2277870fb.png",
+      "sha1": "4bca37f00829859b6ce0522b97cddef1caaf9661",
+      "bucket": "product-images",
+      "alt": "Natural banana fiber carry bag with dark green edging",
+      "targets": [
+        {
+          "type": "product_image",
+          "slug": "carry-bag",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "file": "1175c1dd827a8726.png",
+      "sha1": "0ce7382d9cd9faf06ae2e74a3d8d5693d8bba738",
+      "bucket": "product-images",
+      "alt": "Quilted banana fiber laptop bag with teal trim",
+      "targets": [
+        {
+          "type": "product_image",
+          "slug": "laptop-bag",
+          "order": 4
+        }
+      ]
+    }
+  ]
+}

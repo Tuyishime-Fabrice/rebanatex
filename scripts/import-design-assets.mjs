@@ -3,23 +3,26 @@
  * Imports the photographs and logo from the RE-BANATEX Figma design into
  * Supabase Storage and places them on the website.
  *
- *   node scripts/import-design-assets.mjs --manifest path/to/manifest.json [--env .env.local] [--force] [--dry-run]
+ *   node scripts/import-design-assets.mjs --fig "RE-BANATEX — Website Redesign.fig" [--env .env.local] [--force] [--dry-run]
  *
- * The manifest lists each image: where to download it (Figma asset links
- * expire after 7 days), which bucket it belongs in, its alt text and where it
- * goes on the site:
- *   { "url": "...", "file": "abc.png", "bucket": "media", "alt": "...",
+ * The manifest (default: scripts/design-assets.json) lists each image: its
+ * SHA-1, which bucket it belongs in, its alt text and where it goes on the site:
+ *   { "file": "abc.png", "sha1": "…", "bucket": "media", "alt": "...",
  *     "targets": [{ "type": "page", "key": "home" }, ...] }
+ * Images are read, in order, from the .design-assets/ cache, from the .fig
+ * file given with --fig (Figma → File → Save local copy; every image inside
+ * it is stored under its SHA-1), or from an optional "url" (Figma asset links
+ * expire after 7 days). Every image is checked against its SHA-1.
  * Target types: page (hero image), section (page + key), setting (field),
  * process_step (step number), product_image (slug + order), team (name).
  *
- * Downloads are cached in .design-assets/ (git-ignored), so later runs (for
- * example against production) work without the Figma links. Existing images
+ * Images are cached in .design-assets/ (git-ignored). Existing images
  * are never replaced unless --force is given; missing targets are skipped.
  * Uses the service-role key: run it only from a trusted machine.
  */
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { closeSync, existsSync, fstatSync, mkdirSync, openSync, readFileSync, readSync, writeFileSync } from "node:fs";
+import { inflateRawSync } from "node:zlib";
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import sharp from "sharp";
@@ -30,10 +33,11 @@ const args = Object.fromEntries(
     return pairs;
   }, []),
 );
-if (!args.manifest) {
-  console.error("Usage: node scripts/import-design-assets.mjs --manifest manifest.json [--env .env.local] [--force] [--dry-run]");
-  process.exit(1);
+if (args.help) {
+  console.log('Usage: node scripts/import-design-assets.mjs [--fig design.fig] [--manifest scripts/design-assets.json] [--env .env.local] [--force] [--dry-run]');
+  process.exit(0);
 }
+const manifestPath = args.manifest ?? "scripts/design-assets.json";
 const envFile = args.env ?? ".env.local";
 if (existsSync(envFile)) process.loadEnvFile(envFile);
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -52,7 +56,7 @@ const MAX_SIZE = { media: 2400, "product-images": 2000, gallery: 2400, team: 120
 const cacheDir = ".design-assets";
 mkdirSync(cacheDir, { recursive: true });
 
-const manifest = JSON.parse(readFileSync(args.manifest, "utf8"));
+const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
 const summary = { uploaded: 0, placed: 0, kept: 0, missing: 0, failed: 0 };
 
 async function optimise(buffer, bucket) {
@@ -65,12 +69,95 @@ async function optimise(buffer, bucket) {
   return { buffer: data, width: info.width, height: info.height };
 }
 
+/**
+ * Minimal reader for a .fig file, which is a zip archive whose images/ folder
+ * holds every image under its SHA-1. Reads only the central directory up
+ * front, then each requested entry on demand.
+ */
+function openFig(file) {
+  const fd = openSync(file, "r");
+  const size = fstatSync(fd).size;
+  const read = (offset, length) => {
+    const buffer = Buffer.alloc(length);
+    readSync(fd, buffer, 0, length, offset);
+    return buffer;
+  };
+  const tailLength = Math.min(size, 65_557);
+  const tail = read(size - tailLength, tailLength);
+  const eocd = tail.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+  if (eocd < 0) throw new Error(`${file} is not a .fig (zip) file`);
+  let count = tail.readUInt16LE(eocd + 10);
+  let dirOffset = tail.readUInt32LE(eocd + 16);
+  if (dirOffset === 0xffffffff || count === 0xffff) {
+    const locator = tail.lastIndexOf(Buffer.from([0x50, 0x4b, 0x06, 0x07]), eocd);
+    if (locator < 0) throw new Error("unsupported zip layout");
+    const record = read(Number(tail.readBigUInt64LE(locator + 8)), 56);
+    count = Number(record.readBigUInt64LE(32));
+    dirOffset = Number(record.readBigUInt64LE(48));
+  }
+  const entries = new Map();
+  let position = dirOffset;
+  for (let index = 0; index < count; index += 1) {
+    const header = read(position, 46);
+    if (header.readUInt32LE(0) !== 0x02014b50) throw new Error("corrupt zip directory");
+    const nameLength = header.readUInt16LE(28);
+    const extraLength = header.readUInt16LE(30);
+    const commentLength = header.readUInt16LE(32);
+    const name = read(position + 46, nameLength).toString("utf8");
+    let compressedSize = header.readUInt32LE(20);
+    let localOffset = header.readUInt32LE(42);
+    if (compressedSize === 0xffffffff || localOffset === 0xffffffff) {
+      const extra = read(position + 46 + nameLength, extraLength);
+      for (let at = 0; at + 4 <= extra.length; ) {
+        const id = extra.readUInt16LE(at);
+        const length = extra.readUInt16LE(at + 2);
+        if (id === 1) {
+          let field = at + 4;
+          if (header.readUInt32LE(24) === 0xffffffff) field += 8;
+          if (compressedSize === 0xffffffff) {
+            compressedSize = Number(extra.readBigUInt64LE(field));
+            field += 8;
+          }
+          if (localOffset === 0xffffffff) localOffset = Number(extra.readBigUInt64LE(field));
+        }
+        at += 4 + length;
+      }
+    }
+    entries.set(name, { method: header.readUInt16LE(10), compressedSize, localOffset });
+    position += 46 + nameLength + extraLength + commentLength;
+  }
+  return {
+    image(sha1) {
+      const entry = entries.get(`images/${sha1}`);
+      if (!entry) return null;
+      const local = read(entry.localOffset, 30);
+      const start = entry.localOffset + 30 + local.readUInt16LE(26) + local.readUInt16LE(28);
+      const data = read(start, entry.compressedSize);
+      if (entry.method === 0) return data;
+      if (entry.method === 8) return inflateRawSync(data);
+      throw new Error(`unsupported compression method ${entry.method}`);
+    },
+    close: () => closeSync(fd),
+  };
+}
+const fig = args.fig ? openFig(args.fig) : null;
+
+function verified(buffer, asset) {
+  if (asset.sha1 && createHash("sha1").update(buffer).digest("hex") !== asset.sha1) throw new Error("image does not match its SHA-1 in the manifest");
+  return buffer;
+}
+
 async function download(asset) {
   const cached = join(cacheDir, asset.file.replace(/[^A-Za-z0-9._-]/g, "_"));
-  if (existsSync(cached)) return readFileSync(cached);
-  const response = await fetch(asset.url);
-  if (!response.ok) throw new Error(`download failed (${response.status}); Figma links expire after 7 days`);
-  const buffer = Buffer.from(await response.arrayBuffer());
+  if (existsSync(cached)) return verified(readFileSync(cached), asset);
+  let buffer = fig && asset.sha1 ? fig.image(asset.sha1) : null;
+  if (!buffer && asset.url) {
+    const response = await fetch(asset.url);
+    if (!response.ok) throw new Error(`download failed (${response.status}); Figma links expire after 7 days`);
+    buffer = Buffer.from(await response.arrayBuffer());
+  }
+  if (!buffer) throw new Error(fig ? "image not found in the .fig file" : "not cached: pass the design's .fig file with --fig");
+  verified(buffer, asset);
   writeFileSync(cached, buffer);
   return buffer;
 }
@@ -186,4 +273,5 @@ for (const asset of manifest.assets ?? []) {
 
 console.log(`\n${dryRun ? "[dry run] " : ""}${summary.uploaded} images uploaded, ${summary.placed} placed, ${summary.kept} kept as they were, ${summary.missing} targets not found, ${summary.failed} failed.`);
 if (!dryRun && summary.placed) console.log("Public pages refresh within 15 minutes, or immediately after any save in the dashboard.");
+fig?.close();
 process.exit(summary.failed ? 1 : 0);
