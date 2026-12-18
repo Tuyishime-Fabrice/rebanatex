@@ -144,7 +144,3 @@ ins as (
 )
 insert into public.navigation_item_translations (item_id, locale, label)
 select ins.id, 'en', nav.label from ins join nav using (href);
-
--- Partners from the design's logo strip: verified and published here so they show
--- in development. In production an administrator confirms each one.
-update public.partners set is_verified = true, is_published = true where kind = 'partner';
