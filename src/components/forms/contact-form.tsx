@@ -56,24 +56,22 @@ export function ContactForm() {
       }, () => setError("validation"))}
     >
       <FormErrorBanner code={error} />
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2 sm:gap-10">
         <Field label={t("fullName")} required error={translate(errors.fullName?.message)}>
           {(p) => <Input {...p} autoComplete="name" {...register("fullName")} />}
         </Field>
-        <Field label={t("email")} required error={translate(errors.email?.message)}>
-          {(p) => <Input {...p} type="email" autoComplete="email" {...register("email")} />}
-        </Field>
-      </div>
-      <div className="grid gap-5 sm:grid-cols-2">
-        <Field label={t("phone")} optionalLabel={tCommon("optional")} hint={t("phoneHint")} error={translate(errors.phone?.message)}>
+        <Field label={t("phone")} optionalLabel={tCommon("optional")} error={translate(errors.phone?.message)}>
           {(p) => <Input {...p} type="tel" autoComplete="tel" {...register("phone")} />}
         </Field>
-        <Field label={t("subject")} required error={translate(errors.subject?.message)}>
-          {(p) => <Input {...p} {...register("subject")} />}
-        </Field>
       </div>
+      <Field label={t("email")} required error={translate(errors.email?.message)}>
+        {(p) => <Input {...p} type="email" autoComplete="email" {...register("email")} />}
+      </Field>
+      <Field label={t("subject")} required error={translate(errors.subject?.message)}>
+        {(p) => <Input {...p} {...register("subject")} />}
+      </Field>
       <Field label={t("message")} required error={translate(errors.message?.message)}>
-        {(p) => <Textarea {...p} rows={6} {...register("message")} />}
+        {(p) => <Textarea {...p} rows={4} {...register("message")} />}
       </Field>
       <Honeypot register={register("website") as UseFormRegisterReturn<keyof FieldValues & string>} />
       <ConsentField registration={register("consent") as UseFormRegisterReturn<keyof FieldValues & string>} error={translate(errors.consent?.message)} />

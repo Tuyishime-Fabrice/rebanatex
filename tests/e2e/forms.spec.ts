@@ -11,7 +11,7 @@ test.describe("public forms", () => {
   test("contact form shows field errors and does not submit invalid data", async ({ page }) => {
     await page.goto("/contact");
     await page.waitForLoadState("networkidle");
-    await page.getByRole("button", { name: "Send message" }).click();
+    await page.getByRole("button", { name: "Submit", exact: true }).click();
     await expect(page.getByText("Please correct the highlighted fields.")).toBeVisible();
     await expect(page.getByText("Your message has been sent")).toHaveCount(0);
   });
@@ -25,7 +25,7 @@ test.describe("public forms", () => {
     await page.locator("textarea[name=message]").fill("This message was sent by the automated test suite.");
     await page.getByRole("checkbox").check();
     await waitMinimumFillTime(page);
-    await page.getByRole("button", { name: "Send message" }).click();
+    await page.getByRole("button", { name: "Submit", exact: true }).click();
     await expect(page.getByText("Your message has been sent")).toBeVisible();
   });
 
@@ -37,12 +37,12 @@ test.describe("public forms", () => {
     await page.getByLabel("Subject").fill("Spam");
     await page.locator("textarea[name=message]").fill("Buy now buy now buy now buy now.");
     await page.getByRole("checkbox").check();
-    await page.getByRole("button", { name: "Send message" }).click();
+    await page.getByRole("button", { name: "Submit", exact: true }).click();
     await expect(page.getByText("Your submission could not be verified")).toBeVisible();
     await expect(page.getByText("Your message has been sent")).toHaveCount(0);
   });
 
-  test("quotation list collects products and returns a reference", async ({ page }) => {
+  test("cart collects products and check out sends an order request", async ({ page }) => {
     await page.goto("/products");
     await page.waitForLoadState("networkidle");
     await expect(page.locator("main article a").first()).toBeVisible();
@@ -51,20 +51,26 @@ test.describe("public forms", () => {
       await page.goto(href!);
       await page.waitForLoadState("networkidle");
       await page.waitForLoadState("networkidle");
-      await page.getByRole("button", { name: /^Add to quote/ }).click();
-      await expect(page.getByRole("button", { name: /Added to your quote/ })).toBeVisible();
+      await page.getByRole("button", { name: /^Add to bag/ }).click();
+      await expect(page.getByRole("button", { name: /Added to bag/ })).toBeVisible();
     }
-    await page.goto("/quote");
+    await page.getByRole("button", { name: /Purchase Cart/ }).click();
+    const cart = page.getByRole("dialog", { name: "Purchase Cart" });
+    await expect(cart.getByText("Subtotal:")).toBeVisible();
+    await cart.getByRole("link", { name: "Check out" }).click();
+    await page.waitForURL(/\/quote/);
     await page.waitForLoadState("networkidle");
     await expect(page.getByText(`${links.length} items`)).toBeVisible();
-    await page.getByLabel("Quantity").first().fill("50");
-    await page.getByLabel("Full name").fill("E2E Buyer");
-    await page.getByRole("main").getByLabel("Email address").fill("buyer@example.com");
-    await page.locator("textarea[name=message]").fill("Please quote these items for delivery to Kigali.");
-    await page.getByRole("checkbox").check();
+    await page.locator("#quote-list-heading").locator("..").getByLabel("Quantity", { exact: true }).first().fill("50");
+    // Scope to the check-out form: client navigation keeps the previous page mounted but hidden.
+    const checkout = page.locator("#quote-form");
+    await checkout.getByLabel("Full name").fill("E2E Buyer");
+    await checkout.getByLabel("Email address").fill("buyer@example.com");
+    await checkout.locator("textarea[name=message]").fill("Please deliver these items to Kigali.");
+    await checkout.getByRole("checkbox").check();
     await waitMinimumFillTime(page);
-    await page.getByRole("button", { name: "Request quotation" }).click();
-    await expect(page.getByText(/Your reference is RBX-\d{4}-\d+/)).toBeVisible();
+    await checkout.getByRole("button", { name: "Send order request" }).click();
+    await expect(page.getByText(/Your order request has been sent\. Your reference is RBX-\d{4}-\d+/)).toBeVisible();
   });
 
   test("newsletter sign-up confirms only after saving", async ({ page }) => {

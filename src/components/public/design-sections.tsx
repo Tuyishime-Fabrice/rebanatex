@@ -293,19 +293,59 @@ export function ValueStrip({ items }: { items: { icon: string; title: string; te
   if (!visible.length) return null;
   return (
     <section className="border-y border-fibre-200 bg-fibre-50">
-      <ul className={cn("container-site grid gap-8 py-12 sm:grid-cols-2", visible.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
-        {visible.map((item) => (
-          <li key={item.title} className="flex gap-4">
-            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-cream text-forest-900">
-              <ContentIcon name={item.icon} className="size-5" />
-            </span>
-            <div>
-              <p className="font-medium text-forest-900">{item.title}</p>
-              <p className="mt-1 text-sm leading-[1.6] text-ink-500">{item.text}</p>
+      <div className="container-site">
+        <ul className={cn("mx-auto grid max-w-[1360px] sm:grid-cols-2 lg:px-10", visible.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
+          {visible.map((item) => (
+            <li key={item.title} className="flex gap-4 py-6 pr-6 lg:py-8">
+              <ContentIcon name={item.icon} className="size-7 shrink-0 text-forest-900" />
+              <div>
+                <p className="text-[0.9375rem] leading-[1.6] font-semibold text-ink-950">{item.title}</p>
+                <p className="text-sm leading-[1.6] text-ink-500">{item.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Shop "Custom orders": two offset photographs beside eyebrow, H2, copy,     */
+/* the starting price of the custom-order product and a call to action.       */
+/* -------------------------------------------------------------------------- */
+export function CustomOrderFeature({
+  section,
+  product,
+  priceText,
+}: {
+  section: PageSection | undefined;
+  product: ProductCard | undefined;
+  priceText: string | null;
+}) {
+  if (!section?.heading) return null;
+  const href = section.ctaHref ?? "/business?type=custom_product#inquiry";
+  return (
+    <section className="py-16 lg:py-[115px]" aria-labelledby="custom-order-heading">
+      <div className="container-site">
+        <div className="grid items-center gap-10 lg:max-w-[1200px] lg:grid-cols-[578fr_558fr] lg:gap-16">
+          <div className="grid grid-cols-2 gap-4">
+            <ContentImage path={product?.imagePath ?? null} alt={product?.imageAlt ?? ""} sizes="(min-width: 1024px) 281px, 50vw" ratio="aspect-[281/351]" className="rounded-md" />
+            <div className="pt-12">
+              <ContentImage path={section.imagePath} alt={section.imageAlt ?? ""} sizes="(min-width: 1024px) 281px, 50vw" ratio="aspect-[281/351]" className="rounded-md" />
             </div>
-          </li>
-        ))}
-      </ul>
+          </div>
+          <div className="flex flex-col items-start gap-6">
+            {section.eyebrow ? <Eyebrow>{section.eyebrow}</Eyebrow> : null}
+            <h2 id="custom-order-heading" className="heading-2 title-case">
+              {section.heading}
+            </h2>
+            {section.body ? <p className="text-base leading-[1.6] text-ink-600">{section.body}</p> : null}
+            {priceText ? <p className="title-case font-display text-[1.375rem] leading-tight font-medium text-forest-900">{priceText}</p> : null}
+            <ArrowButtonLink href={href}>{section.ctaLabel ?? section.heading}</ArrowButtonLink>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
@@ -338,6 +378,8 @@ export function SplitHero({
   imageAlt,
   breadcrumbs,
   bordered,
+  variant = "display",
+  className,
 }: {
   title: string;
   subtitle?: string | null;
@@ -345,22 +387,35 @@ export function SplitHero({
   imageAlt?: string;
   breadcrumbs: ReactNode;
   bordered?: boolean;
+  /** display: Shop, Materials, Contact (89.6px). statement: About (81.92px, longer line). */
+  variant?: "display" | "statement";
+  className?: string;
 }) {
+  const statement = variant === "statement";
   return (
     <section className={cn("bg-fibre-50", bordered && "border-b border-fibre-200")}>
-      <div className="container-site pt-8 pb-12 lg:pt-14 lg:pb-16">
+      <div className={cn("container-site pt-10 lg:pt-16", statement && "lg:pt-[76.8px]", className ?? (bordered ? "pb-12 lg:pb-16" : "pb-10"))}>
         {breadcrumbs}
-        <div className="mt-6 grid gap-6 lg:mt-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] lg:items-start lg:gap-16">
-          <h1 className="title-case font-display text-[2.75rem] leading-[1.02] font-medium tracking-[-0.02em] sm:text-6xl lg:text-[4.5rem]">{title}</h1>
-          {subtitle ? <p className="text-base leading-[1.6] text-ink-600 lg:pt-3">{subtitle}</p> : null}
+        <div className={cn("flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between", statement ? "pt-6 lg:gap-8" : "pt-6 lg:gap-16 lg:pt-7")}>
+          <h1
+            className={cn(
+              "font-display font-medium text-forest-900",
+              statement
+                ? "max-w-[808px] text-[2.75rem] leading-[0.96] tracking-[-0.03em] sm:text-6xl lg:text-[5.12rem]"
+                : "text-[3rem] leading-[0.92] tracking-[-0.035em] sm:text-7xl lg:text-[5.6rem]",
+            )}
+          >
+            {title}
+          </h1>
+          {subtitle ? <p className={cn("shrink-0 text-base leading-[1.6] text-ink-600", statement ? "lg:w-[360px]" : "lg:w-[420px]")}>{subtitle}</p> : null}
         </div>
         {imagePath !== undefined ? (
           <ContentImage
             path={imagePath}
             alt={imageAlt ?? title}
             sizes="(min-width: 1440px) 1280px, 100vw"
-            ratio="aspect-[4/3] sm:aspect-[1280/520]"
-            className="mt-10 rounded-lg lg:mt-14"
+            ratio="aspect-[4/3] sm:aspect-[1280/514]"
+            className={cn("rounded-xl", statement ? "mt-10" : "mt-9")}
             priority
           />
         ) : null}

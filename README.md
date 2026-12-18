@@ -2,7 +2,7 @@
 
 Public website and content-management dashboard for RE-BANATEX, a Rwandan company making sustainable textiles from banana fibre.
 
-- **Public site**: home, about & team, manufacturing process, materials, product catalogue with search, category filters and a quotation "bag", business solutions, sustainability and impact, gallery, news, careers with applications, contact, factory-visit requests, FAQ and privacy pages.
+- **Public site**: home, about & team, manufacturing process, materials, product catalogue with search, category filters and a shopping bag whose "Check out" sends an order request to the team (no online payment), business solutions, sustainability and impact, gallery, news, careers with applications, contact, factory-visit requests, FAQ and privacy pages.
 - **Dashboard** (`/admin`): products and every public section, translations, media, inquiries and quotations, contact messages, factory visits, newsletter sign-ups, job openings and applications, site settings, staff accounts and roles, and an activity log.
 - **No checkout or payments.** Products are priced, "from" priced or "price on request", and every product leads to an inquiry or quotation request.
 

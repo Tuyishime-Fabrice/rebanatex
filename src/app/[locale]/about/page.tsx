@@ -55,6 +55,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         imagePath={page?.heroImagePath ?? null}
         imageAlt={page?.title}
         breadcrumbs={<Breadcrumbs items={[{ label: tNav("about") }]} />}
+        variant="statement"
       />
 
       {story ? (

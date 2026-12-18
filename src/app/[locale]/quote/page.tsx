@@ -18,7 +18,7 @@ export default async function QuotePage({ params }: PageProps<"/[locale]/quote">
   const page = await getPage("quote", locale);
   return (
     <>
-      <PageHero eyebrow={page?.eyebrow} title={page?.title ?? tNav("quote")} subtitle={page?.subtitle} breadcrumbs={[{ label: tNav("products"), href: "/products" }, { label: tNav("quote") }]} compact />
+      <PageHero eyebrow={page?.eyebrow} title={page?.title ?? tNav("quote")} subtitle={page?.subtitle} breadcrumbs={[{ label: tNav("shop"), href: "/products" }, { label: tNav("quote") }]} compact />
       <section className="container-site py-12 lg:py-16">
         <QuoteBuilder />
       </section>

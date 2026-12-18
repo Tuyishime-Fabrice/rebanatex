@@ -4,7 +4,6 @@ import { ContactForm } from "@/components/forms/contact-form";
 import { Breadcrumbs } from "@/components/public/breadcrumbs";
 import { SplitHero, ValueStrip } from "@/components/public/design-sections";
 import { SocialIcon } from "@/components/ui/social-icon";
-import { Link } from "@/i18n/navigation";
 import { getPage, getSiteSettings } from "@/lib/content/site";
 import { cmsPageMetadata } from "@/lib/page-metadata";
 import { whatsappLink } from "@/lib/utils";
@@ -36,27 +35,27 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
         breadcrumbs={<Breadcrumbs items={[{ label: tNav("contact") }]} />}
         bordered
       />
-      <div className="container-site grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,552px)] lg:gap-16 lg:py-16">
+      <div className="container-site grid gap-12 pt-14 pb-12 lg:grid-cols-[minmax(0,451px)_minmax(0,638px)] lg:justify-between lg:gap-16 lg:pt-16 lg:pb-20">
         <section aria-labelledby="details-heading">
-          <h2 id="details-heading" className="heading-3 title-case max-w-md">
+          <h2 id="details-heading" className="heading-3 title-case">
             {t("readyTitle")}
           </h2>
-          <p className="mt-5 max-w-md text-base leading-[1.6] text-ink-600">{t("readyLead")}</p>
+          <p className="mt-5 text-base leading-[1.6] text-ink-600">{t("readyLead")}</p>
           {hasDetails ? (
-            <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            <dl className="mt-10 grid gap-x-16 gap-y-6 sm:grid-cols-[auto_auto] sm:justify-start">
               {settings.phone || settings.whatsappNumber ? (
                 <div>
-                  <dt className="font-medium text-ink-950">{t("callCenter")}</dt>
+                  <dt className="text-[0.9375rem] font-semibold text-ink-950">{t("callCenter")}</dt>
                   {settings.phone ? (
                     <dd className="mt-1.5">
-                      <a href={`tel:${settings.phone.replace(/\s+/g, "")}`} className="text-ink-600 hover:text-forest-900 hover:underline">
+                      <a href={`tel:${settings.phone.replace(/\s+/g, "")}`} className="text-ink-500 hover:text-forest-900 hover:underline">
                         {settings.phone}
                       </a>
                     </dd>
                   ) : null}
                   {settings.whatsappNumber ? (
                     <dd className="mt-1">
-                      <a href={whatsappLink(settings.whatsappNumber)} target="_blank" rel="noopener noreferrer" className="text-ink-600 hover:text-forest-900 hover:underline">
+                      <a href={whatsappLink(settings.whatsappNumber)} target="_blank" rel="noopener noreferrer" className="text-ink-500 hover:text-forest-900 hover:underline">
                         {tCommon("chatOnWhatsapp")}
                         <span className="sr-only"> {tA11y("external")}</span>
                       </a>
@@ -66,8 +65,8 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
               ) : null}
               {address || place ? (
                 <div>
-                  <dt className="font-medium text-ink-950">{t("location")}</dt>
-                  <dd className="mt-1.5 text-ink-600">
+                  <dt className="text-[0.9375rem] font-semibold text-ink-950">{t("location")}</dt>
+                  <dd className="mt-1.5 text-ink-500">
                     <address className="not-italic">{address || place}</address>
                     {settings.addressNote ? <p className="mt-1 text-sm">{settings.addressNote}</p> : null}
                   </dd>
@@ -75,15 +74,15 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
               ) : null}
               {settings.contactEmail ? (
                 <div>
-                  <dt className="font-medium text-ink-950">{t("email")}</dt>
+                  <dt className="text-[0.9375rem] font-semibold text-ink-950">{t("email")}</dt>
                   <dd className="mt-1.5">
-                    <a href={`mailto:${settings.contactEmail}`} className="break-all text-ink-600 hover:text-forest-900 hover:underline">
+                    <a href={`mailto:${settings.contactEmail}`} className="break-all text-ink-500 hover:text-forest-900 hover:underline">
                       {settings.contactEmail}
                     </a>
                   </dd>
                   {settings.salesEmail && settings.salesEmail !== settings.contactEmail ? (
                     <dd className="mt-1">
-                      <a href={`mailto:${settings.salesEmail}`} className="break-all text-ink-600 hover:text-forest-900 hover:underline">
+                      <a href={`mailto:${settings.salesEmail}`} className="break-all text-ink-500 hover:text-forest-900 hover:underline">
                         {settings.salesEmail}
                       </a>
                     </dd>
@@ -92,7 +91,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
               ) : null}
               {settings.social.length ? (
                 <div>
-                  <dt className="font-medium text-ink-950">{t("social")}</dt>
+                  <dt className="text-[0.9375rem] font-semibold text-ink-950">{t("social")}</dt>
                   <dd className="mt-2.5">
                     <ul className="flex gap-2">
                       {settings.social.map((social) => (
@@ -111,7 +110,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
               ) : null}
               {settings.openingHours ? (
                 <div>
-                  <dt className="font-medium text-ink-950">{tCommon("openingHours")}</dt>
+                  <dt className="text-[0.9375rem] font-semibold text-ink-950">{tCommon("openingHours")}</dt>
                   <dd className="mt-1.5 whitespace-pre-line text-ink-600">{settings.openingHours}</dd>
                 </div>
               ) : null}
@@ -119,29 +118,23 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
           ) : (
             <p className="mt-8 text-ink-600">{t("notConfigured")}</p>
           )}
-          <div className="mt-10 border-l-[3px] border-forest-900 pl-5">
-            <p className="font-medium">{t("businessPrompt")}</p>
-            <Link href="/business#inquiry" className="mt-1 inline-block font-medium text-forest-900 underline decoration-sprout decoration-2 underline-offset-4">
-              {t("businessLink")}
-            </Link>
-          </div>
         </section>
-        <section aria-labelledby="form-heading" className="form-underline rounded-xl bg-[#dfe3d3] p-6 sm:p-10 lg:p-[52px]">
-          <h2 id="form-heading" className="heading-3 title-case mb-6">
+        <section aria-labelledby="form-heading" className="form-underline rounded-lg bg-[#dce3d2] px-6 pt-8 pb-10 sm:px-[60px] sm:pt-10 sm:pb-[60px]">
+          <h2 id="form-heading" className="heading-3 title-case mb-5 text-black">
             {t("formTitle")}
           </h2>
           <ContactForm />
         </section>
       </div>
       {settings.mapEmbedUrl ? (
-        <section aria-labelledby="map-heading" className="container-site pb-14 lg:pb-16">
+        <section aria-labelledby="map-heading" className="container-site pb-[60px]">
           <h2 id="map-heading" className="sr-only">
             {t("findUs")}
           </h2>
           <iframe
             src={settings.mapEmbedUrl}
             title={t("mapTitle")}
-            className="block h-[22rem] w-full rounded-xl border border-fibre-300 lg:h-[23rem]"
+            className="block h-[22rem] w-full rounded-lg border-2 border-fibre-300 shadow-[0_1px_2px_0_#0000000d,0_0_0_4px_#f5f5f5] lg:h-[426px]"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen

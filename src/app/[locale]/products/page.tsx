@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/public/empty-state";
-import { PageHero } from "@/components/public/page-hero";
+import { Breadcrumbs } from "@/components/public/breadcrumbs";
 import { Pagination } from "@/components/public/pagination";
 import { ProductFilters } from "@/components/public/product-filters";
 import { ProductGrid } from "@/components/public/product-card";
-import { CustomOrderBanner, ValueStrip } from "@/components/public/design-sections";
+import { CustomOrderFeature, SplitHero, ValueStrip } from "@/components/public/design-sections";
 import { AVAILABILITIES, PRODUCTS_PER_PAGE, PRODUCT_SORTS, getCategoryCounts, getProductCategories, listProducts, type Availability, type ProductSort } from "@/lib/content/catalog";
-import { getPage, getSiteSettings } from "@/lib/content/site";
+import { getPage, getSiteSettings, type PageSection } from "@/lib/content/site";
+import { formatPrice } from "@/lib/utils";
 import { cmsPageMetadata } from "@/lib/page-metadata";
 import { localizedPath } from "@/lib/seo";
 
@@ -55,6 +56,19 @@ async function Results({ locale, searchParams }: { locale: string; searchParams:
   );
 }
 
+/** Custom-order feature: its first photograph and "Starting from" price come from the custom-order product. */
+async function CustomOrder({ locale, section }: { locale: string; section: PageSection | undefined }) {
+  if (!section) return null;
+  const t = await getTranslations("products");
+  const { items } = await listProducts({ locale, category: "custom", page: 1, limit: 1 });
+  const product = items[0];
+  const priceText =
+    product && product.price !== null && product.priceType !== "on_request"
+      ? t("startingFrom", { price: formatPrice(product.price, product.currency, locale) })
+      : null;
+  return <CustomOrderFeature section={section} product={product} priceText={priceText} />;
+}
+
 function ResultsSkeleton() {
   return (
     <div aria-hidden="true">
@@ -75,11 +89,11 @@ export default async function ProductsPage({ params, searchParams }: PageProps<"
   const { locale } = await params;
   const tNav = await getTranslations("nav");
   const tValues = await getTranslations("values");
-  const [page, home, settings] = await Promise.all([getPage("products", locale), getPage("home", locale), getSiteSettings(locale)]);
+  const [page, settings] = await Promise.all([getPage("products", locale), getSiteSettings(locale)]);
   return (
     <>
-      <PageHero eyebrow={page?.eyebrow} title={page?.title ?? tNav("shop")} subtitle={page?.subtitle} breadcrumbs={[{ label: tNav("shop") }]} compact />
-      <section className="container-site pb-16 lg:pb-24">
+      <SplitHero title={page?.title ?? tNav("shop")} subtitle={page?.subtitle} breadcrumbs={<Breadcrumbs items={[{ label: tNav("shop") }]} />} className="pb-0" />
+      <section className="container-site pt-10 pb-[60px]">
         <Suspense fallback={<ResultsSkeleton />}>
           <Results locale={locale} searchParams={searchParams} />
         </Suspense>
@@ -92,7 +106,9 @@ export default async function ProductsPage({ params, searchParams }: PageProps<"
           { icon: "palette", title: tValues("customTitle"), text: tValues("customText") },
         ]}
       />
-      <CustomOrderBanner section={home?.sections.find((section) => section.key === "cta")} />
+      <Suspense fallback={null}>
+        <CustomOrder locale={locale} section={page?.sections.find((section) => section.key === "custom")} />
+      </Suspense>
     </>
   );
 }

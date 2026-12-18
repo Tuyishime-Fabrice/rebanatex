@@ -25,9 +25,9 @@ export function ProductCard({ product, priority, size = "default" }: { product: 
         ) : null}
         <span
           aria-hidden="true"
-          className="absolute inset-x-3.5 bottom-3.5 flex h-12 items-center justify-center rounded-full bg-forest-900 text-sm font-medium text-cream transition-all duration-300 lg:translate-y-3 lg:opacity-0 lg:group-focus-within:translate-y-0 lg:group-focus-within:opacity-100 lg:group-hover:translate-y-0 lg:group-hover:opacity-100"
+          className="absolute inset-x-3.5 bottom-3.5 flex h-12 items-center justify-center rounded-full bg-forest-900 text-sm font-medium text-cream transition-colors duration-300 group-hover:bg-forest-800"
         >
-          {t("viewProduct")}
+          {product.categorySlug === "custom" ? t("startBrief") : t("viewProduct")}
         </span>
       </div>
       <div className="flex flex-1 flex-col gap-1.5">

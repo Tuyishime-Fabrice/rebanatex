@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { Search } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { type ProductCategory, type ProductSort } from "@/lib/content/catalog";
 import { cn } from "@/lib/utils";
@@ -31,7 +31,7 @@ export async function ProductFilters({ actionPath, categories, counts, total, va
   const allCount = Object.values(counts).reduce((sum, value) => sum + value, 0);
   const chips = [{ slug: undefined as string | undefined, name: t("all"), count: allCount }, ...categories.map((c) => ({ slug: c.slug, name: c.name, count: counts[c.slug] ?? 0 }))];
   return (
-    <div className="flex flex-col gap-6 border-b border-fibre-200 pb-6">
+    <div className="flex flex-col gap-4 border-y border-fibre-200 py-4 xl:flex-row xl:items-center xl:justify-between">
       <nav aria-label={t("category")}>
         <ul className="flex flex-wrap gap-2">
           {chips
@@ -44,19 +44,19 @@ export async function ProductFilters({ actionPath, categories, counts, total, va
                     href={href(values, { category: chip.slug, q: values.q })}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors",
-                      active ? "border-forest-900 bg-forest-900 text-cream" : "border-fibre-300 text-forest-900 hover:border-forest-900",
+                      "inline-flex h-11 items-center gap-2 rounded-full border px-[18px] text-sm font-medium transition-colors",
+                      active ? "border-forest-900 bg-forest-900 text-cream" : "border-fibre-300 text-ink-950 hover:border-forest-900",
                     )}
                   >
                     {chip.name}
-                    <span className={cn("text-xs", active ? "text-sprout" : "text-ink-500")}>{chip.count}</span>
+                    <span className="text-xs opacity-70">{chip.count}</span>
                   </Link>
                 </li>
               );
             })}
         </ul>
       </nav>
-      <form action={actionPath} method="get" role="search" id="product-filters" className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <form action={actionPath} method="get" role="search" id="product-filters" className="flex flex-wrap items-center gap-x-4 gap-y-3">
         {values.category ? <input type="hidden" name="category" value={values.category} /> : null}
         {values.availability ? <input type="hidden" name="availability" value={values.availability} /> : null}
         <p className="text-sm text-ink-500" role="status" aria-live="polite">
@@ -70,34 +70,33 @@ export async function ProductFilters({ actionPath, categories, counts, total, va
             </>
           ) : null}
         </p>
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <label className="relative block">
-            <span className="sr-only">{t("searchLabel")}</span>
-            <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-ink-500" aria-hidden="true" />
-            <input
-              id="product-search"
-              name="q"
-              type="search"
-              defaultValue={values.q}
-              placeholder={t("searchPlaceholder")}
-              maxLength={100}
-              className="h-11 w-full rounded-full border border-fibre-300 bg-white pr-4 pl-10 text-sm placeholder:text-ink-500 focus:border-forest-900 focus:outline-none sm:w-64"
-            />
-          </label>
-          <label className="inline-flex h-11 items-center gap-1 rounded-full border border-fibre-300 bg-white pr-2 pl-4 text-sm">
-            <span className="text-ink-500">{t("sortLabel")}:</span>
-            <select name="sort" defaultValue={values.sort ?? "featured"} className="cursor-pointer appearance-none bg-transparent py-2 pr-1 font-medium text-forest-900 focus:outline-none">
-              {(["featured", "newest", "name"] as const).map((value) => (
-                <option key={value} value={value}>
-                  {t(`sort.${value}`)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <button type="submit" className="sr-only focus:not-sr-only focus:rounded-full focus:bg-forest-900 focus:px-4 focus:py-2 focus:text-cream">
-            {t("searchButton")}
-          </button>
-        </div>
+        <label className="relative block">
+          <span className="sr-only">{t("searchLabel")}</span>
+          <Search className="pointer-events-none absolute top-1/2 left-4 size-3.5 -translate-y-1/2 text-ink-500" aria-hidden="true" />
+          <input
+            id="product-search"
+            name="q"
+            type="search"
+            defaultValue={values.q}
+            placeholder={t("searchPlaceholder")}
+            maxLength={100}
+            className="h-11 w-52 rounded-full border border-fibre-300 bg-transparent pr-4 pl-9 text-sm font-medium text-ink-950 placeholder:font-normal placeholder:text-ink-500 focus:border-forest-900 focus:outline-none"
+          />
+        </label>
+        <label className="relative inline-flex h-11 items-center rounded-full border border-fibre-300 pr-9 pl-4 text-sm font-medium text-ink-950">
+          <span>{t("sortShort")}:&nbsp;</span>
+          <select name="sort" defaultValue={values.sort ?? "featured"} className="cursor-pointer appearance-none bg-transparent py-2 font-medium focus:outline-none" aria-label={t("sortLabel")}>
+            {(["featured", "newest", "name"] as const).map((value) => (
+              <option key={value} value={value}>
+                {t(`sort.${value}`)}
+              </option>
+            ))}
+          </select>
+          <ChevronDown className="pointer-events-none absolute right-4 size-3.5" aria-hidden="true" />
+        </label>
+        <button type="submit" className="sr-only focus:not-sr-only focus:rounded-full focus:bg-forest-900 focus:px-4 focus:py-2 focus:text-cream">
+          {t("searchButton")}
+        </button>
         <AutoSubmit formId="product-filters" />
       </form>
     </div>

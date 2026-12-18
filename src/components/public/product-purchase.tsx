@@ -9,9 +9,8 @@ import type { PriceType } from "@/lib/content/catalog";
 import { formatPrice } from "@/lib/utils";
 
 /**
- * Quantity stepper and "Add to quote" from the design's product page. The
- * design's "Add to bag" adds to the visitor's quotation list — there is no
- * checkout; prices are confirmed in the quotation.
+ * Quantity stepper and "Add to bag" from the design's product page. The bag's
+ * "Check out" sends an order request to the team; nothing is paid online.
  */
 export function ProductPurchase({
   productId,

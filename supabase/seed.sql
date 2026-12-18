@@ -31,14 +31,14 @@ insert into public.products (id, slug, sku, category_id, status, price_type, pri
   ('20000000-0000-0000-0000-000000000007', 'unreleased-prototype', 'SAMPLE-DRAFT-01', '10000000-0000-0000-0000-000000000004', 'draft', 'on_request', null, 'RWF', 'piece', null, 'made_to_order', null, false, 8);
 
 insert into public.product_translations (product_id, locale, name, short_description, description, material, care_instructions, highlights, tags) values
-  ('20000000-0000-0000-0000-000000000001', 'en', 'Laptop Bag', 'Quilted banana fiber with reinforced stitching.',
+  ('20000000-0000-0000-0000-000000000001', 'en', 'Laptop Bag', 'Quilted banana fiber with reinforced stitching and a water-resistant coating.',
    'Sustainably designed for everyday life, crafted from banana fiber for durability and style. Perfect for professionals and students — it keeps your tech and documents secure while reducing your environmental footprint.',
    '100% biodegradable banana fiber with a water-resistant coating.', null,
    '{"100% biodegradable banana fiber","Reinforced stitching","Water-resistant coating"}', '{"Corporate","Laptop bags"}'),
-  ('20000000-0000-0000-0000-000000000002', 'en', 'Carry Bag', 'Lightweight yet durable, with sturdy handles for everyday use.',
+  ('20000000-0000-0000-0000-000000000002', 'en', 'Carry Bag', 'Lightweight yet durable, with sturdy handles for everyday errands.',
    'A lightweight carry bag woven from banana fiber, with sturdy handles for everyday use.',
    '100% biodegradable banana fiber.', null, '{"100% biodegradable banana fiber","Sturdy handles"}', '{"Corporate","Everyday"}'),
-  ('20000000-0000-0000-0000-000000000004', 'en', 'Backpack', 'A durable backpack handcrafted from banana fiber.',
+  ('20000000-0000-0000-0000-000000000004', 'en', 'Backpack', 'A durable backpack handcrafted from banana fiber for daily use.',
    'A durable backpack handcrafted from banana fiber by local artisans.', '100% biodegradable banana fiber.', null,
    '{"Handcrafted","100% biodegradable banana fiber"}', '{"Corporate","Laptop bags"}'),
   ('20000000-0000-0000-0000-000000000006', 'en', 'Eco-Friendly Shoes', 'Breathable and lightweight, for casual and semi-formal wear.',
@@ -130,3 +130,17 @@ values ('50000000-0000-0000-0000-000000000001', 'sample-update', 'published', no
 insert into public.post_translations (post_id, locale, title, excerpt, body)
 values ('50000000-0000-0000-0000-000000000001', 'en', 'Sample company update',
         'A sample post used for development.', E'This is a sample post used to develop and test the news section.\n\nReplace it with real company news.');
+
+-- Footer "Shop" column as in the design (links to the sample catalogue above) -------
+delete from public.navigation_items where menu = 'footer-products';
+with nav (href, label, sort_order) as (
+  values ('/products/laptop-bag', 'Laptop bag', 1), ('/products/carry-bag', 'Carry bag', 2),
+         ('/products?category=footwear', 'Shoes', 3), ('/products/biodegradable-fabric', 'Banana fabric', 4),
+         ('/products/custom-orders', 'Custom orders', 5)
+),
+ins as (
+  insert into public.navigation_items (menu, href, sort_order)
+  select 'footer-products', href, sort_order from nav returning id, href
+)
+insert into public.navigation_item_translations (item_id, locale, label)
+select ins.id, 'en', nav.label from ins join nav using (href);

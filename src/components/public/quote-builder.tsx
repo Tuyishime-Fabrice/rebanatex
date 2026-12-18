@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { noopSubscribe } from "@/lib/utils";
+import { formatPrice, noopSubscribe } from "@/lib/utils";
 import { useLocale, useTranslations } from "next-intl";
 import { Trash2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -14,7 +14,7 @@ import { getQuoteProducts } from "@/lib/actions/catalog";
 import type { ProductCard } from "@/lib/content/catalog";
 import { quoteStore, useQuoteItems } from "@/lib/quote-store";
 
-/** The visitor's quotation list plus the quotation request form. */
+/** The visitor's cart plus the check-out form, which sends an order request (no payment). */
 export function QuoteBuilder() {
   const t = useTranslations("quote");
   const tProducts = useTranslations("products");
@@ -57,8 +57,12 @@ export function QuoteBuilder() {
     });
   }, [items, products]);
 
+  const priced = available.filter(({ product }) => product.priceType !== "on_request" && product.price !== null);
+  const currencies = new Set(priced.map(({ product }) => product.currency));
+  const subtotal = priced.reduce((sum, { item, product }) => sum + (product.price ?? 0) * (item.quantity ?? 1), 0);
+
   if (reference) {
-    return <FormSuccess message={tForms("inquirySuccess", { reference })} />;
+    return <FormSuccess message={tForms("orderSuccess", { reference })} />;
   }
 
   if (products === null) {
@@ -67,8 +71,8 @@ export function QuoteBuilder() {
 
   if (!available.length) {
     return (
-      <div className="border border-dashed border-ink-300 p-10 text-center">
-        <p className="text-xl font-semibold">{t("empty")}</p>
+      <div className="rounded-md border border-dashed border-fibre-300 p-10 text-center">
+        <p className="font-display text-[1.375rem] font-medium">{t("empty")}</p>
         <p className="mt-2 text-ink-600">{t("emptyHint")}</p>
         <Link href="/products" className={buttonClasses("primary", "md", "mt-6")}>
           {t("browse")}
@@ -80,16 +84,16 @@ export function QuoteBuilder() {
   return (
     <div className="grid gap-12 lg:grid-cols-12">
       <section className="lg:col-span-5" aria-labelledby="quote-list-heading">
-        <h2 id="quote-list-heading" className="text-2xl">
+        <h2 id="quote-list-heading" className="text-base font-medium">
           {t("listTitle")} <span className="text-base font-normal text-ink-500">({t("itemsCount", { count: available.length })})</span>
         </h2>
-        <ul className="mt-6 divide-y divide-ink-900/10 border-y border-ink-900/10">
+        <ul className="mt-2.5 divide-y divide-fibre-200 border-y border-fibre-200">
           {available.map(({ item, product }) => (
-            <li key={product.id} className="grid grid-cols-[5rem_1fr] gap-4 py-5">
-              <ContentImage path={product.imagePath} alt={product.imageAlt ?? product.name} sizes="80px" ratio="aspect-square" />
+            <li key={product.id} className="grid grid-cols-[6rem_1fr] gap-5 py-6 sm:grid-cols-[130px_1fr] sm:gap-8">
+              <ContentImage path={product.imagePath} alt={product.imageAlt ?? product.name} sizes="130px" ratio="aspect-square" />
               <div className="min-w-0 space-y-3">
                 <div className="flex items-start justify-between gap-3">
-                  <Link href={`/products/${product.slug}`} className="font-semibold hover:underline">
+                  <Link href={`/products/${product.slug}`} className="title-case font-display text-[1.375rem] leading-tight font-medium hover:underline">
                     {product.name}
                   </Link>
                   <button
@@ -102,9 +106,14 @@ export function QuoteBuilder() {
                     <span className="sr-only">{product.name}</span>
                   </button>
                 </div>
+                <p className="text-ink-500">
+                  {product.priceType === "on_request" || product.price === null
+                    ? tProducts("price.on_request")
+                    : formatPrice(product.price * (item.quantity ?? 1), product.currency, locale)}
+                </p>
                 <div className="grid gap-3 sm:grid-cols-[7rem_1fr]">
                   <label className="text-sm">
-                    <span className="mb-1 block font-semibold">{t("quantity")}</span>
+                    <span className="mb-1 block font-medium">{t("quantity")}</span>
                     <Input
                       type="number"
                       inputMode="numeric"
@@ -118,7 +127,7 @@ export function QuoteBuilder() {
                     />
                   </label>
                   <label className="text-sm">
-                    <span className="mb-1 block font-semibold">{t("notes")}</span>
+                    <span className="mb-1 block font-medium">{t("notes")}</span>
                     <Input
                       maxLength={500}
                       value={item.notes ?? ""}
@@ -130,11 +139,23 @@ export function QuoteBuilder() {
             </li>
           ))}
         </ul>
+        {priced.length && currencies.size === 1 ? (
+          <div className="mt-6">
+            <p className="flex items-center justify-between gap-4">
+              <span className="text-sm font-medium">{t("estimate")}</span>
+              <span className="text-ink-500">{formatPrice(subtotal, [...currencies][0], locale)}</span>
+            </p>
+            {priced.length < available.length || priced.some(({ product }) => product.priceType === "from") ? (
+              <p className="mt-1 text-xs text-ink-500">{t("estimateNote")}</p>
+            ) : null}
+          </div>
+        ) : null}
       </section>
-      <section className="lg:col-span-7" aria-labelledby="quote-form-heading">
-        <h2 id="quote-form-heading" className="mb-6 text-2xl">
+      <section id="quote-form" className="form-underline scroll-mt-28 rounded-lg bg-[#dfe3d3] p-6 sm:p-10 lg:col-span-7 lg:p-[52px]" aria-labelledby="quote-form-heading">
+        <h2 id="quote-form-heading" className="heading-3 title-case">
           {t("formTitle")}
         </h2>
+        <p className="mt-3 mb-8 text-base leading-[1.6] text-ink-600">{t("checkoutNote")}</p>
         <InquiryForm
           variant="quotation"
           items={available.map(({ item }) => ({ productId: item.productId, quantity: item.quantity, notes: item.notes }))}

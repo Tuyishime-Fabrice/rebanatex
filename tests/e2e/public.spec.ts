@@ -73,12 +73,12 @@ test.describe("public pages", () => {
     await expect(page.locator("main article")).toHaveCount(count);
   });
 
-  test("the header bag opens the quotation list", async ({ page }) => {
+  test("the header bag opens the purchase cart", async ({ page }) => {
     await page.goto("/products");
     await page.waitForLoadState("networkidle");
-    await page.getByRole("button", { name: /Your quotation list/ }).click();
-    await expect(page.getByRole("dialog", { name: "Your quotation list" })).toBeVisible();
-    await expect(page.getByText("Your quotation list is empty.")).toBeVisible();
+    await page.getByRole("button", { name: /Purchase Cart/ }).click();
+    await expect(page.getByRole("dialog", { name: "Purchase Cart" })).toBeVisible();
+    await expect(page.getByText("Your cart is empty.")).toBeVisible();
   });
 
   test("sitemap and robots are served", async ({ request }) => {
