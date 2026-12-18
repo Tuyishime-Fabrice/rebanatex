@@ -14,7 +14,8 @@
  * it is stored under its SHA-1), or from an optional "url" (Figma asset links
  * expire after 7 days). Every image is checked against its SHA-1.
  * Target types: page (hero image), section (page + key), setting (field),
- * process_step (step number), product_image (slug + order), team (name).
+ * process_step (step number), product_image (slug + order), team (name),
+ * partner (name). An optional "maxSize" (px) overrides the bucket's size limit.
  *
  * Images are cached in .design-assets/ (git-ignored). Existing images
  * are never replaced unless --force is given; missing targets are skipped.
@@ -59,8 +60,8 @@ mkdirSync(cacheDir, { recursive: true });
 const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
 const summary = { uploaded: 0, placed: 0, kept: 0, missing: 0, failed: 0 };
 
-async function optimise(buffer, bucket) {
-  const max = MAX_SIZE[bucket] ?? 2000;
+async function optimise(buffer, bucket, maxSize) {
+  const max = maxSize ?? MAX_SIZE[bucket] ?? 2000;
   const { data, info } = await sharp(buffer, { failOn: "error" })
     .rotate()
     .resize({ width: max, height: max, fit: "inside", withoutEnlargement: true })
@@ -194,6 +195,8 @@ async function applyTarget(target, stored, asset, size) {
       return place("process_steps", "image_path", stored, { step_number: target.step }, `process step ${target.step}`);
     case "team":
       return place("team_members", "photo_path", stored, { full_name: target.name }, `team member ${target.name}`);
+    case "partner":
+      return place("partners", "logo_path", stored, { name: target.name }, `partner ${target.name}`);
     case "section": {
       const { data: page } = await supabase.from("pages").select("id").eq("key", target.page).maybeSingle();
       if (!page) {
@@ -244,7 +247,7 @@ for (const asset of manifest.assets ?? []) {
   try {
     if (!BUCKETS.has(asset.bucket)) throw new Error(`bucket ${asset.bucket} is not a public image bucket`);
     const original = await download(asset);
-    const optimised = await optimise(original, asset.bucket);
+    const optimised = await optimise(original, asset.bucket, asset.maxSize);
     const buffer = optimised.buffer;
     const type = "image/webp";
     const hash = createHash("sha256").update(original).digest("hex").slice(0, 16);

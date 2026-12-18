@@ -451,6 +451,175 @@
           "order": 4
         }
       ]
+    },
+    {
+      "file": "4beb3571fb33f9ce.png",
+      "sha1": "212d9d30373744fd36557f132ef227f696c4e07d",
+      "bucket": "media",
+      "maxSize": 600,
+      "alt": "Inkomoko logo",
+      "targets": [
+        {
+          "type": "partner",
+          "name": "Inkomoko"
+        }
+      ]
+    },
+    {
+      "file": "343a7ff8f1c1a3a9.png",
+      "sha1": "42da368fdb08c5b870ae4ee48f432d1a969ced96",
+      "bucket": "media",
+      "maxSize": 600,
+      "alt": "UNDP logo",
+      "targets": [
+        {
+          "type": "partner",
+          "name": "UNDP"
+        }
+      ]
+    },
+    {
+      "file": "0902e59a819e1293.png",
+      "sha1": "e782ac0008434d8ce1d3fc80495c31bbde5a8c0b",
+      "bucket": "media",
+      "maxSize": 600,
+      "alt": "Ministry of ICT and Innovation (Republic of Rwanda) logo",
+      "targets": [
+        {
+          "type": "partner",
+          "name": "Ministry of ICT and Innovation (Republic of Rwanda)"
+        }
+      ]
+    },
+    {
+      "file": "7e161ecb58241706.png",
+      "sha1": "c3741d155663ec31e201439895714c153d62f3a2",
+      "bucket": "media",
+      "maxSize": 600,
+      "alt": "Humana People to People logo",
+      "targets": [
+        {
+          "type": "partner",
+          "name": "Humana People to People"
+        }
+      ]
+    },
+    {
+      "file": "94c24335aa8e82cf.png",
+      "sha1": "203e0250800293572479e9fe39e5307438f13ece",
+      "bucket": "media",
+      "maxSize": 600,
+      "alt": "Mazi Clothing logo",
+      "targets": [
+        {
+          "type": "partner",
+          "name": "Mazi Clothing"
+        }
+      ]
+    },
+    {
+      "file": "d36c5d6f5c3a2de9.png",
+      "sha1": "ff76a2007f12550932335f8cc954801a4358ef2e",
+      "bucket": "media",
+      "maxSize": 600,
+      "alt": "Mastercard Foundation logo",
+      "targets": [
+        {
+          "type": "partner",
+          "name": "Mastercard Foundation"
+        }
+      ]
+    },
+    {
+      "file": "03a7a9929d79d832.png",
+      "sha1": "e48ea2654aba83524323da4cc00de7e4f69ffb0e",
+      "bucket": "media",
+      "maxSize": 600,
+      "alt": "UniPod (University of Rwanda) logo",
+      "targets": [
+        {
+          "type": "partner",
+          "name": "UniPod (University of Rwanda)"
+        }
+      ]
+    },
+    {
+      "file": "147999dbb78446c1.png",
+      "sha1": "aa7e36fa3d6b58f9dcaa4a687743ec09648973d5",
+      "bucket": "media",
+      "maxSize": 600,
+      "alt": "SIMcubator logo",
+      "targets": [
+        {
+          "type": "partner",
+          "name": "SIMcubator"
+        }
+      ]
+    },
+    {
+      "file": "4cf3d40424340997.png",
+      "sha1": "3c796ab63756a8bd4835055f7dac886d7d62a1c4",
+      "bucket": "media",
+      "maxSize": 600,
+      "alt": "Ministry of Youth and Arts (Republic of Rwanda) logo",
+      "targets": [
+        {
+          "type": "partner",
+          "name": "Ministry of Youth and Arts (Republic of Rwanda)"
+        }
+      ]
+    },
+    {
+      "file": "697dae05c49d6e60.png",
+      "sha1": "aee957fa4b4b6008a80d789c9198d62d1d1d52a9",
+      "bucket": "media",
+      "maxSize": 600,
+      "alt": "LuxDev (Luxembourg Development Agency) logo",
+      "targets": [
+        {
+          "type": "partner",
+          "name": "LuxDev (Luxembourg Development Agency)"
+        }
+      ]
+    },
+    {
+      "file": "9221f6cec1eb5ca1.png",
+      "sha1": "0e204282cf8ca6a403148b48d4e44438e5837aba",
+      "bucket": "media",
+      "maxSize": 600,
+      "alt": "Hanga PitchFest logo",
+      "targets": [
+        {
+          "type": "partner",
+          "name": "Hanga PitchFest"
+        }
+      ]
+    },
+    {
+      "file": "999b166906f47f1e.png",
+      "sha1": "626e7516ae7b9a2a98e0dec51b8d5e6151df1eda",
+      "bucket": "media",
+      "maxSize": 600,
+      "alt": "Rwanda Polytechnic logo",
+      "targets": [
+        {
+          "type": "partner",
+          "name": "Rwanda Polytechnic"
+        }
+      ]
+    },
+    {
+      "file": "17d05c92b0d93e65.png",
+      "sha1": "06c7867cf90eb9f6188aeaefd932555f0ec18013",
+      "bucket": "media",
+      "alt": "Jonathan Shauri Kalibatha, founder of RE-BANATEX",
+      "targets": [
+        {
+          "type": "section",
+          "page": "about",
+          "key": "founder"
+        }
+      ]
     }
   ]
 }

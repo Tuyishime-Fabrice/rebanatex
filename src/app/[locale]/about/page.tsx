@@ -152,11 +152,11 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
 function FounderStory({ section, label }: { section: PageSection; label: string }) {
   return (
     <section className="bg-white py-16 lg:py-20">
-      <div className="container-site grid items-center gap-10 lg:grid-cols-[400fr_640fr] lg:gap-16">
-        <ContentImage path={section.imagePath} alt={section.imageAlt ?? section.heading ?? ""} sizes="(min-width: 1024px) 30vw, 100vw" ratio="aspect-[400/420]" className="rounded-md" />
+      <div className="container-site grid items-center gap-10 lg:grid-cols-[600fr_620fr] lg:gap-[60px]">
+        <ContentImage path={section.imagePath} alt={section.imageAlt ?? section.heading ?? ""} sizes="(min-width: 1024px) 600px, 100vw" ratio="aspect-[600/620]" className="rounded-md" />
         <div>
           <Eyebrow>{section.eyebrow ?? label}</Eyebrow>
-          {section.heading ? <h2 className="heading-3 mt-3">{section.heading}</h2> : null}
+          {section.heading ? <h2 className="heading-2 title-case mt-2.5">{section.heading}</h2> : null}
           <RichText content={section.body} className="mt-5 text-[0.9375rem]" />
         </div>
       </div>
