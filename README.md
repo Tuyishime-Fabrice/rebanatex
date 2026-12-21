@@ -166,16 +166,16 @@ Without these settings nothing is emailed, but every submission is still saved a
 
 ## Deploying to Vercel
 
-1. **Create a Supabase project** (region close to Rwanda, e.g. `eu-west`). Link it with `npx supabase link --project-ref <ref>`, then run `npm run db:push`. **Do not run `seed.sql` in production.**
-2. **In Supabase → Authentication → URL configuration**, set the Site URL to your domain and add `https://<domain>/admin/auth/confirm` as a redirect URL. Under Providers → Email, keep email sign-in enabled and **disable "Allow new users to sign up"**.
-3. **Import the repository in Vercel** (framework preset: Next.js). Set the variables from `.env.example` for Production, and with preview values for Preview.
-4. **Deploy, then create the first super administrator** from your machine, using production keys in a temporary env file that you delete afterwards:
+1. **Create a Supabase project** (region close to Rwanda, e.g. Frankfurt). The easiest way is Vercel → your project → Storage → Create Database → Supabase, which also adds `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` to Vercel. Keep the database password.
+2. **Set up the database from GitHub** (no command line needed). In GitHub → Settings → Secrets and variables → Actions, add the repository secrets `SUPABASE_ACCESS_TOKEN` (supabase.com → Account → Access tokens), `SUPABASE_PROJECT_REF` (Project Settings → General → Project ID), `SUPABASE_DB_PASSWORD`, and for the first administrator `ADMIN_EMAIL` and `ADMIN_PASSWORD` (12+ characters; change it after the first sign-in). Then open Actions → **Production database** → Run workflow, with "Create the first dashboard administrator" ticked. The workflow:
+   - applies the migrations (never the development seed),
+   - disables public sign-up and sets the sign-in redirect to the site (`SITE_URL` repository variable, default `https://rebanatex-tau.vercel.app`),
+   - creates the administrator.
 
-   ```bash
-   npm run admin:create -- --email you@rebanatex.rw --name "Your Name" --env .env.production.local
-   ```
-
-5. **Point the domain to Vercel.** Then enter the real products in the dashboard; see [docs/handover.md](docs/handover.md).
+   Afterwards it runs by itself whenever a push to `main` adds a migration. The repository is public, so its logs are public: the workflow masks secrets and prints none. (From a terminal instead: `npx supabase link --project-ref <ref>`, `npm run db:push`, then `npm run admin:create`.)
+3. **In Vercel**, check the three Supabase variables above, and add `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_ENABLED_LOCALES=en`, `IP_HASH_SALT` (32+ random characters), `NOTIFICATION_EMAIL` and, for email, `RESEND_API_KEY` and `EMAIL_FROM` (see `.env.example`). Redeploy.
+4. **Sign in** at `/admin` with the administrator account, change its password (Profile), and add the products.
+5. **Point the domain to Vercel** and update `SITE_URL`/`NEXT_PUBLIC_SITE_URL`; see [docs/handover.md](docs/handover.md).
 
 Preview deployments are automatically excluded from search engines (`robots.txt` disallows everything when `VERCEL_ENV` is not `production`).
 

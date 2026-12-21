@@ -6,7 +6,9 @@
  *   node scripts/create-admin.mjs --email you@example.com --name "Your Name" [--role super_admin] [--env .env.local]
  *
  * A temporary password is generated and printed once; the user should change
- * it after signing in (Profile → Change password).
+ * it after signing in (Profile → Change password). If ADMIN_PASSWORD is set
+ * (for example from a CI secret), it is used instead and never printed, so the
+ * script is safe to run where logs are public.
  */
 import { randomBytes } from "node:crypto";
 import { existsSync } from "node:fs";
@@ -53,10 +55,16 @@ async function findUser(address) {
   return null;
 }
 
+const providedPassword = process.env.ADMIN_PASSWORD?.trim() || null;
+if (providedPassword && providedPassword.length < 12) {
+  console.error("ADMIN_PASSWORD must be at least 12 characters.");
+  process.exit(1);
+}
+
 let user = await findUser(email);
 let password = null;
 if (!user) {
-  password = randomBytes(12).toString("base64url");
+  password = providedPassword ?? randomBytes(12).toString("base64url");
   const { data, error } = await supabase.auth.admin.createUser({
     email,
     password,
@@ -81,4 +89,5 @@ if (roleError) {
   process.exit(1);
 }
 console.log(`Granted role "${role}".`);
-if (password) console.log(`Temporary password (shown once): ${password}`);
+if (password && !providedPassword) console.log(`Temporary password (shown once): ${password}`);
+if (password && providedPassword) console.log("Signed-in password: the one set in ADMIN_PASSWORD. Change it after the first sign-in.");

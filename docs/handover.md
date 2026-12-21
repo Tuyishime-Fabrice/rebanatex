@@ -42,11 +42,11 @@ The site follows the Figma file **"RE-BANATEX — Website Redesign (Copy)"** (th
 
 ## 2. Accounts and credentials (developer / IT)
 
-- [ ] **Supabase project** (production): run the migrations with `npm run db:push`. **Never run `seed.sql` in production.** Then disable public sign-ups (see README → Deploying).
+- [ ] **Supabase project** (production), then the **Production database** GitHub workflow with its repository secrets: it applies the migrations, disables public sign-up and creates the first administrator (README → Deploying). **Never run `seed.sql` in production.**
 - [ ] **Vercel project**, with the environment variables from `.env.example` and the domain `www.rebanatex.rw` pointed to it.
 - [ ] **Resend account** with a verified sending domain (e.g. `rebanatex.rw`). Set `RESEND_API_KEY` and `EMAIL_FROM` (e.g. `RE-BANATEX <no-reply@rebanatex.rw>`). Without them, nothing is emailed: no staff notifications, visitor confirmations, invitations or password resets. Submissions are still saved and visible in the dashboard.
 - [ ] **`IP_HASH_SALT`**: a random 32+ character secret.
-- [ ] **First super administrator** account: `npm run admin:create` (see README). Invite everyone else from Dashboard → Staff & roles.
+- [ ] **First super administrator**: created by the workflow above (or `npm run admin:create`). Invite everyone else from Dashboard → Staff & roles.
 
 ## 3. Company information (`src/content/settings.ts`, developer)
 
