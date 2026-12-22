@@ -11,7 +11,8 @@ const serverSchema = z.object({
 });
 
 const parsed = serverSchema.safeParse({
-  SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY || undefined,
+  // SUPABASE_SECRET_KEY is the newer name some Supabase/Vercel setups use.
+  SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || undefined,
   RESEND_API_KEY: process.env.RESEND_API_KEY || undefined,
   EMAIL_FROM: process.env.EMAIL_FROM || undefined,
   NOTIFICATION_EMAIL: process.env.NOTIFICATION_EMAIL || undefined,
