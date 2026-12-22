@@ -3,14 +3,30 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
-// Accept the names set by Vercel's Supabase integration as well as our own:
-// newer projects provide a "publishable" key instead of the anon key.
-const publicSupabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL || "";
-const publicSupabaseKey =
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
-  process.env.SUPABASE_ANON_KEY ||
-  "";
+/**
+ * Finds a setting by its usual names, then under any prefix: Vercel's Storage
+ * connection can add one (e.g. STORAGE_SUPABASE_URL), and newer Supabase
+ * projects provide a "publishable" key instead of the anon key.
+ */
+function findEnv(names: string[]): string {
+  for (const name of names) {
+    const value = process.env[name]?.trim();
+    if (value) return value;
+  }
+  for (const name of names) {
+    const match = Object.keys(process.env).find((key) => key.endsWith(`_${name}`) && process.env[key]?.trim());
+    if (match) return process.env[match]!.trim();
+  }
+  return "";
+}
+
+const publicSupabaseUrl = findEnv(["NEXT_PUBLIC_SUPABASE_URL", "SUPABASE_URL"]);
+const publicSupabaseKey = findEnv([
+  "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+  "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
+  "SUPABASE_ANON_KEY",
+  "SUPABASE_PUBLISHABLE_KEY",
+]);
 
 const supabaseUrl = publicSupabaseUrl ? new URL(publicSupabaseUrl) : null;
 const isLocalSupabase =

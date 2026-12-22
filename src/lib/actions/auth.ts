@@ -1,6 +1,6 @@
 "use server";
 
-import { redirect } from "next/navigation";
+import { redirect, unstable_rethrow } from "next/navigation";
 import { z } from "zod";
 import { getServiceClient, isServiceClientConfigured } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -22,6 +22,23 @@ function safeNext(next: string | undefined): string {
 }
 
 export async function signIn(input: unknown): Promise<ActionResult> {
+  try {
+    return await attemptSignIn(input);
+  } catch (error) {
+    // Let the redirect after a successful sign-in through.
+    unstable_rethrow(error);
+    console.error("[auth] sign-in failed", error);
+    const message = error instanceof Error ? error.message : "";
+    return {
+      ok: false,
+      error: /not configured/i.test(message)
+        ? "Sign-in is not available: the website is not connected to Supabase. Check the Supabase settings in Vercel and redeploy (see /api/health)."
+        : "Sign-in failed because of a server problem. See /api/health for the website's connection status.",
+    };
+  }
+}
+
+async function attemptSignIn(input: unknown): Promise<ActionResult> {
   const parsed = credentialsSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "Enter your email address and password." };
   const { ipHash } = await getRequestMeta();
