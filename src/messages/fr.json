@@ -35,8 +35,10 @@
     "materials": "Matières",
     "customOrders": "Sur mesure",
     "search": "Rechercher dans la boutique",
-    "terms": "Conditions d’utilisation",
-    "viewAllProducts": "Voir tous les produits"
+    "terms": "Conditions de vente",
+    "viewAllProducts": "Voir tous les produits",
+    "returns": "Retours",
+    "delivery": "Livraison"
   },
   "language": {
     "label": "Langue",
@@ -56,7 +58,8 @@
     "subscribe": "S’inscrire",
     "subscribed": "Merci — vous êtes inscrit(e).",
     "newsletterNote": "Désinscription possible à tout moment. Voir notre <link>politique de confidentialité</link>.",
-    "newsletterEmail": "Adresse e-mail pour la newsletter"
+    "newsletterEmail": "Adresse e-mail pour la newsletter",
+    "socialProfile": "RE-BANATEX sur {network}"
   },
   "common": {
     "learnMore": "En savoir plus",
@@ -147,6 +150,14 @@
       "employment": "Emploi local",
       "community": "Autonomisation des communautés",
       "manufacturing": "Fabrication responsable"
+    },
+    "pillarText": {
+      "waste": "Les troncs de bananier sont coupés après chaque récolte et souvent brûlés ou jetés. Nous les achetons aux agriculteurs locaux et les transformons en fibre.",
+      "circular": "Un sous-produit de la récolte de bananes devient la matière première de notre tissu et de nos produits, et le tissu est biodégradable en fin de vie.",
+      "production": "La fibre est extraite des troncs par une machine conçue par des ingénieurs locaux, séchée au soleil puis tissée à la main.",
+      "employment": "Les agriculteurs gagnent un revenu complémentaire grâce aux troncs qu'ils jetteraient, et des artisans au Rwanda tissent le tissu et cousent nos produits.",
+      "community": "Nous travaillons avec des agriculteurs, des ingénieurs locaux et des artisans à chaque étape, en créant des opportunités économiques pour les communautés qui cultivent les bananes.",
+      "manufacturing": "L'extraction de la fibre, le tissage et la couture se font au Rwanda, et les fibres sèchent au soleil plutôt que dans des machines énergivores."
     }
   },
   "products": {
@@ -224,7 +235,12 @@
     "leadTimeText": "Délai {days, plural, one {# jour} other {# jours}}",
     "startingFrom": "À partir de {price}",
     "startBrief": "Lancer un projet",
-    "sortShort": "Trier"
+    "sortShort": "Trier",
+    "emptyCategory": "Aucun produit dans cette catégorie pour le moment",
+    "emptyCategoryHint": "Nous ajoutons des produits à cette catégorie. Parcourez le reste de la boutique ou dites-nous ce que vous cherchez : nous vous répondrons avec des options et des prix.",
+    "viewAll": "Voir tous les produits",
+    "askUs": "Nous écrire",
+    "askPrice": "Demander un prix"
   },
   "quote": {
     "listTitle": "Panier d’achat",
@@ -292,7 +308,9 @@
       "internship": "Stage",
       "apprenticeship": "Apprentissage",
       "temporary": "Temporaire"
-    }
+    },
+    "followTitle": "Suivre RE-BANATEX",
+    "followLead": "Suivez-nous pour les nouvelles de RE-BANATEX."
   },
   "news": {
     "empty": "Les actualités seront bientôt publiées ici.",
@@ -308,8 +326,8 @@
     "businessLink": "Utilisez le formulaire de demande professionnelle",
     "notConfigured": "Nos coordonnées seront bientôt publiées. Veuillez utiliser le formulaire ci-dessous.",
     "readyTitle": "Nous sommes toujours prêts à vous aider !",
-    "readyLead": "Une question sur un produit, une commande ou un partenariat ? Écrivez-nous ou appelez-nous — notre équipe vous répondra.",
-    "callCenter": "Service client",
+    "readyLead": "Dites-nous ce dont vous avez besoin et comment vous joindre. Notre équipe vous répondra par e-mail ou par téléphone.",
+    "callCenter": "Téléphone",
     "location": "Notre adresse",
     "email": "Notre e-mail",
     "social": "Réseaux sociaux"
@@ -465,6 +483,15 @@
   "materials": {
     "offersLabel": "Ce que nous proposons",
     "fabricEyebrow": "Matières textiles",
-    "fabricTitle": "Notre tissu"
+    "fabricTitle": "Notre tissu",
+    "aboutFabricEyebrow": "Le tissu",
+    "specsTitle": "Caractéristiques",
+    "specs": {
+      "weight": "Grammage",
+      "width": "Largeur",
+      "colours": "Couleurs",
+      "minimumOrder": "Commande minimum",
+      "samples": "Échantillons"
+    }
   }
 }

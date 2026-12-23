@@ -122,7 +122,9 @@ async function FabricShowcase({ section, product, locale }: { section: PageSecti
   const t = await getTranslations("home");
   const title = section?.heading ?? product?.name ?? "";
   const body = section?.body ?? product?.description ?? product?.shortDescription;
-  const secondImage = product?.images.find((image) => image.path !== section?.imagePath) ?? null;
+  // A second fabric photo: another product photo if there is one, otherwise the Materials photo, so the box is never empty.
+  const materials = await getPage("materials", locale);
+  const secondImage = product?.images.find((image) => image.path !== section?.imagePath) ?? (materials?.heroImagePath ? { path: materials.heroImagePath, alt: "A roll of woven banana fibre fabric" } : null);
   return (
     <section className="py-16 lg:py-[100px]" aria-labelledby="fabric-heading">
       <div className="container-site grid items-stretch gap-12 lg:grid-cols-[582fr_651fr]">

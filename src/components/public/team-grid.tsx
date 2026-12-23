@@ -31,7 +31,15 @@ export function TeamGrid({ members }: { members: TeamMember[] }) {
               {src ? (
                 <Image src={src} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover grayscale transition-[filter] duration-300 group-hover:grayscale-0" />
               ) : (
-                <span className="fibre-texture absolute inset-0" />
+                // No portrait yet: initials in the same frame, so the row stays consistent.
+                <span className="absolute inset-0 grid place-items-center font-display text-5xl font-medium text-forest-900/60" aria-hidden="true">
+                  {member.fullName
+                    .split(/\s+/)
+                    .filter(Boolean)
+                    .slice(0, 2)
+                    .map((part) => part[0]?.toUpperCase())
+                    .join("")}
+                </span>
               )}
             </span>
           );
@@ -55,7 +63,7 @@ export function TeamGrid({ members }: { members: TeamMember[] }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="grid size-8 shrink-0 place-items-center rounded-full bg-ink-950 text-white hover:bg-forest-800"
-                    aria-label={`LinkedIn — ${member.fullName}`}
+                    aria-label={`LinkedIn profile of ${member.fullName}`}
                   >
                     <SocialIcon network="LinkedIn" className="size-3.5" />
                   </a>

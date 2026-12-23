@@ -2,14 +2,16 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/public/empty-state";
+import { buttonClasses } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
 import { Breadcrumbs } from "@/components/public/breadcrumbs";
 import { Pagination } from "@/components/public/pagination";
 import { ProductFilters } from "@/components/public/product-filters";
+import { ProductSearchFocus } from "@/components/public/product-search-focus";
 import { ProductGrid } from "@/components/public/product-card";
 import { CustomOrderFeature, SplitHero, ValueStrip } from "@/components/public/design-sections";
 import { AVAILABILITIES, PRODUCTS_PER_PAGE, PRODUCT_SORTS, getCategoryCounts, getProductCategories, listProducts, type Availability, type ProductSort } from "@/lib/content/catalog";
-import { getPage, getSiteSettings, type PageSection } from "@/lib/content/site";
-import { formatPrice } from "@/lib/utils";
+import { getPage, getSiteSettings } from "@/lib/content/site";
 import { cmsPageMetadata } from "@/lib/page-metadata";
 import { localizedPath } from "@/lib/seo";
 
@@ -40,33 +42,39 @@ async function Results({ locale, searchParams }: { locale: string; searchParams:
     listProducts({ locale, search: q, category, availability, sort, page }),
   ]);
   const totalPages = Math.ceil(result.total / PRODUCTS_PER_PAGE);
-  const filtered = Boolean(q || category || availability);
 
   return (
     <>
+      <ProductSearchFocus />
       <ProductFilters actionPath={localizedPath(locale, "/products")} categories={categories} counts={counts} total={result.total} values={{ q, category, availability, sort }} />
       <div className="mt-10" />
       {result.items.length ? (
         <ProductGrid products={result.items} />
       ) : (
-        <EmptyState title={filtered ? t("noResults") : t("emptyCatalogue")} description={filtered ? t("noResultsHint") : undefined} />
+        q || availability ? (
+          <EmptyState title={t("noResults")} description={t("noResultsHint")} />
+        ) : category ? (
+          <EmptyState
+            title={t("emptyCategory")}
+            description={t("emptyCategoryHint")}
+            action={
+              <div className="flex flex-wrap justify-center gap-3">
+                <Link href="/products" className={buttonClasses("outline", "md")}>
+                  {t("viewAll")}
+                </Link>
+                <Link href="/business?type=custom_product#inquiry" className={buttonClasses("primary", "md")}>
+                  {t("askUs")}
+                </Link>
+              </div>
+            }
+          />
+        ) : (
+          <EmptyState title={t("emptyCatalogue")} />
+        )
       )}
       <Pagination page={page} totalPages={totalPages} pathname="/products" query={{ q, category, availability, sort }} />
     </>
   );
-}
-
-/** Custom-order feature: its first photograph and "Starting from" price come from the custom-order product. */
-async function CustomOrder({ locale, section }: { locale: string; section: PageSection | undefined }) {
-  if (!section) return null;
-  const t = await getTranslations("products");
-  const { items } = await listProducts({ locale, category: "custom", page: 1, limit: 1 });
-  const product = items[0];
-  const priceText =
-    product && product.price !== null && product.priceType !== "on_request"
-      ? t("startingFrom", { price: formatPrice(product.price, product.currency, locale) })
-      : null;
-  return <CustomOrderFeature section={section} product={product} priceText={priceText} />;
 }
 
 function ResultsSkeleton() {
@@ -106,9 +114,10 @@ export default async function ProductsPage({ params, searchParams }: PageProps<"
           { icon: "palette", title: tValues("customTitle"), text: tValues("customText") },
         ]}
       />
-      <Suspense fallback={null}>
-        <CustomOrder locale={locale} section={page?.sections.find((section) => section.key === "custom")} />
-      </Suspense>
+      <CustomOrderFeature
+        section={page?.sections.find((section) => section.key === "custom")}
+        secondImage={{ path: "/images/process-hero.webp", alt: "Finished banana fibre bags stacked in the RE-BANATEX workshop" }}
+      />
     </>
   );
 }

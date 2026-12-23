@@ -77,7 +77,7 @@ The site runs at http://localhost:3000 and the dashboard at http://localhost:300
 | `npm run db:push` | Apply migrations to the linked hosted project (`supabase link` first) |
 | `npm run db:types` | Regenerate `src/lib/supabase/database.types.ts` after a schema change |
 | `npm run admin:create` | Create or promote a staff account (uses the service-role key; run from a trusted machine) |
-| `npm run content:import-design -- --fig design.fig` | Take the design's photos and logo from the exported Figma file, upload them to Storage and place them on empty image slots (list: `scripts/design-assets.json`; see docs/handover.md) |
+| `npm run content:import-catalogue` | Add the products in `scripts/catalogue.json` (with photos from `scripts/catalogue/`) to the database. Existing products are never changed. Run against production only after approval: `npm run content:import-catalogue -- --env .env.production.local --dry-run`, then without `--dry-run` |
 
 ## Project structure
 
@@ -169,7 +169,7 @@ Without these settings nothing is emailed, but every submission is still saved a
 1. **Create a Supabase project** (region close to Rwanda, e.g. Frankfurt). The easiest way is Vercel → your project → Storage → Create Database → Supabase, which also adds `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` to Vercel. Keep the database password.
 2. **Set up the database from GitHub** (no command line needed). In GitHub → Settings → Secrets and variables → Actions, add the repository secrets `SUPABASE_ACCESS_TOKEN` (supabase.com → Account → Access tokens), `SUPABASE_PROJECT_REF` (Project Settings → General → Project ID), `SUPABASE_DB_PASSWORD`, and for the first administrator `ADMIN_EMAIL` and `ADMIN_PASSWORD` (12+ characters; change it after the first sign-in). Then open Actions → **Production database** → Run workflow, with "Create the first dashboard administrator" ticked. The workflow:
    - applies the migrations (never the development seed),
-   - disables public sign-up and sets the sign-in redirect to the site (`SITE_URL` repository variable, default `https://rebanatex-tau.vercel.app`),
+   - disables public sign-up and sets the sign-in redirect to the site (`SITE_URL` repository variable, default `https://rebanatex.rw`),
    - creates the administrator.
 
    Afterwards it runs by itself whenever a push to `main` adds a migration. The repository is public, so its logs are public: the workflow masks secrets and prints none. (From a terminal instead: `npx supabase link --project-ref <ref>`, `npm run db:push`, then `npm run admin:create`.)

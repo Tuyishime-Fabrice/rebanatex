@@ -32,7 +32,7 @@ export default async function SubscribersPage({ searchParams }: PageProps<"/admi
     <>
       <PageHeader
         title="Newsletter"
-        description="Addresses collected by the “Join our sustainable journey” form in the footer. Sending newsletters is done in your email tool: export the subscribed addresses as CSV."
+        description="Addresses collected by the newsletter form in the footer. Sending newsletters is done in your email tool: export the subscribed addresses as CSV."
         actions={
           <a href="/admin/subscribers/export" download className="inline-flex h-9 items-center gap-2 rounded-full border border-forest-900 px-4 text-sm font-semibold text-forest-900 hover:bg-forest-900 hover:text-cream">
             <Download className="size-4" aria-hidden="true" /> Export subscribed (CSV)

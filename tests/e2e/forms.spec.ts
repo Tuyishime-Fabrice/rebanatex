@@ -82,7 +82,7 @@ test.describe("public forms", () => {
     await footer.getByLabel("Email address for the newsletter").fill(`news-${Date.now()}@example.com`);
     await waitMinimumFillTime(page);
     await footer.getByRole("button", { name: "Subscribe" }).click();
-    await expect(footer.getByText("Thank you — you are subscribed.")).toBeVisible();
+    await expect(footer.getByText("Thank you, you are subscribed.")).toBeVisible();
   });
 
   test("business inquiry preselects the service from the link", async ({ page }) => {

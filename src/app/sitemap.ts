@@ -1,3 +1,4 @@
+import { getPage } from "@/lib/content/site";
 import type { MetadataRoute } from "next";
 import { defaultLocale, enabledLocales, localeLabels } from "@/i18n/config";
 import { getAllProductSlugs } from "@/lib/content/catalog";
@@ -33,6 +34,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [products, posts, jobs] = await Promise.all([getAllProductSlugs(), getAllPostSlugs(), listOpenJobs(defaultLocale)]);
   const entries: MetadataRoute.Sitemap = [];
   for (const item of STATIC_PATHS) entries.push(entry(item.path, { changeFrequency: item.changeFrequency, priority: item.priority }));
+  // Terms, Returns and Delivery are listed only once published.
+  for (const key of ["terms", "returns", "delivery"] as const) {
+    if (await getPage(key, defaultLocale)) entries.push(entry(`/${key}`, { changeFrequency: "yearly", priority: 0.2 }));
+  }
   for (const product of products) entries.push(entry(`/products/${product.slug}`, { lastModified: product.updatedAt, changeFrequency: "monthly", priority: 0.8 }));
   for (const post of posts) entries.push(entry(`/news/${post.slug}`, { lastModified: post.updatedAt, changeFrequency: "yearly", priority: 0.5 }));
   for (const job of jobs) entries.push(entry(`/careers/${job.slug}`, { changeFrequency: "weekly", priority: 0.5 }));

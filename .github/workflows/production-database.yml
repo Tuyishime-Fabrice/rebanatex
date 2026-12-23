@@ -15,7 +15,7 @@ name: Production database
 #   ADMIN_PASSWORD         only to create the first administrator (12+ characters;
 #                          change it after the first sign-in)
 # Optional repository variable:
-#   SITE_URL               the public address (default https://rebanatex-tau.vercel.app)
+#   SITE_URL               the public address (default https://rebanatex.rw)
 #
 # This repository is public, so its Actions logs are public: secrets are
 # masked and nothing secret is printed.
@@ -47,7 +47,7 @@ jobs:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
       PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
-      SITE_URL: ${{ vars.SITE_URL || 'https://rebanatex-tau.vercel.app' }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://rebanatex.rw' }}
     steps:
       - name: Check that production Supabase is configured
         id: config

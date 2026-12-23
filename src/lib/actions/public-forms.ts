@@ -260,7 +260,7 @@ export async function submitInquiry(input: unknown): Promise<FormResult<{ refere
   );
   acknowledge(
     data.email,
-    `RE-BANATEX — we received your inquiry (${inserted.reference})`,
+    `RE-BANATEX: we received your inquiry (${inserted.reference})`,
     `Dear ${data.fullName},\n\nThank you for contacting RE-BANATEX. We have received your inquiry (reference ${inserted.reference}) and our team will get back to you.\n\nRE-BANATEX`,
   );
   return { ok: true, reference: inserted.reference };
@@ -326,7 +326,7 @@ export async function submitTourRequest(input: unknown): Promise<FormResult<{ re
   );
   acknowledge(
     data.email,
-    `RE-BANATEX — visit request received (${inserted.reference})`,
+    `RE-BANATEX: visit request received (${inserted.reference})`,
     `Dear ${data.fullName},\n\nWe have received your request to visit RE-BANATEX on ${data.preferredDate} (reference ${inserted.reference}).\nPlease note that the visit is not confirmed yet: our team will contact you to confirm the date and time.\n\nRE-BANATEX`,
   );
   return { ok: true, reference: inserted.reference };
@@ -490,13 +490,13 @@ export async function submitApplication(input: unknown): Promise<FormResult<{ re
   const jobTitle = job?.job_opening_translations?.find((t) => t.locale === defaultLocale)?.title ?? job?.slug ?? "a role";
 
   notifyStaff(
-    `New application ${inserted.reference} — ${jobTitle}`,
+    `New application ${inserted.reference}: ${jobTitle}`,
     [["Reference", inserted.reference], ["Role", jobTitle], ["Name", data.fullName], ["Email", data.email], ["Phone", data.phone], ["Documents", String(finalFiles.length)]],
     `/admin/applications/${id}`,
   );
   acknowledge(
     data.email,
-    `RE-BANATEX — application received (${inserted.reference})`,
+    `RE-BANATEX: application received (${inserted.reference})`,
     `Dear ${data.fullName},\n\nThank you for applying for ${jobTitle} at RE-BANATEX. We have received your application (reference ${inserted.reference}). We will contact shortlisted candidates.\n\nRE-BANATEX`,
   );
   return { ok: true, reference: inserted.reference };

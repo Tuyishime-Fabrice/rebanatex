@@ -6,9 +6,10 @@ import { ContentSection } from "@/components/public/content-section";
 import { EmptyState } from "@/components/public/empty-state";
 import { JobCard } from "@/components/public/job-card";
 import { PageHero } from "@/components/public/page-hero";
+import { SocialLinks } from "@/components/public/social-links";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { isAcceptingApplications, kigaliToday, listOpenJobs } from "@/lib/content/careers";
-import { getPage } from "@/lib/content/site";
+import { getPage, getSiteSettings } from "@/lib/content/site";
 import { cmsPageMetadata } from "@/lib/page-metadata";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/careers">): Promise<Metadata> {
@@ -37,7 +38,7 @@ export default async function CareersPage({ params }: PageProps<"/[locale]/caree
   const { locale } = await params;
   const t = await getTranslations("careers");
   const tNav = await getTranslations("nav");
-  const page = await getPage("careers", locale);
+  const [page, settings] = await Promise.all([getPage("careers", locale), getSiteSettings(locale)]);
   return (
     <>
       <PageHero
@@ -55,6 +56,15 @@ export default async function CareersPage({ params }: PageProps<"/[locale]/caree
         </Suspense>
       </section>
       {page?.sections.map((section, index) => <ContentSection key={section.id} section={section} index={index} />)}
+      {settings.social.length ? (
+        <section className="container-site pb-16 lg:pb-20" aria-labelledby="careers-follow-heading">
+          <h2 id="careers-follow-heading" className="text-base font-semibold text-ink-950">
+            {t("followTitle")}
+          </h2>
+          <p className="mt-1 max-w-xl text-sm text-ink-600">{t("followLead")}</p>
+          <SocialLinks links={settings.social} className="mt-4" />
+        </section>
+      ) : null}
     </>
   );
 }

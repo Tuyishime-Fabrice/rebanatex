@@ -224,7 +224,7 @@ export function ProcessPhases({
             {steps.map((step) => (
               <li key={step.id} className="flex flex-col gap-3.5 pt-6 pr-6 pb-6">
                 <p className="font-display text-sm leading-[1.6] text-sprout">
-                  {String(step.stepNumber).padStart(2, "0")} — {step.title}
+                  {String(step.stepNumber).padStart(2, "0")} · {step.title}
                 </p>
                 <ContentImage path={step.imagePath} alt={step.imageAlt ?? step.title} sizes="(min-width: 1024px) 20vw, 50vw" ratio="aspect-[276/184]" className="rounded-sm" tone="dark" />
                 {step.summary ? <p className="text-[0.9375rem] leading-[1.6]">{step.summary}</p> : null}
@@ -261,7 +261,7 @@ export function QuoteBanner({ testimonial }: { testimonial: Testimonial | undefi
 }
 
 /* -------------------------------------------------------------------------- */
-/* "Custom banana fiber solutions" rounded forest banner with image.          */
+/* Custom-order rounded forest banner with image.                            */
 /* -------------------------------------------------------------------------- */
 export function CustomOrderBanner({ section, fallbackHref = "/business?type=custom_product#inquiry" }: { section: PageSection | undefined; fallbackHref?: string }) {
   if (!section) return null;
@@ -311,18 +311,10 @@ export function ValueStrip({ items }: { items: { icon: string; title: string; te
 }
 
 /* -------------------------------------------------------------------------- */
-/* Shop "Custom orders": two offset photographs beside eyebrow, H2, copy,     */
-/* the starting price of the custom-order product and a call to action.       */
+/* Shop "Custom orders": two offset photographs beside eyebrow, H2, copy and  */
+/* a call to action.                                                          */
 /* -------------------------------------------------------------------------- */
-export function CustomOrderFeature({
-  section,
-  product,
-  priceText,
-}: {
-  section: PageSection | undefined;
-  product: ProductCard | undefined;
-  priceText: string | null;
-}) {
+export function CustomOrderFeature({ section, secondImage }: { section: PageSection | undefined; secondImage: { path: string; alt: string } }) {
   if (!section?.heading) return null;
   const href = section.ctaHref ?? "/business?type=custom_product#inquiry";
   return (
@@ -330,9 +322,9 @@ export function CustomOrderFeature({
       <div className="container-site">
         <div className="grid items-center gap-10 lg:max-w-[1200px] lg:grid-cols-[578fr_558fr] lg:gap-16">
           <div className="grid grid-cols-2 gap-4">
-            <ContentImage path={product?.imagePath ?? null} alt={product?.imageAlt ?? ""} sizes="(min-width: 1024px) 281px, 50vw" ratio="aspect-[281/351]" className="rounded-md" />
+            <ContentImage path={section.imagePath} alt={section.imageAlt ?? ""} sizes="(min-width: 1024px) 281px, 50vw" ratio="aspect-[281/351]" className="rounded-md" />
             <div className="pt-12">
-              <ContentImage path={section.imagePath} alt={section.imageAlt ?? ""} sizes="(min-width: 1024px) 281px, 50vw" ratio="aspect-[281/351]" className="rounded-md" />
+              <ContentImage path={secondImage.path} alt={secondImage.alt} sizes="(min-width: 1024px) 281px, 50vw" ratio="aspect-[281/351]" className="rounded-md" />
             </div>
           </div>
           <div className="flex flex-col items-start gap-6">
@@ -341,7 +333,6 @@ export function CustomOrderFeature({
               {section.heading}
             </h2>
             {section.body ? <p className="text-base leading-[1.6] text-ink-600">{section.body}</p> : null}
-            {priceText ? <p className="title-case font-display text-[1.375rem] leading-tight font-medium text-forest-900">{priceText}</p> : null}
             <ArrowButtonLink href={href}>{section.ctaLabel ?? section.heading}</ArrowButtonLink>
           </div>
         </div>

@@ -21,7 +21,7 @@
     "db:push": "supabase db push",
     "db:types": "supabase gen types typescript --local > src/lib/supabase/database.types.ts",
     "admin:create": "node scripts/create-admin.mjs",
-    "content:import-design": "node scripts/import-design-assets.mjs"
+    "content:import-catalogue": "node scripts/import-catalogue.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.21",

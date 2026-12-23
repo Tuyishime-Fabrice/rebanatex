@@ -7,6 +7,7 @@ import { RichText } from "@/components/ui/rich-text";
 import { Breadcrumbs } from "@/components/public/breadcrumbs";
 import { ContentSection } from "@/components/public/content-section";
 import { CustomOrderBanner, SplitHero, ValueStrip } from "@/components/public/design-sections";
+import { fabricIntroduction, fabricSpecifications } from "@/content/materials";
 import { getProduct, listProducts } from "@/lib/content/catalog";
 import { getPage, getSiteSettings } from "@/lib/content/site";
 import { cmsPageMetadata } from "@/lib/page-metadata";
@@ -41,6 +42,8 @@ export default async function MaterialsPage({ params }: PageProps<"/[locale]/mat
         : [{ key: product.id, slug: product.slug, name: product.name, path: null, alt: product.name }],
     )
     .slice(0, 7);
+  // Only filled-in specifications are shown; the list hides itself while all are empty.
+  const specs = (Object.entries(fabricSpecifications) as [keyof typeof fabricSpecifications, string | null][]).filter(([, value]) => value);
   const sections = page?.sections ?? [];
   const offers = sections.filter((section) => section.key.startsWith("offer-"));
   const fabricIntro = sections.find((section) => section.key === "fabric");
@@ -55,6 +58,31 @@ export default async function MaterialsPage({ params }: PageProps<"/[locale]/mat
         imageAlt={page?.title}
         breadcrumbs={<Breadcrumbs items={[{ label: tNav("shop"), href: "/products" }, { label: tNav("materials") }]} />}
       />
+
+      <section className="pb-16 lg:pb-20" aria-labelledby="about-fabric-heading">
+        <div className="container-site grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:gap-20">
+          <div>
+            <Eyebrow>{t("aboutFabricEyebrow")}</Eyebrow>
+            <h2 id="about-fabric-heading" className="heading-3 title-case mt-2.5">
+              {fabricIntroduction.heading}
+            </h2>
+            <RichText content={fabricIntroduction.body} className="mt-6 max-w-2xl text-base" />
+          </div>
+          {specs.length ? (
+            <div>
+              <h3 className="text-sm font-semibold text-ink-950">{t("specsTitle")}</h3>
+              <dl className="mt-3 border-t border-fibre-200">
+                {specs.map(([key, value]) => (
+                  <div key={key} className="flex items-start justify-between gap-6 border-b border-fibre-200 py-4 text-sm leading-[1.6]">
+                    <dt className="text-ink-500">{t(`specs.${key}`)}</dt>
+                    <dd className="text-right font-medium text-ink-950">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ) : null}
+        </div>
+      </section>
 
       {offers.length ? (
         <section className="pb-16 lg:pb-20" aria-label={t("offersLabel")}>

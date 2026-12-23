@@ -21,7 +21,7 @@ The site follows the Figma file **"RE-BANATEX — Website Redesign (Copy)"** (th
 
 | Item | Status | What is needed |
 | --- | --- | --- |
-| **Design photos and logo** | The logo and every design photo outside the shop (pages, team, partners, founder) ship with the site in `public/images/`. The product photos are in the database and are placed with `npm run content:import-design`; `scripts/design-assets.json` lists each one by SHA-1. | After the production database exists **(developer)**: `npm run content:import-design -- --fig "RE-BANATEX — Website Redesign.fig" --env <production env file>`. It attaches photos only to products with the design's slugs (laptop-bag, carry-bag, …); add `--dry-run` first to preview. |
+| **Products and photos** | The five products from www.rebanatex.rw (Laptop Bag, Carry Bag, Backpack, Men's Shoe, Biodegradable Fabric) with their photos are in `scripts/catalogue.json` and `scripts/catalogue/`. They are in the local database; production gets them only through `npm run content:import-catalogue`, run after approval. Missing prices and details are listed in `CONTENT_NEEDED.md`. | Approve, then run `npm run content:import-catalogue -- --env <production env file> --dry-run`, check the preview, and run it again without `--dry-run`. |
 | **Heading typeface** | Cabinet Grotesk loads from the Fontshare API, which its licence (ITF Free Font License 2.0) allows. The font files are **not** committed: the licence forbids distributing them through a public repository, and this repository is public. | Mention Fontshare in the privacy policy: like any font CDN, it receives visitors' IP addresses. To avoid that, make the repository private and self-host the font as described in `src/app/fonts.ts` **(developer)**. |
 | **Partner logos strip** | The 12 partners from the design's logo strip (Inkomoko, UNDP, Ministry of ICT and Innovation, Humana People to People, Mazi Clothing, Mastercard Foundation, UniPod, SIMcubator, Ministry of Youth and Arts, LuxDev, Hanga PitchFest, Rwanda Polytechnic) were confirmed as verified by RE-BANATEX on 18 December 2026 and are shown with their logos. | Website links or new partners: `partners` in `src/content/company.ts` **(developer)**. Add only partners RE-BANATEX has confirmed. |
 | **Content from www.rebanatex.rw** | Not reachable from the build environment, so nothing was migrated. | Allow access so it can be migrated, or enter it in the dashboard (sections 3–5). |
@@ -50,7 +50,7 @@ The site follows the Figma file **"RE-BANATEX — Website Redesign (Copy)"** (th
 
 ## 3. Company information (`src/content/settings.ts`, developer)
 
-- [ ] Confirm `info@rebanatex.com` and `+250 795 451 751` (shown in the design). Add the legal name, sales and careers email addresses and the **WhatsApp number** (WhatsApp buttons stay hidden until it is set).
+- [ ] Confirm `info@rebanatex.rw` and `+250 795 451 751` (shown in the design). Add the legal name, sales and careers email addresses and the **WhatsApp number** (WhatsApp buttons stay hidden until it is set).
 - [ ] Street address, coordinates and the **Google Maps embed address** (Google Maps → Share → Embed a map → copy the `src` address only).
 - [ ] Opening hours, directions note and **social media links**. Only the networks filled in are shown.
 - [ ] A **default sharing image** (1200 × 630) in `public/images/`; until then a plain branded card is generated.

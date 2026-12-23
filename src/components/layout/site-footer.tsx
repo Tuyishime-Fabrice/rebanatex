@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getNavigation, getPage, getSiteSettings, type NavItem } from "@/lib/content/site";
-import { SocialIcon } from "@/components/ui/social-icon";
+import { SocialLinks } from "@/components/public/social-links";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
 import { whatsappLink } from "@/lib/utils";
 import { LocaleLinks } from "./language-switcher";
@@ -33,7 +33,12 @@ export async function SiteFooter({ locale }: { locale: string }) {
   const tA11y = await getTranslations("a11y");
   const tCommon = await getTranslations("common");
   const tNav = await getTranslations("nav");
-  const [navigation, settings, terms] = await Promise.all([getNavigation(locale), getSiteSettings(locale), getPage("terms", locale)]);
+  const [navigation, settings, ...legal] = await Promise.all([
+    getNavigation(locale),
+    getSiteSettings(locale),
+    // Each appears only once published (drafts return null).
+    ...(["terms", "returns", "delivery"] as const).map((key) => getPage(key, locale)),
+  ]);
   const place = [settings.city, settings.country].filter(Boolean).join(", ");
 
   return (
@@ -105,23 +110,7 @@ export async function SiteFooter({ locale }: { locale: string }) {
           </nav>
         </div>
 
-        {settings.social.length ? (
-          <ul className="mt-10 flex flex-wrap gap-2" aria-label={t("follow")}>
-            {settings.social.map((link) => (
-              <li key={link.label}>
-                <a
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="grid size-11 place-items-center rounded-full border border-cream/30 text-cream transition-colors hover:border-sprout hover:text-sprout"
-                  aria-label={`${link.label} ${tA11y("external")}`}
-                >
-                  <SocialIcon network={link.label} className="size-4.5" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : null}
+        <SocialLinks links={settings.social} tone="dark" className="mt-10" />
 
         {/* Oversized brand wordmark (decorative logotype), stretched to the content width. */}
         <svg viewBox="0 0 1280 140" className="mt-12 block h-auto w-full select-none lg:mt-16" aria-hidden="true" focusable="false">
@@ -140,11 +129,13 @@ export async function SiteFooter({ locale }: { locale: string }) {
                 {item.label}
               </Link>
             ))}
-            {terms ? (
-              <Link href="/terms" className="hover:text-cream">
-                {terms.title}
-              </Link>
-            ) : null}
+            {legal.map((page) =>
+              page ? (
+                <Link key={page.key} href={`/${page.key}`} className="hover:text-cream">
+                  {page.title}
+                </Link>
+              ) : null,
+            )}
             <LocaleLinks />
           </div>
         </div>

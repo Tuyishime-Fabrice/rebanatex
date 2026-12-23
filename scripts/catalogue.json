@@ -1,0 +1,103 @@
+{
+  "description": "RE-BANATEX product catalogue, copied from www.rebanatex.rw on 23 December 2026 (names, descriptions and photos). Prices are included only where that site shows one consistent price; see CONTENT_NEEDED.md for what is still missing. Loaded into the local database by supabase/seed.sql and into production only by `npm run content:import-catalogue` after approval.",
+  "categories": [
+    { "slug": "bags", "sort_order": 1, "name": "Bags", "description": "Laptop bags, carry bags and backpacks made from banana fibre." },
+    { "slug": "footwear", "sort_order": 2, "name": "Shoes", "description": "Shoes made from banana fibre." },
+    { "slug": "fabric", "sort_order": 3, "name": "Fabric", "description": "Woven banana fibre fabric." }
+  ],
+  "products": [
+    {
+      "slug": "laptop-bag",
+      "category": "bags",
+      "sort_order": 1,
+      "is_featured": true,
+      "price_type": "fixed",
+      "price": 15000,
+      "currency": "RWF",
+      "unit": "piece",
+      "name": "Laptop Bag",
+      "short_description": "Sustainably designed for everyday life, this laptop bag keeps your tech and documents secure.",
+      "description": "Sustainably designed for everyday life, this laptop bag is crafted from banana fibre for durability and style. Made for professionals and students, it keeps your tech and documents secure while reducing your environmental footprint.",
+      "material": "Banana fibre, with reinforced stitching and a water-resistant coating.",
+      "highlights": ["Banana fibre", "Reinforced stitching", "Water-resistant coating"],
+      "tags": ["Laptop bags"],
+      "specifications": [],
+      "images": [{ "file": "laptop-bag.webp", "alt": "Quilted banana fibre laptop bag with teal trim on a wooden crate" }]
+    },
+    {
+      "slug": "carry-bag",
+      "category": "bags",
+      "sort_order": 2,
+      "is_featured": true,
+      "price_type": "on_request",
+      "price": null,
+      "currency": "RWF",
+      "unit": "piece",
+      "name": "Carry Bag",
+      "short_description": "A stylish, sustainable bag handcrafted from banana fibre for everyday errands.",
+      "description": "A stylish, sustainable bag handcrafted from banana fibre for everyday errands. Lightweight yet durable, with sturdy handles and room for groceries, books or daily essentials.",
+      "material": "Banana fibre.",
+      "highlights": ["Banana fibre", "Sturdy handles"],
+      "tags": ["Everyday bags"],
+      "specifications": [],
+      "images": [{ "file": "carry-bag.webp", "alt": "Banana fibre carry bag with rope handles, holding a scarf, fruit and jars" }]
+    },
+    {
+      "slug": "backpack",
+      "category": "bags",
+      "sort_order": 3,
+      "is_featured": false,
+      "price_type": "on_request",
+      "price": null,
+      "currency": "RWF",
+      "unit": "piece",
+      "name": "Backpack",
+      "short_description": "A durable backpack handcrafted from banana fibre for practical daily use.",
+      "description": "A durable backpack handcrafted from banana fibre for practical daily use.",
+      "material": "Banana fibre.",
+      "highlights": ["Banana fibre"],
+      "tags": ["Backpacks"],
+      "specifications": [],
+      "images": [{ "file": "backpack.webp", "alt": "Natural banana fibre backpack with a buckle strap on a wooden crate" }]
+    },
+    {
+      "slug": "mens-shoe",
+      "category": "footwear",
+      "sort_order": 4,
+      "is_featured": true,
+      "price_type": "fixed",
+      "price": 20000,
+      "currency": "RWF",
+      "unit": "pair",
+      "name": "Men's Shoe",
+      "short_description": "Stylish, sustainable shoes crafted from banana fibre for everyday use.",
+      "description": "Handcrafted shoes made from banana fibre and natural materials. Lightweight, breathable and durable, for everyday casual and semi-formal wear.",
+      "material": "Banana fibre and natural materials.",
+      "highlights": ["Banana fibre", "Lightweight", "Breathable"],
+      "tags": ["Shoes"],
+      "specifications": [],
+      "images": [
+        { "file": "mens-shoe.webp", "alt": "Pair of beige banana fibre shoes beside green bananas" },
+        { "file": "mens-shoe-colours.webp", "alt": "Banana fibre shoes with lavender panels, shown in four photos" }
+      ]
+    },
+    {
+      "slug": "biodegradable-fabric",
+      "category": "fabric",
+      "sort_order": 5,
+      "is_featured": true,
+      "price_type": "fixed",
+      "price": 7000,
+      "currency": "RWF",
+      "unit": "1 m × 50 cm piece",
+      "name": "Biodegradable Fabric",
+      "short_description": "Woven fabric made from natural banana fibres, for fashion, home decor and packaging.",
+      "description": "Sustainably woven fabric made from natural banana fibres, fully biodegradable and ready for conscious creations. Suitable for clothing, home decor, upholstery and sustainable packaging.",
+      "material": "Natural banana fibre.",
+      "highlights": ["Banana fibre", "Biodegradable"],
+      "tags": ["Fabric"],
+      "specifications": [{ "label": "Size", "value": "1 m × 50 cm" }],
+      "images": [{ "file": "biodegradable-fabric.webp", "alt": "A roll of natural banana fibre fabric" }]
+    }
+  ]
+}

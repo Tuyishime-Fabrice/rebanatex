@@ -4,7 +4,14 @@ import { z } from "zod";
  * Public configuration (safe in the browser). Values are inlined at build time
  * by Next.js, so they must be referenced explicitly.
  */
-const DEFAULT_SITE_URL = "http://localhost:3000";
+/**
+ * The public address of the site. Set NEXT_PUBLIC_SITE_URL to override it;
+ * otherwise production builds use https://rebanatex.rw and only local
+ * development uses localhost. Canonical links, Open Graph URLs and images,
+ * sitemap.xml, robots.txt and links in emails all come from this one value.
+ */
+export const PRODUCTION_SITE_URL = "https://rebanatex.rw";
+const DEFAULT_SITE_URL = process.env.NODE_ENV === "production" ? PRODUCTION_SITE_URL : "http://localhost:3000";
 
 /** Accepts "www.example.com" as well as "https://www.example.com"; falls back if unusable. */
 function readSiteUrl(raw: string | undefined): string {

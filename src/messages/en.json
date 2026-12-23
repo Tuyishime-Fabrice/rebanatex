@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteName": "RE-BANATEX",
-    "defaultTitle": "RE-BANATEX — Banana fibre textiles made in Rwanda",
+    "defaultTitle": "RE-BANATEX | Banana fibre textiles made in Rwanda",
     "defaultDescription": "RE-BANATEX produces sustainable textiles and products from banana fibre in Rwanda."
   },
   "a11y": {
@@ -35,8 +35,10 @@
     "materials": "Materials",
     "customOrders": "Custom Orders",
     "search": "Search the shop",
-    "terms": "Terms of service",
-    "viewAllProducts": "View all products"
+    "terms": "Terms of sale",
+    "viewAllProducts": "View all products",
+    "returns": "Returns",
+    "delivery": "Delivery"
   },
   "language": {
     "label": "Language",
@@ -50,13 +52,14 @@
     "follow": "Follow us",
     "rights": "© {year} {company}.",
     "madeIn": "Made in Rwanda",
-    "newsletterTitle": "Join our sustainable journey.",
+    "newsletterTitle": "Stay in touch",
     "newsletterLead": "Sustainability stories and product updates in your inbox.",
     "newsletterPlaceholder": "Your email address",
     "subscribe": "Subscribe",
-    "subscribed": "Thank you — you are subscribed.",
+    "subscribed": "Thank you, you are subscribed.",
     "newsletterNote": "Unsubscribe at any time. See our <link>privacy policy</link>.",
-    "newsletterEmail": "Email address for the newsletter"
+    "newsletterEmail": "Email address for the newsletter",
+    "socialProfile": "RE-BANATEX on {network}"
   },
   "common": {
     "learnMore": "Learn more",
@@ -147,6 +150,14 @@
       "employment": "Local employment",
       "community": "Community empowerment",
       "manufacturing": "Responsible manufacturing"
+    },
+    "pillarText": {
+      "waste": "Banana stems are cut down after every harvest and are often burned or thrown away. We buy them from local farmers and turn them into fibre instead.",
+      "circular": "A by-product of the banana harvest becomes the raw material for our fabric and finished products, and the fabric is biodegradable at the end of its life.",
+      "production": "Fibre is separated from the stems by a machine designed by local engineers, dried in the sun and woven by hand into fabric.",
+      "employment": "Farmers earn extra income from stems they would otherwise discard, and artisans in Rwanda weave the fabric and sew our products.",
+      "community": "We work with farmers, local engineers and artisans at every step, creating economic opportunities for the communities who grow the bananas.",
+      "manufacturing": "Fibre extraction, weaving and sewing happen in Rwanda, and the fibres are dried in the sun rather than with energy-intensive machines."
     }
   },
   "products": {
@@ -161,7 +172,7 @@
     "sort": {
       "featured": "Featured",
       "newest": "Newest",
-      "name": "Name (A–Z)",
+      "name": "Name (A to Z)",
       "relevance": "Relevance"
     },
     "apply": "Apply filters",
@@ -216,7 +227,7 @@
     "materialsCare": "Materials & care",
     "detailsDimensions": "Details & dimensions",
     "impact": "Impact",
-    "impactText": "Made from banana stems bought from local farmers after harvest — material that would otherwise be burned — and hand-woven by artisans in Rwanda. Banana fiber is 100% biodegradable.",
+    "impactText": "Made from banana stems that local farmers would otherwise burn after harvest, and hand-woven by artisans in Rwanda. Banana fibre is 100% biodegradable.",
     "delivery": "Delivery & returns",
     "lifeTitle": "The life of this piece, from stem to finish.",
     "exploreProcess": "Explore our process",
@@ -224,7 +235,12 @@
     "leadTimeText": "Lead time {days, plural, one {# day} other {# days}}",
     "startingFrom": "Starting from {price}",
     "startBrief": "Start a brief",
-    "sortShort": "Sort"
+    "sortShort": "Sort",
+    "emptyCategory": "Nothing in this category yet",
+    "emptyCategoryHint": "We are adding products to this category. Browse the rest of the shop, or tell us what you are looking for and we will reply with options and prices.",
+    "viewAll": "View all products",
+    "askUs": "Ask us",
+    "askPrice": "Ask for a price"
   },
   "quote": {
     "listTitle": "Purchase Cart",
@@ -292,7 +308,9 @@
       "internship": "Internship",
       "apprenticeship": "Apprenticeship",
       "temporary": "Temporary"
-    }
+    },
+    "followTitle": "Follow RE-BANATEX",
+    "followLead": "Follow us for news from RE-BANATEX."
   },
   "news": {
     "empty": "News will be published here soon.",
@@ -308,8 +326,8 @@
     "businessLink": "Use the business inquiry form",
     "notConfigured": "Contact details will be published soon. Please use the form below.",
     "readyTitle": "We are always ready to help you!",
-    "readyLead": "Every piece starts as a banana stem a farmer would otherwise burn. Hand-woven and sewn by artisans in Rwanda.",
-    "callCenter": "Call Center",
+    "readyLead": "Tell us what you need and how to reach you. Our team will reply by email or phone.",
+    "callCenter": "Phone",
     "location": "Our location",
     "email": "Our Email",
     "social": "Social Network"
@@ -410,7 +428,7 @@
     "successTitle": "Thank you",
     "inquirySuccess": "Your inquiry has been received. Our team will contact you shortly. Your reference is {reference}.",
     "messageSuccess": "Your message has been sent. We will reply as soon as possible.",
-    "visitSuccess": "Your visit request has been received (reference {reference}). It is not yet confirmed — our team will contact you to confirm a date.",
+    "visitSuccess": "Your visit request has been received (reference {reference}). It is not yet confirmed. Our team will contact you to confirm a date.",
     "applicationSuccess": "Your application has been submitted (reference {reference}). We will contact shortlisted candidates.",
     "sendAnother": "Send another",
     "errors": {
@@ -423,7 +441,7 @@
       "duplicateApplication": "An application with this email address has already been submitted for this role.",
       "upload": "One of your documents could not be uploaded. Please try again."
     },
-    "orderSuccess": "Your order request has been sent. Your reference is {reference}. Our team will contact you to confirm price, availability and delivery — nothing has been charged."
+    "orderSuccess": "Your order request has been sent. Your reference is {reference}. Our team will contact you to confirm price, availability and delivery. Nothing has been charged."
   },
   "validation": {
     "required": "This field is required.",
@@ -455,7 +473,7 @@
   },
   "values": {
     "biodegradableTitle": "100% biodegradable",
-    "biodegradableText": "Renewable banana fiber instead of synthetics.",
+    "biodegradableText": "Renewable banana fibre instead of synthetics.",
     "handwovenTitle": "Hand-woven in Rwanda",
     "handwovenText": "Made by local artisans earning fair incomes.",
     "deliveryTitle": "Delivery policy",
@@ -465,6 +483,15 @@
   "materials": {
     "offersLabel": "What we offer",
     "fabricEyebrow": "Fabric materials",
-    "fabricTitle": "Our fabric"
+    "fabricTitle": "Our fabric",
+    "aboutFabricEyebrow": "The fabric",
+    "specsTitle": "Specifications",
+    "specs": {
+      "weight": "Weight",
+      "width": "Width",
+      "colours": "Colours",
+      "minimumOrder": "Minimum order",
+      "samples": "Samples"
+    }
   }
 }

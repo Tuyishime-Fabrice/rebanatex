@@ -1,5 +1,4 @@
 import { getTranslations } from "next-intl/server";
-import { Search } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { getNavigation, getSiteSettings } from "@/lib/content/site";
 import { publicStorageUrl } from "@/lib/storage";
@@ -7,6 +6,7 @@ import { buttonClasses } from "@/components/ui/button";
 import { Wordmark } from "./logo";
 import { NavLink } from "./nav-link";
 import { MobileMenu } from "./mobile-menu";
+import { SearchLink } from "./search-link";
 import { QuoteBag } from "./quote-bag";
 import { AnnouncementBar } from "./announcement-bar";
 
@@ -59,9 +59,7 @@ export async function SiteHeader({ locale }: { locale: string }) {
             <Link href="/business?type=custom_product#inquiry" className={buttonClasses("outline", "md", "mr-1.5 hidden md:inline-flex")}>
               {t("customOrders")}
             </Link>
-            <Link href="/products#product-search" className="grid size-11 place-items-center rounded-full text-forest-900 hover:bg-forest-900/5" aria-label={t("search")}>
-              <Search className="size-5" aria-hidden="true" />
-            </Link>
+            <SearchLink label={t("search")} />
             <QuoteBag contactEmail={settings.salesEmail ?? settings.contactEmail} phone={settings.phone} />
             <MobileMenu items={items} quoteLabel={t("customOrders")} logoUrl={logoUrl} companyName={settings.companyName} />
           </div>

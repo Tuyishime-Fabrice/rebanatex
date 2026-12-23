@@ -14,8 +14,8 @@ export const processSteps: ProcessStep[] = [
     icon: "sprout",
     imagePath: "/images/about-approach.webp",
     title: "Collecting banana stems",
-    summary: "We buy discarded stems directly from local farmers — extra income for material that would otherwise be burned.",
-    description: `Our process begins by partnering with local farmers to collect discarded banana stems — an abundant byproduct that is often burned or thrown away.
+    summary: "We buy discarded stems directly from local farmers, giving them extra income for material that would otherwise be burned.",
+    description: `Our process begins by partnering with local farmers to collect discarded banana stems, an abundant by-product that is often burned or thrown away.
 
 Instead of contributing to air pollution through burning, we divert these stems toward sustainable uses, supporting livelihoods along the way.
 
@@ -28,11 +28,11 @@ Instead of contributing to air pollution through burning, we divert these stems 
     stepNumber: 2,
     icon: "cog",
     imagePath: "/images/about-hero.webp",
-    title: "Extracting fibers",
-    summary: "A custom extractor, engineered locally, separates strong fibers that are then dried in the sun — no chemicals.",
-    description: `Collected stems come to our facility, where a custom fiber extractor separates strong, flexible fibers from the trunks.
+    title: "Extracting fibres",
+    summary: "A custom extractor, engineered locally, separates strong fibres that are then dried in the sun, without chemicals.",
+    description: `Collected stems come to our facility, where a custom fibre extractor separates strong, flexible fibres from the trunks.
 
-The raw fibers are then hung in the sun to dry naturally, without chemicals.
+The raw fibres are then hung in the sun to dry naturally, without chemicals.
 
 - **Locally engineered** Designed by local mechanical engineers.
 - **Natural sun drying** No chemicals or energy-intensive drying.`,
@@ -44,10 +44,10 @@ The raw fibers are then hung in the sun to dry naturally, without chemicals.
     icon: "spool",
     imagePath: "/images/process-3-hand-weaving.webp",
     title: "Hand weaving",
-    summary: "Skilled artisans weave the sun-dried fibers into durable fabric using time-honoured techniques.",
-    description: `Once sun-dried, the fibers are ready for careful hand weaving by our skilled artisans.
+    summary: "Skilled artisans weave the sun-dried fibres into durable fabric by hand.",
+    description: `Once sun-dried, the fibres are ready for careful hand weaving by our skilled artisans.
 
-Time-honoured techniques create durable fabric with minimal environmental impact and celebrate local skill and culture.
+Hand weaving creates durable fabric with minimal environmental impact and keeps local skills in use.
 
 - **Handcrafted quality** Each fabric woven manually with precision.
 - **Cultural craftsmanship** Honouring local artistry and practice.`,
@@ -57,7 +57,7 @@ Time-honoured techniques create durable fabric with minimal environmental impact
     id: "step-4",
     stepNumber: 4,
     icon: "shopping-bag",
-    imagePath: "/images/home-intro.webp",
+    imagePath: "/images/finished-laptop-bag.webp",
     title: "Making products",
     summary: "Local artisans turn the woven fabric into bags, shoes and accessories built to last.",
     description: `In the final phase, woven banana fabric is transformed into finished products by skilled local artisans.
@@ -87,7 +87,7 @@ export const companyValues: CompanyValue[] = [
     id: "value-materials",
     icon: "leaf",
     title: "Materials",
-    description: "Biodegradable by design, from fiber to finished product.",
+    description: "Biodegradable by design, from fibre to finished product.",
   },
   {
     id: "value-craft",
@@ -131,7 +131,7 @@ export const teamMembers: TeamMember[] = [
   {
     id: "team-sidhart-bohra",
     fullName: "Sidhart Bohra",
-    photoPath: "/images/team-sidhart-bohra.webp",
+    photoPath: null, // A portrait is needed (the previous photo was not a portrait); see CONTENT_NEEDED.md.
     linkedinUrl: null,
     roleTitle: "Chief of Finance",
     bio: null,
@@ -250,17 +250,13 @@ export const partners: Partner[] = [
   },
 ];
 
-/** Publish a testimonial only with the person's written consent. */
-export const testimonials: Testimonial[] = [
-  {
-    id: "testimonial-jonathan-shauri-kalibatha",
-    authorName: "Jonathan Shauri Kalibatha",
-    authorTitle: "Founder & CEO",
-    organization: "RE-BANATEX",
-    photoPath: null,
-    quote: "Design is a connecting tool between people, economics and the environment — and out of this communion, understanding and respect, new ideas and products with integrity can come about.",
-  },
-];
+/**
+ * Publish a testimonial only with the person's written consent. The home page
+ * quote section stays hidden while this is empty. (The earlier quote,
+ * "Design is a connecting tool between people…", is by Dr Carmen Hijosa of
+ * Ananas Anam, not our founder, and was removed.)
+ */
+export const testimonials: Testimonial[] = [];
 
 export const businessServices: BusinessService[] = [
   {
@@ -325,8 +321,61 @@ export const businessServices: BusinessService[] = [
   },
 ];
 
-/** Questions and answers for the FAQ, Business and Visit pages (each has a category). */
-export const faqs: Faq[] = [];
+/**
+ * Questions and answers for the FAQ page; "business" ones also appear on the
+ * Business page and "visits" ones on the Visit page. Answers use only facts
+ * stated elsewhere on the site.
+ */
+export const faqs: Faq[] = [
+  {
+    id: "faq-fabric",
+    category: "products",
+    question: "What is your fabric made from?",
+    answer: "It is woven from fibre taken from banana stems. We buy the stems from local farmers in Rwanda after the harvest, when they would otherwise be burned or thrown away.",
+  },
+  {
+    id: "faq-fabric-making",
+    category: "products",
+    question: "How is the fibre turned into fabric?",
+    answer: "A fibre extractor designed by local engineers separates the fibre from the stems. The fibre is dried in the sun and then woven by hand by our artisans. See [our process](/process) for each step.",
+  },
+  {
+    id: "faq-fabric-uses",
+    category: "products",
+    question: "What can the fabric be used for?",
+    answer: "Fashion, home decor, upholstery and packaging. We also use it for our own bags and shoes. The fabric is sold in pieces of 1 m × 50 cm; for larger quantities, [ask us](/business?type=fabric_supply#inquiry).",
+  },
+  {
+    id: "faq-how-to-order",
+    category: "orders",
+    question: "How do I order?",
+    answer: "Add products to your bag and choose Check out to send an order request. Nothing is paid online: our team contacts you to confirm the price, availability and delivery. You can also call or email us using the details on the [contact page](/contact).",
+  },
+  {
+    id: "faq-price-on-request",
+    category: "orders",
+    question: "What does “Price on request” mean?",
+    answer: "We have not published a fixed price for that product yet. Use the Ask for a price button on the product page and we will reply with a price.",
+  },
+  {
+    id: "faq-delivery",
+    category: "orders",
+    question: "Do you deliver?",
+    answer: "Delivery is free in Kigali, Monday to Friday. For delivery outside Kigali, [contact us](/contact) before you order.",
+  },
+  {
+    id: "faq-custom",
+    category: "business",
+    question: "Do you take custom orders?",
+    answer: "Yes. We develop products and packaging for businesses to your design, size, finish and branding, for example corporate gift bags. [Tell us about your project](/business?type=custom_product#inquiry).",
+  },
+  {
+    id: "faq-visit",
+    category: "visits",
+    question: "Can I visit the workshop?",
+    answer: "Schools, partners, buyers and other visitors can request a guided visit with the [visit form](/visit). Each request is reviewed and confirmed by our team.",
+  },
+];
 
 /** Company milestones for the About page. Add only verified facts. */
 export const milestones: Milestone[] = [];

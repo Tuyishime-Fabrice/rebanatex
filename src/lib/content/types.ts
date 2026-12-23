@@ -49,6 +49,8 @@ export interface PageSection {
 
 export interface PageContent {
   key: string;
+  /** false = draft: the page returns 404, and is left out of the footer and sitemap. Default true. */
+  published?: boolean;
   title: string;
   eyebrow: string | null;
   subtitle: string | null;

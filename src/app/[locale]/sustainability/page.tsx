@@ -51,9 +51,12 @@ export default async function SustainabilityPage({ params }: PageProps<"/[locale
         <div className="container-site">
           <ul className="grid gap-px bg-ink-200 sm:grid-cols-2 lg:grid-cols-3">
             {PILLARS.map(([key, icon]) => (
-              <li key={key} className="flex items-center gap-4 bg-fibre-50 p-6">
+              <li key={key} className="flex gap-4 bg-fibre-50 p-6">
                 <ContentIcon name={icon} className="size-7 shrink-0 text-leaf-600" />
-                <p className="font-display text-lg leading-snug text-ink-950">{t(`pillars.${key}`)}</p>
+                <div>
+                  <h2 className="font-display text-lg leading-snug text-ink-950">{t(`pillars.${key}`)}</h2>
+                  <p className="mt-2 text-sm leading-[1.6] text-ink-600">{t(`pillarText.${key}`)}</p>
+                </div>
               </li>
             ))}
           </ul>

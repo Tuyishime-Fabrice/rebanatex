@@ -76,6 +76,8 @@ export async function ProductFilters({ actionPath, categories, counts, total, va
           <input
             id="product-search"
             name="q"
+            // Clears the sticky header (and the toolbar row above on small screens) when scrolled to.
+            style={{ scrollMarginTop: "7rem" }}
             type="search"
             defaultValue={values.q}
             placeholder={t("searchPlaceholder")}

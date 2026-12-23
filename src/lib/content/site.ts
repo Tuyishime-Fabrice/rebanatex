@@ -19,5 +19,6 @@ export async function getNavigation(_locale: string): Promise<NavMenus> {
 }
 
 export async function getPage(key: string, _locale: string): Promise<PageContent | null> {
-  return pages[key] ?? null;
+  const page = pages[key];
+  return page && page.published !== false ? page : null;
 }

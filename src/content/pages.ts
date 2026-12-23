@@ -12,7 +12,7 @@ export const pages: Record<string, PageContent> = {
     key: "about",
     title: "A banana trunk is not waste until you waste it.",
     eyebrow: null,
-    subtitle: "We are a Rwandan green company turning banana stem waste into sustainable textiles — and creating economic opportunities for the communities who grow them.",
+    subtitle: "We are a Rwandan green company turning banana stem waste into sustainable textiles and creating economic opportunities for the communities who grow them.",
     body: null,
     metaTitle: null,
     metaDescription: "Learn about RE-BANATEX: our story, mission, values and the people behind banana fibre textiles made in Rwanda.",
@@ -57,7 +57,7 @@ Today, RE-BANATEX is a pioneer in eco-friendly textile production in Rwanda, cre
         ctaHref: null,
         eyebrow: "Our founder story",
         heading: "Jonathan Shauri Kalibatha",
-        body: null,
+        body: null, // Jonathan's story goes here (Markdown). Hidden while empty; questions to ask him are in CONTENT_NEEDED.md.
         ctaLabel: null,
         imageAlt: "Jonathan Shauri Kalibatha, founder of RE-BANATEX",
       },
@@ -127,7 +127,7 @@ Today, RE-BANATEX is a pioneer in eco-friendly textile production in Rwanda, cre
     key: "contact",
     title: "Contact us",
     eyebrow: "Get in touch",
-    subtitle: "Every piece starts as a banana stem a farmer would otherwise burn. Hand-woven and sewn by artisans in Rwanda, and fully biodegradable at the end of its life.",
+    subtitle: "Questions about a product, a custom order or a visit to our workshop? Call us, email us or send a message with the form below.",
     body: null,
     metaTitle: null,
     metaDescription: "Contact RE-BANATEX by email, phone or WhatsApp, or send us a message online.",
@@ -192,7 +192,7 @@ Today, RE-BANATEX is a pioneer in eco-friendly textile production in Rwanda, cre
         ctaHref: "/materials",
         eyebrow: null,
         heading: "Banana fabric, strong, natural and fully biodegradable.",
-        body: "Woven from fibers we extract from discarded banana trunks. Ideal for fashion, home decor, upholstery and sustainable packaging.",
+        body: "Woven from fibres we extract from discarded banana trunks. Ideal for fashion, home decor, upholstery and sustainable packaging.",
         ctaLabel: "Order fabric",
         imageAlt: null,
       },
@@ -208,9 +208,9 @@ Today, RE-BANATEX is a pioneer in eco-friendly textile production in Rwanda, cre
 
 Every year, banana harvests leave behind stems that are often discarded. At RE-BANATEX, we see this not as waste, but as an opportunity to create new materials, support local farmers, and rethink how textiles are made.
 
-By transforming banana stems into natural fibers, we give agricultural leftovers a new purpose while contributing to a more responsible and locally driven textile industry.
+By transforming banana stems into natural fibres, we give agricultural leftovers a new purpose while contributing to a more responsible and locally driven textile industry.
 
-> The raw material behind our products is a by-product of the banana harvest — turning what is left behind into something worth creating.`,
+> The raw material behind our products is a by-product of the banana harvest. We turn what is left behind into something worth creating.`,
         ctaLabel: null,
         imageAlt: null,
       },
@@ -221,8 +221,8 @@ By transforming banana stems into natural fibers, we give agricultural leftovers
         imagePath: "/images/home-cta.webp",
         ctaHref: "/business?type=custom_product#inquiry",
         eyebrow: null,
-        heading: "Custom banana fiber solutions, woven for your brand.",
-        body: "From corporate gift bags and branded packaging to fabric for your next collection — we develop products to your requirements.",
+        heading: "Custom banana fibre products for your brand.",
+        body: "From corporate gift bags and branded packaging to fabric for your next collection, we develop products to your requirements.",
         ctaLabel: "Start a custom order",
         imageAlt: null,
       },
@@ -232,7 +232,7 @@ By transforming banana stems into natural fibers, we give agricultural leftovers
     key: "materials",
     title: "The materials",
     eyebrow: "Banana fabric",
-    subtitle: "Every piece starts as a banana stem a farmer would otherwise burn. Hand-woven and sewn by artisans in Rwanda, and fully biodegradable at the end of its life.",
+    subtitle: "Hand-woven fabric made in Rwanda from the fibre of banana stems, for fashion, home decor, upholstery and packaging.",
     body: null,
     metaTitle: null,
     metaDescription: "Banana fibre fabric by RE-BANATEX: strong, natural and fully biodegradable, hand-woven in Rwanda.",
@@ -322,7 +322,7 @@ You can ask us to access, correct or delete your personal information by contact
         ctaHref: null,
         eyebrow: null,
         heading: "Locally engineered",
-        body: "Our extractor was designed by local mechanical engineers to maximise fiber yield and quality.",
+        body: "Our extractor was designed by local mechanical engineers to maximise fibre yield and quality.",
         ctaLabel: null,
         imageAlt: null,
       },
@@ -334,7 +334,7 @@ You can ask us to access, correct or delete your personal information by contact
         ctaHref: null,
         eyebrow: null,
         heading: "Natural sun drying",
-        body: "Fibers are air-dried under the sun — no chemicals or energy-intensive processes.",
+        body: "Fibres are dried in the sun, without chemicals or energy-intensive processes.",
         ctaLabel: null,
         imageAlt: null,
       },
@@ -366,11 +366,11 @@ You can ask us to access, correct or delete your personal information by contact
         id: "process-result",
         key: "result",
         layout: "cta",
-        imagePath: "/images/home-intro.webp",
+        imagePath: "/images/home-impact-story.webp",
         ctaHref: "/products",
         eyebrow: "The result",
-        heading: "From waste to wonderful.",
-        body: "A range of sustainable, beautifully crafted products that turn agricultural waste into everyday essentials.",
+        heading: "Everyday products from banana stems.",
+        body: "Bags, shoes and fabric made in Rwanda from the stems left behind after the banana harvest.",
         ctaLabel: "Shop the collection",
         imageAlt: null,
       },
@@ -380,7 +380,7 @@ You can ask us to access, correct or delete your personal information by contact
     key: "products",
     title: "The collection",
     eyebrow: null,
-    subtitle: "Every piece starts as a banana stem a farmer would otherwise burn. Hand-woven and sewn by artisans in Rwanda, and fully biodegradable at the end of its life.",
+    subtitle: "Bags, shoes and fabric made in Rwanda from banana stem fibre. Add pieces to your bag and send an order request, or ask us for a price.",
     body: null,
     metaTitle: null,
     metaDescription: "Browse RE-BANATEX banana fibre products and materials. Request quotations for retail, wholesale and custom orders.",
@@ -391,11 +391,11 @@ You can ask us to access, correct or delete your personal information by contact
         id: "products-custom",
         key: "custom",
         layout: "image-text",
-        imagePath: "/images/home-intro.webp",
+        imagePath: "/images/home-cta.webp",
         ctaHref: "/business?type=custom_product#inquiry",
         eyebrow: "Custom orders",
         heading: "Need something custom made for your brand?",
-        body: "Tailored banana fiber products for businesses — from packaging to textiles. Work with our team on bespoke development that supports your sustainability goals.",
+        body: "Tailored banana fibre products for businesses, from packaging to textiles. Work with our team on bespoke development that supports your sustainability goals.",
         ctaLabel: "Discuss a custom order",
         imageAlt: null,
       },
@@ -405,7 +405,7 @@ You can ask us to access, correct or delete your personal information by contact
     key: "quote",
     title: "Your cart",
     eyebrow: null,
-    subtitle: "Review your pieces and check out. We send your order to our team, who confirm price, availability and delivery with you — no payment is taken online.",
+    subtitle: "Review your pieces and check out. We send your order to our team, who confirm price, availability and delivery with you. No payment is taken online.",
     body: null,
     metaTitle: null,
     metaDescription: "Your RE-BANATEX cart.",
@@ -433,6 +433,92 @@ You can ask us to access, correct or delete your personal information by contact
     body: null,
     metaTitle: null,
     metaDescription: "Request a guided visit to the RE-BANATEX production facility.",
+    heroImagePath: null,
+    ogImagePath: null,
+    sections: [],
+  },
+
+  // ---------------------------------------------------------------------------
+  // DRAFTS: not published or linked until RE-BANATEX approves them. Set
+  // `published: true` (and fill every "To be confirmed" item) to publish; the
+  // footer and sitemap then pick them up automatically.
+  // ---------------------------------------------------------------------------
+  terms: {
+    key: "terms",
+    published: false,
+    title: "Terms of sale",
+    eyebrow: null,
+    subtitle: "Draft for review by RE-BANATEX. Not published.",
+    body: `## Who we are
+RE-BANATEX, Kigali, Rwanda. Email info@rebanatex.rw, phone +250 795 451 751.
+
+## How ordering works
+- You add products to your bag and choose Check out to send an order request.
+- No payment is taken on this website. Our team contacts you to confirm the price, availability and delivery before anything is final.
+- Prices are shown in Rwandan francs (RWF). Where a product shows "Price on request", we reply with a price.
+
+## Delivery
+Delivery is free in Kigali, from Monday to Friday. See the delivery page for details.
+
+## Payment
+**To be confirmed:** accepted payment methods and when payment is due.
+
+## Returns and exchanges
+See the returns page. **To be confirmed:** the returns policy.
+
+## Custom orders
+**To be confirmed:** deposits, approval of samples or designs, and cancellation terms for custom orders.
+
+## Governing law
+**To be confirmed:** applicable law and how disputes are handled.`,
+    metaTitle: null,
+    metaDescription: null,
+    heroImagePath: null,
+    ogImagePath: null,
+    sections: [],
+  },
+  returns: {
+    key: "returns",
+    published: false,
+    title: "Returns and exchanges",
+    eyebrow: null,
+    subtitle: "Draft for review by RE-BANATEX. Not published.",
+    body: `## Our policy
+**To be confirmed:** whether returns or exchanges are accepted, within how many days, in what condition, and who pays for return delivery.
+
+## Faulty or damaged items
+**To be confirmed:** what happens if a product arrives faulty or damaged.
+
+## Custom orders
+**To be confirmed:** whether custom and made-to-measure products can be returned.
+
+## How to contact us
+Email info@rebanatex.rw or call +250 795 451 751 with your order reference.`,
+    metaTitle: null,
+    metaDescription: null,
+    heroImagePath: null,
+    ogImagePath: null,
+    sections: [],
+  },
+  delivery: {
+    key: "delivery",
+    published: false,
+    title: "Delivery",
+    eyebrow: null,
+    subtitle: "Draft for review by RE-BANATEX. Not published.",
+    body: `## Kigali
+Delivery is free in Kigali, from Monday to Friday.
+
+## How delivery is arranged
+After you send an order request, our team contacts you to confirm the price, availability and a delivery date.
+
+## Outside Kigali
+**To be confirmed:** whether you deliver outside Kigali and outside Rwanda, to which areas, at what cost and how long it takes.
+
+## Delivery times
+**To be confirmed:** usual time from order confirmation to delivery, for products in stock and for products made to order.`,
+    metaTitle: null,
+    metaDescription: null,
     heroImagePath: null,
     ogImagePath: null,
     sections: [],

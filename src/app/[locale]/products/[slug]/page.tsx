@@ -68,15 +68,23 @@ async function ProductDetails({ params }: Pick<PageProps<"/[locale]/products/[sl
             price: product.price,
             priceCurrency: product.currency,
             url: productUrl,
-            availability:
-              product.availability === "out_of_stock" ? "https://schema.org/OutOfStock" : product.availability === "made_to_order" ? "https://schema.org/PreOrder" : "https://schema.org/InStock",
+            ...(product.availability === "made_to_order"
+              ? {}
+              : { availability: product.availability === "out_of_stock" ? "https://schema.org/OutOfStock" : "https://schema.org/InStock" }),
           },
         }
       : {}),
   };
 
   const contactEmail = settings.salesEmail ?? settings.contactEmail;
-  const status = [t(`availability.${product.availability}`), product.leadTimeDays ? t("leadTimeText", { days: product.leadTimeDays }) : null].filter(Boolean).join(" · ");
+  // "made_to_order" is the database default, so it is only shown once stock information is confirmed
+  // (in stock, limited or out of stock), never assumed.
+  const status = [
+    product.availability !== "made_to_order" ? t(`availability.${product.availability}`) : null,
+    product.leadTimeDays ? t("leadTimeText", { days: product.leadTimeDays }) : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
   const details: { label: string; value: string }[] = [
     ...product.specifications.map((spec) => ({ label: spec.label, value: spec.value })),
     ...facts.filter((fact) => fact.label !== t("material")),
@@ -136,11 +144,11 @@ async function ProductDetails({ params }: Pick<PageProps<"/[locale]/products/[sl
                   minQuantity={product.minOrderQuantity}
                 />
                 <a href="#inquiry" className={buttonClasses("outline", "lg", "w-full")}>
-                  {t("contactToOrder")}
+                  {product.priceType === "on_request" || product.price === null ? t("askPrice") : t("contactToOrder")}
                 </a>
                 {settings.whatsappNumber ? (
                   <a
-                    href={whatsappLink(settings.whatsappNumber, `${product.name} — ${productUrl}`)}
+                    href={whatsappLink(settings.whatsappNumber, `${product.name}: ${productUrl}`)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={buttonClasses("ghost", "md", "w-full")}

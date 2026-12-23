@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { ContactForm } from "@/components/forms/contact-form";
 import { Breadcrumbs } from "@/components/public/breadcrumbs";
 import { SplitHero, ValueStrip } from "@/components/public/design-sections";
-import { SocialIcon } from "@/components/ui/social-icon";
+import { SocialLinks } from "@/components/public/social-links";
 import { getPage, getSiteSettings } from "@/lib/content/site";
 import { cmsPageMetadata } from "@/lib/page-metadata";
 import { whatsappLink } from "@/lib/utils";
@@ -93,18 +93,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                 <div>
                   <dt className="text-[0.9375rem] font-semibold text-ink-950">{t("social")}</dt>
                   <dd className="mt-2.5">
-                    <ul className="flex gap-2">
-                      {settings.social.map((social) => (
-                        <li key={social.label}>
-                          <a href={social.url} target="_blank" rel="noopener noreferrer" className="grid size-9 place-items-center rounded-sm text-ink-950 hover:bg-forest-900/5">
-                            <SocialIcon network={social.label} className="size-5" />
-                            <span className="sr-only">
-                              {social.label} {tA11y("external")}
-                            </span>
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
+                    <SocialLinks links={settings.social} />
                   </dd>
                 </div>
               ) : null}

@@ -8,7 +8,7 @@ import { subscribeNewsletter, type FormErrorCode } from "@/lib/actions/public-fo
 import { newsletterSchema } from "@/lib/validation/public-forms";
 import { noopSubscribe } from "@/lib/utils";
 
-/** "Join our sustainable journey": stores the address; success only after the server saved it. */
+/** Footer newsletter sign-up: stores the address; success only after the server saved it. */
 export function NewsletterForm() {
   const t = useTranslations("footer");
   const tForms = useTranslations("forms");
@@ -82,7 +82,7 @@ export function NewsletterForm() {
           placeholder={t("newsletterPlaceholder")}
           aria-invalid={fieldError ? true : undefined}
           aria-describedby={fieldError ? `${id}-error` : `${id}-note`}
-          className="h-[52px] min-w-0 flex-1 rounded-full border border-cream bg-transparent px-5 text-[0.9375rem] text-cream placeholder:text-[#9aa79f] focus:border-sprout focus:outline-none focus-visible:ring-2 focus-visible:ring-sprout/40"
+          className="h-[52px] min-h-11 w-full min-w-0 shrink-0 rounded-full sm:w-auto sm:flex-1 border border-cream bg-transparent px-5 text-[0.9375rem] text-cream placeholder:text-[#9aa79f] focus:border-sprout focus:outline-none focus-visible:ring-2 focus-visible:ring-sprout/40"
         />
         <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
           <label>
@@ -93,7 +93,7 @@ export function NewsletterForm() {
         <button
           type="submit"
           disabled={!hydrated || pending}
-          className="h-[52px] shrink-0 rounded-full bg-sprout px-6 text-[0.9375rem] font-medium text-forest-900 transition-colors hover:bg-sprout-600 disabled:opacity-60"
+          className="h-[52px] min-h-11 shrink-0 rounded-full bg-sprout px-6 text-[0.9375rem] font-medium text-forest-900 transition-colors hover:bg-sprout-600 disabled:opacity-60"
         >
           {pending ? tForms("submitting") : t("subscribe")}
         </button>
