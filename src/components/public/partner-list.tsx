@@ -4,7 +4,7 @@ import { publicStorageUrl } from "@/lib/storage";
 
 export function PartnerList({ title, partners }: { title: string; partners: Partner[] }) {
   return (
-    <section className="py-16 lg:py-24" aria-labelledby="partners-heading">
+    <section id="partners" className="scroll-mt-24 py-16 lg:py-24" aria-labelledby="partners-heading">
       <div className="container-site">
         <SectionHeading id="partners-heading" title={title} className="mb-12" />
         <ul className="grid grid-cols-2 gap-px bg-ink-200 sm:grid-cols-3 lg:grid-cols-5">

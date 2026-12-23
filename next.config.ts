@@ -82,6 +82,38 @@ const nextConfig: NextConfig = {
       ? true
       : isLocalSupabase && process.env.ALLOW_LOCAL_SUPABASE_IMAGES === "true",
   },
+  /**
+   * Addresses from the previous rebanatex.rw site that no longer exist here.
+   * Pages with the same address (/en/about, /en/process, /en/contact,
+   * /en/sustainability, /en/products, /en/products/laptop-bag) need no rule:
+   * the language routing already sends /en/... to the unprefixed page.
+   */
+  async redirects() {
+    const moved: { from: string; to: string; permanent?: boolean }[] = [
+      { from: "/products/bags", to: "/products?category=bags" },
+      { from: "/products/shoes", to: "/products?category=footwear" },
+      { from: "/products/banana-fabric", to: "/products/biodegradable-fabric" },
+      { from: "/products/custom-orders", to: "/business?type=custom_product#inquiry" },
+      { from: "/partners", to: "/about#partners" },
+      { from: "/privacy-policy", to: "/privacy" },
+      // Temporary until the Terms page is approved and published.
+      { from: "/terms-of-service", to: "/privacy", permanent: false },
+    ];
+    // The old site also had French pages. While French is switched off here, send them to English.
+    const frenchEnabled = (process.env.NEXT_PUBLIC_ENABLED_LOCALES ?? "").split(",").map((code) => code.trim()).includes("fr");
+    return [
+      ...moved.flatMap(({ from, to, permanent = true }) => [
+        { source: `/en${from}`, destination: to, permanent },
+        { source: `/fr${from}`, destination: frenchEnabled ? `/fr${to}` : to, permanent },
+      ]),
+      ...(frenchEnabled
+        ? []
+        : [
+            { source: "/fr", destination: "/", permanent: false },
+            { source: "/fr/:path*", destination: "/:path*", permanent: false },
+          ]),
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
