@@ -130,7 +130,8 @@ export const inquirySchema = z
     phone: optionalPhone,
     country: optionalText(80),
     city: optionalText(80),
-    message: trimmed(10, 5000),
+    // Required (10+ characters) except for cart check-outs, where the products already say what is wanted.
+    message: z.string().trim().max(5000, { error: "tooLong:5000" }).default(""),
     quantityEstimate: optionalText(120),
     budgetRange: optionalText(120),
     timeline: optionalText(120),
@@ -147,6 +148,10 @@ export const inquirySchema = z
     }
     if (value.type === "quotation" && !value.items?.length) {
       ctx.addIssue({ code: "custom", path: ["items"], message: "itemsRequired" });
+    }
+    if (value.type !== "quotation") {
+      if (!value.message) ctx.addIssue({ code: "custom", path: ["message"], message: "required" });
+      else if (value.message.length < 10) ctx.addIssue({ code: "custom", path: ["message"], message: "tooShort:10" });
     }
   });
 export type InquiryInput = z.input<typeof inquirySchema>;

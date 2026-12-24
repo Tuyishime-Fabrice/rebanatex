@@ -35,13 +35,21 @@ export default async function MaterialsPage({ params }: PageProps<"/[locale]/mat
   ]);
   // Mosaic tiles: every photo of the fabric products (a product without photos still gets a tile).
   const details = (await Promise.all(fabrics.items.slice(0, 6).map((item) => getProduct(item.slug, locale)))).filter((item) => item !== null);
-  const tiles = details
+  const productTiles = details
     .flatMap((product) =>
       product.images.length
-        ? product.images.map((image) => ({ key: image.id, slug: product.slug, name: product.name, path: image.path as string | null, alt: image.alt ?? product.name }))
-        : [{ key: product.id, slug: product.slug, name: product.name, path: null, alt: product.name }],
+        ? product.images.map((image) => ({ key: image.id, href: `/products/${product.slug}`, name: product.name, path: image.path as string | null, alt: image.alt ?? product.name }))
+        : [{ key: product.id, href: `/products/${product.slug}`, name: product.name, path: null, alt: product.name }],
     )
     .slice(0, 7);
+  // Complete the last row of the mosaic (rows end after 2, 5 and 7 tiles) with workshop photos,
+  // so a catalogue with only one or two fabric photos does not leave a half-empty row.
+  const workshopTiles = [
+    { key: "workshop-fibre", href: "/process", name: t("workshopFibre"), path: "/images/home-fabric.webp", alt: t("workshopFibreAlt") },
+    { key: "workshop-weaving", href: "/process", name: t("workshopWeaving"), path: "/images/process-3-hand-weaving.webp", alt: t("workshopWeavingAlt") },
+  ];
+  const rowEnd = [2, 5, 7].find((end) => end >= productTiles.length) ?? productTiles.length;
+  const tiles = productTiles.length ? [...productTiles, ...workshopTiles.slice(0, Math.max(0, rowEnd - productTiles.length))] : [];
   // Only filled-in specifications are shown; the list hides itself while all are empty.
   const specs = (Object.entries(fabricSpecifications) as [keyof typeof fabricSpecifications, string | null][]).filter(([, value]) => value);
   const sections = page?.sections ?? [];
@@ -112,12 +120,13 @@ export default async function MaterialsPage({ params }: PageProps<"/[locale]/mat
             <ul className="mt-8 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
               {tiles.map((tile, index) => (
                 <li key={tile.key} className={cn(SPANS[index % SPANS.length])}>
-                  <Link href={`/products/${tile.slug}`} className="group relative block overflow-hidden rounded-sm">
+                  <Link href={tile.href} className="group relative block overflow-hidden rounded-sm">
                     <ContentImage
                       path={tile.path}
                       alt={tile.alt}
                       sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw"
-                      ratio={SPANS[index % SPANS.length] ? "aspect-[4/3] lg:aspect-[870/375]" : "aspect-[4/3] lg:aspect-[425/375]"}
+                      // One fixed height per row on large screens, so wide and narrow tiles line up exactly.
+                      ratio="aspect-[4/3] lg:aspect-auto lg:h-[375px]"
                       className="transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                     <span className="absolute inset-0 grid place-items-center">

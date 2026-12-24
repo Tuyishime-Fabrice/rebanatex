@@ -228,7 +228,7 @@
     "detailsDimensions": "Details & dimensions",
     "impact": "Impact",
     "impactText": "Made from banana stems that local farmers would otherwise burn after harvest, and hand-woven by artisans in Rwanda. Banana fibre is 100% biodegradable.",
-    "delivery": "Delivery & returns",
+    "delivery": "Delivery",
     "lifeTitle": "The life of this piece, from stem to finish.",
     "exploreProcess": "Explore our process",
     "alsoLike": "You may also like",
@@ -492,6 +492,10 @@
       "colours": "Colours",
       "minimumOrder": "Minimum order",
       "samples": "Samples"
-    }
+    },
+    "workshopFibre": "Banana fibre",
+    "workshopFibreAlt": "Banana fibre and woven fabric on a loom",
+    "workshopWeaving": "Hand weaving",
+    "workshopWeavingAlt": "An artisan weaving banana fibre fabric by hand"
   }
 }

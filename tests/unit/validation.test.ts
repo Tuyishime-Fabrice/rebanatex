@@ -61,6 +61,14 @@ describe("business inquiry", () => {
     expect(ok.data?.items?.[0].quantity).toBe(20);
   });
 
+  it("requires a message except for cart check-outs", () => {
+    expect(firstError(inquirySchema.safeParse({ ...valid, message: "" }), "message")).toBe("required");
+    expect(firstError(inquirySchema.safeParse({ ...valid, message: "Hi" }), "message")).toBe("tooShort:10");
+    const order = inquirySchema.safeParse({ ...valid, type: "quotation", message: "", items: [{ productId: PRODUCT }] });
+    expect(order.success).toBe(true);
+    expect(order.data?.message).toBe("");
+  });
+
   it("rejects unknown inquiry types and invalid quantities", () => {
     expect(inquirySchema.safeParse({ ...valid, type: "checkout" }).success).toBe(false);
     expect(inquirySchema.safeParse({ ...valid, type: "quotation", items: [{ productId: PRODUCT, quantity: 0 }] }).success).toBe(false);

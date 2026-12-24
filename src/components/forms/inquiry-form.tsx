@@ -186,7 +186,7 @@ export function InquiryForm({ variant, defaultType, productId, productName, item
           ) : null}
         </div>
       ) : null}
-      <Field label={t("message")} required error={translate(errors.message?.message)}>
+      <Field label={t("message")} required={variant !== "quotation"} optionalLabel={variant === "quotation" ? optional : undefined} error={translate(errors.message?.message)}>
         {(p) => <Textarea {...p} rows={6} {...register("message")} />}
       </Field>
       <Honeypot register={register("website") as UseFormRegisterReturn<keyof FieldValues & string>} />

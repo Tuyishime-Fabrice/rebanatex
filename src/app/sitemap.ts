@@ -4,6 +4,7 @@ import { defaultLocale, enabledLocales, localeLabels } from "@/i18n/config";
 import { getAllProductSlugs } from "@/lib/content/catalog";
 import { listOpenJobs } from "@/lib/content/careers";
 import { getAllPostSlugs } from "@/lib/content/news";
+import { getGalleryItems } from "@/lib/content/company";
 import { absoluteUrl, localizedPath } from "@/lib/seo";
 
 const STATIC_PATHS: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
@@ -31,9 +32,18 @@ function entry(path: string, extra: Omit<MetadataRoute.Sitemap[number], "url" | 
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [products, posts, jobs] = await Promise.all([getAllProductSlugs(), getAllPostSlugs(), listOpenJobs(defaultLocale)]);
+  const [products, posts, jobs, gallery] = await Promise.all([
+    getAllProductSlugs(),
+    getAllPostSlugs(),
+    listOpenJobs(defaultLocale),
+    getGalleryItems(defaultLocale, { limit: 1 }),
+  ]);
+  // Gallery and News are listed only once they have content, so empty pages are not advertised to search engines.
+  const empty = new Set([...(gallery.length ? [] : ["/gallery"]), ...(posts.length ? [] : ["/news"])]);
   const entries: MetadataRoute.Sitemap = [];
-  for (const item of STATIC_PATHS) entries.push(entry(item.path, { changeFrequency: item.changeFrequency, priority: item.priority }));
+  for (const item of STATIC_PATHS) {
+    if (!empty.has(item.path)) entries.push(entry(item.path, { changeFrequency: item.changeFrequency, priority: item.priority }));
+  }
   // Terms, Returns and Delivery are listed only once published.
   for (const key of ["terms", "returns", "delivery"] as const) {
     if (await getPage(key, defaultLocale)) entries.push(entry(`/${key}`, { changeFrequency: "yearly", priority: 0.2 }));

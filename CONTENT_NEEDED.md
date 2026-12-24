@@ -44,6 +44,7 @@ These statements are already on the site. Please confirm each one is accurate, o
 - "100% biodegradable" (value strip, product impact text) and "fully biodegradable" (fabric).
 - "Water-resistant coating" and "reinforced stitching" (Laptop Bag, copied from rebanatex.rw).
 - "Minimal environmental impact" (process: hand weaving).
+- "Breaks down naturally, leaving no footprint" (home page fabric badge) and "Made to return to the soil" (home page collection heading).
 
 ## Partner logos (`src/content/company.ts`, `partners`)
 

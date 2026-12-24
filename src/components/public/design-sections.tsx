@@ -159,12 +159,12 @@ export function ShowcaseCard({ product, priority }: { product: ProductCard; prio
         priority={priority}
         className="transition-transform duration-500 group-hover:scale-[1.03]"
       />
-      <span className="absolute inset-0 bg-[linear-gradient(180deg,transparent_57%,rgb(0_0_0/0.4)_90%)]" aria-hidden="true" />
+      <span className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgb(0_0_0/0.62)_100%)]" aria-hidden="true" />
       {product.categoryName ? (
         <span className="absolute top-3.5 left-3.5 rounded-full bg-fibre-50 px-3 py-1.5 text-xs font-medium text-forest-900">{product.categoryName}</span>
       ) : null}
       <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 px-4 pb-5">
-        <span className="font-display text-xl leading-[1.25] font-medium text-mist-light">{product.name}</span>
+        <span className="font-display text-xl leading-[1.25] font-medium text-mist-light [text-shadow:0_1px_8px_rgb(0_0_0/0.45)]">{product.name}</span>
         <span className="grid size-11 shrink-0 place-items-center rounded-full bg-sprout text-forest-900 transition-transform group-hover:rotate-45" aria-hidden="true">
           <ArrowUpRight className="size-[18px]" />
         </span>

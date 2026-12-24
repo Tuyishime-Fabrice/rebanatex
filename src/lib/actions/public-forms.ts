@@ -202,7 +202,11 @@ export async function submitInquiry(input: unknown): Promise<FormResult<{ refere
       phone: data.phone ?? null,
       country: data.country ?? null,
       city: data.city ?? null,
-      message: data.message,
+      // Cart check-outs may leave the message empty; the database keeps at least 10 characters.
+      message:
+        data.type === "quotation" && data.message.length < 10
+          ? `Order request from the website cart.${data.message ? ` ${data.message}` : ""}`
+          : data.message,
       quantity_estimate: data.quantityEstimate ?? null,
       budget_range: data.budgetRange ?? null,
       timeline: data.timeline ?? null,
@@ -240,8 +244,11 @@ export async function submitInquiry(input: unknown): Promise<FormResult<{ refere
     }
   }
 
+  // "quotation" inquiries come from the cart's Check out: an order request, not a payment.
+  const isOrder = data.type === "quotation";
+  const itemLines = items.map((item) => `${names.get(item.productId)}${item.quantity ? ` × ${item.quantity}` : ""}`);
   notifyStaff(
-    `New ${data.type.replace("_", " ")} inquiry ${inserted.reference}`,
+    isOrder ? `New order request ${inserted.reference}` : `New ${data.type.replace("_", " ")} inquiry ${inserted.reference}`,
     [
       ["Reference", inserted.reference],
       ["Type", data.type],
@@ -252,7 +259,7 @@ export async function submitInquiry(input: unknown): Promise<FormResult<{ refere
       ["Country", data.country],
       ["Quantity", data.quantityEstimate],
       ["Timeline", data.timeline],
-      ["Products", items.map((item) => `${names.get(item.productId)}${item.quantity ? ` × ${item.quantity}` : ""}`).join(", ") || null],
+      ["Products", itemLines.join(", ") || null],
       ["Message", data.message],
     ],
     `/admin/inquiries/${id}`,
@@ -260,8 +267,10 @@ export async function submitInquiry(input: unknown): Promise<FormResult<{ refere
   );
   acknowledge(
     data.email,
-    `RE-BANATEX: we received your inquiry (${inserted.reference})`,
-    `Dear ${data.fullName},\n\nThank you for contacting RE-BANATEX. We have received your inquiry (reference ${inserted.reference}) and our team will get back to you.\n\nRE-BANATEX`,
+    isOrder ? `RE-BANATEX: we received your order request (${inserted.reference})` : `RE-BANATEX: we received your inquiry (${inserted.reference})`,
+    isOrder
+      ? `Dear ${data.fullName},\n\nThank you for your order request (reference ${inserted.reference}).${itemLines.length ? `\n\nYou asked for:\n${itemLines.map((line) => `- ${line}`).join("\n")}` : ""}\n\nNo payment has been taken. Our team will contact you to confirm the price, availability and delivery.\n\nRE-BANATEX`
+      : `Dear ${data.fullName},\n\nThank you for contacting RE-BANATEX. We have received your inquiry (reference ${inserted.reference}) and our team will get back to you.\n\nRE-BANATEX`,
   );
   return { ok: true, reference: inserted.reference };
 }

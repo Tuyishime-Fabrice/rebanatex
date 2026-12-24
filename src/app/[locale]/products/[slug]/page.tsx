@@ -102,7 +102,7 @@ async function ProductDetails({ params }: Pick<PageProps<"/[locale]/products/[sl
               { label: product.name },
             ]}
           />
-          <div className="mt-7 grid gap-10 lg:grid-cols-[627fr_509fr] lg:gap-16">
+          <div className="mt-7 grid gap-10 lg:grid-cols-[627fr_509fr] lg:gap-16 [&>*]:min-w-0">
             <ProductGallery images={product.images} productName={product.name} label={product.categoryName} />
             <div className="flex flex-col gap-7">
               <div className="flex flex-col gap-3.5">

@@ -42,13 +42,14 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const t = await getTranslations({ locale, namespace: "a11y" });
   const settings = await getSiteSettings(locale);
 
+  const logoUrl = publicStorageUrl(settings.logoPath);
   const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: settings.companyName,
     legalName: settings.legalName ?? undefined,
     url: absoluteUrl("/"),
-    logo: publicStorageUrl(settings.logoPath) ?? undefined,
+    logo: logoUrl ? (logoUrl.startsWith("/") ? absoluteUrl(logoUrl) : logoUrl) : undefined,
     email: settings.contactEmail ?? undefined,
     telephone: settings.phone ?? undefined,
     address: settings.country

@@ -66,7 +66,7 @@ test.describe("public forms", () => {
     const checkout = page.locator("#quote-form");
     await checkout.getByLabel("Full name").fill("E2E Buyer");
     await checkout.getByLabel("Email address").fill("buyer@example.com");
-    await checkout.locator("textarea[name=message]").fill("Please deliver these items to Kigali.");
+    // The message is optional for cart check-outs: the products say what is wanted.
     await checkout.getByRole("checkbox").check();
     await waitMinimumFillTime(page);
     await checkout.getByRole("button", { name: "Send order request" }).click();

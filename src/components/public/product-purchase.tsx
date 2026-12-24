@@ -83,9 +83,9 @@ export function ProductPurchase({
           className="inline-flex h-14 min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-forest-900 px-4 text-[0.9375rem] font-medium text-cream transition-colors hover:bg-forest-800"
         >
           {justAdded || inList ? <Check className="size-4 shrink-0 text-sprout" aria-hidden="true" /> : null}
-          <span className="truncate">
+          <span className="min-w-0 truncate">
             {justAdded ? t("updatedInQuote") : inList ? t("updateQuote") : t("addToQuote")}
-            {total ? ` · ${total}` : ""}
+            {total ? <span className="hidden sm:inline"> · {total}</span> : null}
           </span>
         </button>
       </div>

@@ -228,7 +228,7 @@
     "detailsDimensions": "Détails et dimensions",
     "impact": "Impact",
     "impactText": "Fabriqué à partir de troncs de bananier achetés aux agriculteurs locaux après la récolte — une matière qui serait autrement brûlée — et tissé à la main par des artisans au Rwanda. La fibre de bananier est 100 % biodégradable.",
-    "delivery": "Livraison et retours",
+    "delivery": "Livraison",
     "lifeTitle": "La vie de cette pièce, de la tige à la finition.",
     "exploreProcess": "Découvrir notre processus",
     "alsoLike": "Vous aimerez aussi",
@@ -492,6 +492,10 @@
       "colours": "Couleurs",
       "minimumOrder": "Commande minimum",
       "samples": "Échantillons"
-    }
+    },
+    "workshopFibre": "Fibre de bananier",
+    "workshopFibreAlt": "Fibre de bananier et tissu sur un métier à tisser",
+    "workshopWeaving": "Tissage à la main",
+    "workshopWeavingAlt": "Un artisan tisse à la main du tissu en fibre de bananier"
   }
 }
